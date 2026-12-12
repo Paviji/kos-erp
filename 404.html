@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>KING OF SIVAKASI — Opening Shop Portal...</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=NNE2iueCnV_iL06jYm9QChcWEYW9Sho83461sWFGKnFtqIY7pab6AECLJda8xMZFGapymyRZ9EjVijWCYX6v2GYDrUwl4pFirO0ANTmtlcSaToBd2Xjk-J5aYLk6b1GWNtsTAqVGlt5bnscdnotmeiOkKL9drDnjXaUF-rYpDh15BHtE8TmR2VSLf-ONSA1QInN__GXLIUG8lGYSwn-tyosTNNiTWoH3VYcWnWxasQmShSHNyncmLA6AVeucOtox9NE3TzbB-C6ZLo__j4SdAVOjg6E0jQk9GetazbgWCvRADPkahDnS63RYG5ljOkkx" charset="UTF-8"></script><script>
+(function () {
+  var loc = window.location;
+  var path = (loc.pathname || "/").replace(/^\/+|\/+$/g, "");
+  var parts = path ? path.split("/") : [];
+  var isGhPagesSubpath = loc.hostname.toLowerCase().endsWith(".github.io") && parts.length >= 2;
+  var basePath = isGhPagesSubpath ? ("/" + parts[0] + "/") : "/";
+  var rawSlug = isGhPagesSubpath ? parts[1] : (parts[0] || "");
+  var cleanShop = rawSlug.trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
+
+  var params = new URLSearchParams(loc.search || "");
+  if (cleanShop && cleanShop !== "index_html" && cleanShop !== "404_html") {
+    params.set("shop", cleanShop);
+  }
+  var qs = params.toString();
+  var target = loc.origin + basePath + (qs ? ("?" + qs) : "") + (loc.hash || "");
+  window.location.replace(target);
+})();
+</script>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    text-align: center;
+    padding: 20px;
+  }
+  .card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(251,191,36,0.35);
+    border-radius: 18px;
+    padding: 24px 28px;
+    max-width: 360px;
+    width: 100%;
+  }
+  h2 { margin: 0 0 6px; font-size: 18px; color: #fbbf24; letter-spacing: 0.5px; }
+  p { margin: 0; font-size: 13px; color: #cbd5e1; }
+  .foot { margin-top: 18px; font-size: 11.5px; color: #94a3b8; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>KING OF SIVAKASI</h2>
+    <p>Opening your shop billing portal...</p>
+  </div>
+  <div class="foot">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</div>
+</body>
+</html>
