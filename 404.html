@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
 <title>KING OF SIVAKASI — Opening Shop Portal...</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=NNE2iueCnV_iL06jYm9QChcWEYW9Sho83461sWFGKnFtqIY7pab6AECLJda8xMZFGapymyRZ9EjVijWCYX6v2GYDrUwl4pFirO0ANTmtlcSaToBd2Xjk-J5aYLk6b1GWNtsTAqVGlt5bnscdnotmeiOkKL9drDnjXaUF-rYpDh15BHtE8TmR2VSLf-ONSA1QInN__GXLIUG8lGYSwn-tyosTNNiTWoH3VYcWnWxasQmShSHNyncmLA6AVeucOtox9NE3TzbB-C6ZLo__j4SdAVOjg6E0jQk9GetazbgWCvRADPkahDnS63RYG5ljOkkx" charset="UTF-8"></script><script>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=zyoN9QhJEZnkTBO35_dljm7POjjW0gJckTdUrMNXir5xzUFsVpinU-zVoQuBrRdE7cxsK2AOKeTKZQkExYXrQJKn2Z-kszqdvc0eC6D7S2jdxei1ohTTs4lZNuF5K49p2FmKHHOs5SHke5kSKN-cPDwsrd4SkPQ-8e28gQJ9E0KUfpOO3qd6FLgmqXk0y4CBcXAK3lOqh3AX7LtJIG0LOWhDmLehdTdWnImondC132C_WwI9EPOpgVzpOuEI1WbxSSM6CtzhaxwTsRtmxv52CgdcnicGQWySIctLR8tPmf3vG1HaqOj2yBZpgREVBwZp" charset="UTF-8"></script><script>
 (function () {
   var loc = window.location;
   var path = (loc.pathname || "/").replace(/^\/+|\/+$/g, "");
@@ -16,7 +16,7 @@
   var cleanShop = rawSlug.trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
 
   var params = new URLSearchParams(loc.search || "");
-  if (cleanShop && cleanShop !== "index_html" && cleanShop !== "404_html") {
+  if (cleanShop && cleanShop !== "index_html" && cleanShop !== "404_html" && cleanShop !== "portal_pending") {
     params.set("shop", cleanShop);
   }
   var qs = params.toString();

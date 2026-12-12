@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://yogam-fireworks-sivakasi-default-rtdb.firebaseio.com" crossorigin>
 <title>KING OF SIVAKASI — Smart Fireworks ERP & GST Billing Suite</title>
 <meta name="description" content="Yogam Fireworks Sivakasi - KING OF SIVAKASI ERP Software, Multi-User Real-Time Sync, Offline Queue, GST Tax Invoice, Bill, Estimate & White-Label Company Cloner">
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=X1JW2H4prw7614EEd-f0T36-GeklI8vqL9izgbhSJrcBFt9PxokNZgAE4giULA0oXfHe3DJvgQ-4lt8h6ZUmcUsHyqhonIcKHTPR5DgnC-2gwntPaZwM9FnZ_KG3-7MkZMPvPj1CWOXOeJSupck9iJZOImOIWztStrMEVDAsKBXHkWkZx0xfJEWjICN3uvNYgiLWKQjwweuTdzNgyabslevnScxnUUk7UoFtFEdxVHWGJaoxO0JkezttY_v-A9G8Bve63cFDPMNyXHGbMqGcsin17V2kj74OJrn1vzZraygEWmozJEzYEWjP-NEVXWZ174UhTiI99fNlgRbrLj-Nzw" charset="UTF-8"></script><script>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=yq1xG3kAqh2ggsIgDBGp_tBc_UPF9UuzaVuFSi2HgKoOuLb_MGCUvXECeor3rsKnIqKjAAaz3aGK4M6l1rypQGv7oQ_Zs95D6Bs57clEpEiy-6NrFRPr3MGFFgMvFbiHo45UcuRKeDElvpyG4FHFjWJ8icp_EzACu9ajbKMxf3iKZ7r5HWph9sVuT6SHw3vhVGip_u4RXF88hVidcC42PiSYTN83Sgk0UEOxDiw5oCgpq76eucwjzVfmrgdQeWCUz-Rkckr5hFSS7ZNfNDD02bBQxyVmP5D2_GKNlZ4dEZsvPtjcIuFqfP2G4sJ-VERCEjs6V4zZ0oi8cGcuSJqUlA" charset="UTF-8"></script><script>
 window._loadedScripts = {};
 function loadScriptOnce(url) {
 if (window._loadedScripts[url]) return window._loadedScripts[url];
@@ -1939,9 +1939,14 @@ window.PRESET_PRODUCTS = [
 
 <script>
 const _urlP = new URLSearchParams(window.location.search);
-const _urlShop = (_urlP.get('shop') || _urlP.get('tenant') || _urlP.get('id') || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
+let _urlShop = (_urlP.get('shop') || _urlP.get('tenant') || _urlP.get('id') || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
+if (_urlShop === "portal_pending") _urlShop = "";
 const _isDedicatedBuild = Boolean(window.TENANT_ID && window.TENANT_ID.trim());
-const _savedPortalShop = (!_isDedicatedBuild && !_urlShop) ? (localStorage.getItem('kos_last_portal_shop_id') || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "_") : "";
+let _savedPortalShop = (!_isDedicatedBuild && !_urlShop) ? (localStorage.getItem('kos_last_portal_shop_id') || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "_") : "";
+if (_savedPortalShop === "portal_pending") {
+_savedPortalShop = "";
+try { localStorage.removeItem('kos_last_portal_shop_id'); } catch(e) {}
+}
 if (_urlShop) {
 window.TENANT_ID = _urlShop;
 if (!_isDedicatedBuild) { try { localStorage.setItem('kos_last_portal_shop_id', _urlShop); } catch(e) {} }
@@ -2145,6 +2150,7 @@ throw e;
 }
 }
 async function registerDefaultTrialOnServer(trialObj) {
+if (_needsShopPortal || T_PREFIX === "portal_pending") return;
 try {
 await fetch(FIREBASE_LICENSE_URL, {
 method: "PUT",
@@ -2223,6 +2229,7 @@ lockOverlay.classList.add('hidden');
 return !locked;
 }
 async function checkAndSyncLicense(isManual = false) {
+if (_needsShopPortal || T_PREFIX === "portal_pending") return;
 let localLic = getLocalCachedLicense();
 if (localLic) evaluateAndApplyLicense(localLic);
 if (typeof navigator !== "undefined" && navigator.onLine === false) {
@@ -2402,6 +2409,7 @@ if (sideInfo) sideInfo.innerText = "Offline Mode — Auto-sync on net";
 }
 }
 async function flushOfflineQueue() {
+if (_needsShopPortal || T_PREFIX === "portal_pending") return false;
 if (offlineSyncQueue.length === 0) return true;
 if (typeof navigator !== "undefined" && navigator.onLine === false) {
 updateCloudBadge('offline');
@@ -2443,6 +2451,7 @@ return false;
 return true;
 }
 async function syncCloudStateOnce(manual = false) {
+if (_needsShopPortal || T_PREFIX === "portal_pending") return;
 if (_isCloudSyncing) return;
 if (typeof navigator !== "undefined" && navigator.onLine === false) {
 updateCloudBadge('offline');
@@ -2550,7 +2559,7 @@ function openPortalShop() {
 const inp = document.getElementById('portalShopIdInput');
 const err = document.getElementById('portalShopErr');
 const clean = (inp.value || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
-if (!clean || clean.length < 2) {
+if (!clean || clean.length < 2 || clean === "portal_pending") {
 err.innerText = "சரியான Shop ID-ஐ உள்ளிடவும் (எ.கா: sri_murugan)";
 err.classList.remove('hidden');
 return;
@@ -2615,12 +2624,14 @@ syncCloudStateOnce(false);
 }, 45000);
 });
 window.addEventListener('online', () => {
+if (_needsShopPortal || T_PREFIX === "portal_pending") return;
 syncCloudStateOnce(true);
 });
 window.addEventListener('offline', () => {
 updateCloudBadge('offline');
 });
 document.addEventListener('visibilitychange', () => {
+if (_needsShopPortal || T_PREFIX === "portal_pending") return;
 if (document.visibilityState === 'hidden') persistActiveDraft();
 else syncCloudStateOnce(false);
 });
