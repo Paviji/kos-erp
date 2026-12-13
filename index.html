@@ -113,12 +113,15 @@
 </div>
 </div>
 <a id="chitPayUpiBtn" href="#" onclick="markChitUpiStarted()" class="btn btn-emerald btn-lg" style="width:100%;text-decoration:none;">Pay via UPI App (GPay / PhonePe)</a>
+<button type="button" id="chitPersonalCopyPrimaryBtn" onclick="copyChitPayUpiId()" class="btn btn-emerald btn-lg hidden" style="width:100%;">1. Copy UPI ID (Pay in GPay / PhonePe)</button>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;">
 <button type="button" onclick="copyChitPayUpiId()" class="btn btn-outline btn-sm" style="width:100%;">Copy UPI ID</button>
 <button type="button" onclick="downloadChitQr()" class="btn btn-outline btn-sm" style="width:100%;">Save QR Image</button>
 </div>
 <a id="chitPayGatewayBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-indigo hidden" style="width:100%;margin-top:9px;text-decoration:none;">Pay via Card / NetBanking Gateway</a>
-<div id="chitPersonalUpiNote" class="hidden" style="margin-top:9px;font-size:11.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px 10px;font-weight:700;">UPI App link fail ஆனால், மேலே உள்ள <b>Copy UPI ID</b> அல்லது <b>Save QR Image</b> பயன்படுத்தி GPay / PhonePe-ல் Pay செய்யவும்.</div>
+<div id="chitPersonalUpiNote" class="hidden" style="margin-top:9px;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-weight:700;text-align:left;line-height:1.45;">
+<b>Personal UPI வழிமுறை:</b> மேலே <b>Copy UPI ID</b> அழுத்தி உங்கள் GPay / PhonePe-ல் Paste செய்து Pay செய்யவும் (அல்லது மற்றொரு மொபைலில் QR Scan செய்யவும்). பின் கீழே <b>I Paid — Notify Shop</b> அழுத்தவும்.
+</div>
 <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;">
 <div style="font-size:11px;color:#64748b;margin-bottom:6px;">QR Code Scan செய்தும் Pay செய்யலாம்</div>
 <div id="chitPayQrBox" style="display:inline-block;padding:8px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;"></div>
@@ -135,6 +138,7 @@
 </div>
 <input type="file" id="chitSsInput" accept="image/*" class="hidden" onchange="scanChitScreenshotUtr(event)">
 <div id="chitNotifyMsg" class="hidden" style="margin-top:6px;font-size:12px;font-weight:800;color:#059669;text-align:center;"></div>
+<a id="chitWaOwnerAlertBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm hidden" style="width:100%;margin-top:8px;text-decoration:none;">Send Payment Alert to Shop WhatsApp</a>
 </div>
 </div>
 <p style="margin-top:18px;font-size:12px;color:#64748b;font-weight:700;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
@@ -943,6 +947,7 @@
 <option value="PENDING">Pending Verify</option>
 </select>
 <input type="text" id="chitSearchInput" oninput="chitPage=1; renderChitView()" placeholder="Search Name, Phone, Scheme..." class="field-input" style="width:190px;padding:7px 10px;">
+<button type="button" onclick="syncCloudStateOnce(true)" class="btn btn-indigo btn-sm">Refresh Payments</button>
 <button type="button" onclick="exportChitExcel()" class="btn btn-emerald btn-sm">Export Excel</button>
 </div>
 </div>
