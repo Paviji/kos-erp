@@ -43,7 +43,7 @@
 <div id="authUserPassBox" class="hidden" style="text-align:left;display:flex;flex-direction:column;gap:12px;">
 <div class="field-group">
 <label>User ID</label>
-<input type="text" id="loginUserIdInput" placeholder="admin" class="field-input" style="font-weight:700;">
+<input type="text" id="loginUserIdInput" placeholder="admin" class="field-input" style="font-weight:700;" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('loginPasswordInput').focus();}">
 </div>
 <div class="field-group">
 <label>Password</label>
@@ -112,17 +112,29 @@
 <div style="font-size:11.5px;color:#475569;margin-top:2px;">Merchant UPI: <b id="chitPayUpiId">-</b></div>
 </div>
 </div>
-<a id="chitPayUpiBtn" href="#" class="btn btn-emerald btn-lg" style="width:100%;text-decoration:none;">Pay via UPI App (GPay / PhonePe)</a>
+<a id="chitPayUpiBtn" href="#" onclick="markChitUpiStarted()" class="btn btn-emerald btn-lg" style="width:100%;text-decoration:none;">Pay via UPI App (GPay / PhonePe)</a>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;">
+<button type="button" onclick="copyChitPayUpiId()" class="btn btn-outline btn-sm" style="width:100%;">Copy UPI ID</button>
+<button type="button" onclick="downloadChitQr()" class="btn btn-outline btn-sm" style="width:100%;">Save QR Image</button>
+</div>
 <a id="chitPayGatewayBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-indigo hidden" style="width:100%;margin-top:9px;text-decoration:none;">Pay via Card / NetBanking Gateway</a>
+<div id="chitPersonalUpiNote" class="hidden" style="margin-top:9px;font-size:11.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px 10px;font-weight:700;">UPI App link fail ஆனால், மேலே உள்ள <b>Copy UPI ID</b> அல்லது <b>Save QR Image</b> பயன்படுத்தி GPay / PhonePe-ல் Pay செய்யவும்.</div>
 <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;">
 <div style="font-size:11px;color:#64748b;margin-bottom:6px;">QR Code Scan செய்தும் Pay செய்யலாம்</div>
 <div id="chitPayQrBox" style="display:inline-block;padding:8px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;"></div>
 </div>
 <div id="chitUtrSubmitBox" style="margin-top:16px;padding:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;text-align:left;">
-<div style="font-size:12px;font-weight:800;color:#92400e;margin-bottom:6px;">Payment முடிந்ததும் UTR / Ref No உள்ளிட்டு Notify செய்யவும்:</div>
-<input type="text" id="chitPayUtrInput" placeholder="e.g. 428912345678 (UPI Ref / UTR)" class="field-input" style="margin-bottom:8px;font-weight:700;">
-<button type="button" id="chitNotifyBtn" onclick="submitCustomerChitPayment()" class="btn btn-dark" style="width:100%;">I Paid — Notify Shop</button>
-<div id="chitNotifyMsg" class="hidden" style="margin-top:8px;font-size:12px;font-weight:800;color:#059669;text-align:center;"></div>
+<div style="font-size:12px;font-weight:800;color:#92400e;margin-bottom:6px;">Payment முடிந்ததும் Auto-UTR / 1-Tap Notify:</div>
+<div style="display:flex;gap:6px;margin-bottom:8px;">
+<input type="text" id="chitPayUtrInput" placeholder="Auto-UTR (or leave blank)" oninput="autoCleanUtrInput(this)" class="field-input" style="font-weight:700;flex:1;">
+<button type="button" onclick="autoPasteChitUtr()" class="btn btn-outline btn-sm" style="white-space:nowrap;">Paste</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+<button type="button" id="chitScanSsBtn" onclick="document.getElementById('chitSsInput').click()" class="btn btn-amber btn-sm" style="width:100%;color:#0f172a;font-weight:800;">Scan Screenshot (Auto-UTR)</button>
+<button type="button" id="chitNotifyBtn" onclick="submitCustomerChitPayment()" class="btn btn-dark btn-sm" style="width:100%;font-weight:800;">I Paid — Notify Shop</button>
+</div>
+<input type="file" id="chitSsInput" accept="image/*" class="hidden" onchange="scanChitScreenshotUtr(event)">
+<div id="chitNotifyMsg" class="hidden" style="margin-top:6px;font-size:12px;font-weight:800;color:#059669;text-align:center;"></div>
 </div>
 </div>
 <p style="margin-top:18px;font-size:12px;color:#64748b;font-weight:700;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
@@ -979,7 +991,7 @@
 </div>
 <div id="settingsPassChallenge" style="padding:24px;text-align:center;">
 <p style="font-size:13px;color:#475569;margin-bottom:12px;font-weight:700;">கம்பெனி விவரங்களை மாற்ற கடவுச்சொல்லை உள்ளிடவும்</p>
-<input type="password" id="settingsPassInput" placeholder="Enter Password" class="field-input" style="max-width:260px;margin:0 auto 12px;display:block;text-align:center;font-weight:800;">
+<input type="password" id="settingsPassInput" placeholder="Enter Password" class="field-input" style="max-width:260px;margin:0 auto 12px;display:block;text-align:center;font-weight:800;" onkeydown="if(event.key==='Enter'){event.preventDefault();verifySettingsPassword();}">
 <button onclick="verifySettingsPassword()" class="btn btn-primary">Verify &amp; Open</button>
 </div>
 <div id="settingsFormContent" class="hidden">
@@ -1013,8 +1025,15 @@
 <input type="text" id="cfgEstPrefix" placeholder="EST-" class="field-input" style="font-weight:800;">
 </div>
 <div class="field-group">
-<label>Merchant UPI ID (GPay / PhonePe / Paytm Business)</label>
+<label>UPI ID (Merchant / Personal)</label>
 <input type="text" id="cfgUpiId" placeholder="merchant@okaxis or shop@ybl" class="field-input">
+</div>
+<div class="field-group">
+<label>UPI Account Type</label>
+<select id="cfgUpiType" class="field-select" style="font-weight:800;">
+<option value="MERCHANT">Merchant UPI (GPay/PhonePe Business - Direct Pay)</option>
+<option value="PERSONAL">Personal UPI (Copy UPI + QR Mode)</option>
+</select>
 </div>
 <div class="field-group span-2">
 <label>Payment Gateway Link (Razorpay / Cashfree Page URL — Optional)</label>
