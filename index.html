@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0f172a">
 <link rel="preconnect" href="https://yogam-fireworks-sivakasi-default-rtdb.firebaseio.com" crossorigin>
 <title>KING OF SIVAKASI — Smart Fireworks ERP & GST Billing Suite</title>
+<link id="dynamicFavicon" rel="icon" href="">
+<link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="Yogam Fireworks Sivakasi - KING OF SIVAKASI ERP Software, Multi-User Real-Time Sync, Offline Queue, GST Tax Invoice, Bill, Estimate & White-Label Company Cloner">
 <script>
 window._loadedScripts = {};
@@ -2633,6 +2635,7 @@ document.getElementById('authGateOverlay').classList.add('hidden');
 document.getElementById('licenseLockOverlay').classList.add('hidden');
 const pImg = document.getElementById('portalKosLogo');
 if (pImg) pImg.src = KOS_ROUND_LOGO_URI;
+updateDynamicFavicon(KOS_ROUND_LOGO_URI);
 document.getElementById('shopPortalOverlay').classList.remove('hidden');
 return;
 }
@@ -4426,6 +4429,25 @@ document.getElementById('photoReviewModal').classList.remove('hidden');
 alert("சொன்ன பொருட்கள் Stock List-ல் பொருந்தவில்லை.");
 }
 }
+function updateDynamicFavicon(logoSrc) {
+if (!logoSrc) return;
+let fav = document.getElementById('dynamicFavicon');
+if (!fav) {
+fav = document.createElement('link');
+fav.id = 'dynamicFavicon';
+fav.rel = 'icon';
+document.head.appendChild(fav);
+}
+if (fav.href !== logoSrc) fav.href = logoSrc;
+let apple = document.getElementById('dynamicAppleIcon');
+if (!apple) {
+apple = document.createElement('link');
+apple.id = 'dynamicAppleIcon';
+apple.rel = 'apple-touch-icon';
+document.head.appendChild(apple);
+}
+if (apple.href !== logoSrc) apple.href = logoSrc;
+}
 function applyCompanySettings() {
 document.title = `${appSettings.name} — KING OF SIVAKASI - ERP SOFTWARE`;
 document.getElementById('navCompanyName').innerText = appSettings.name;
@@ -4451,6 +4473,7 @@ if (nL && nL.getAttribute('data-logo-len') !== String(activeLogo.length)) {
 nL.src = activeLogo;
 nL.setAttribute('data-logo-len', String(activeLogo.length));
 }
+updateDynamicFavicon(activeLogo);
 }
 updateSeriesBadges();
 }
