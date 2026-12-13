@@ -4,58 +4,891 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
-<title>KING OF SIVAKASI — Opening Shop Portal...</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=zyoN9QhJEZnkTBO35_dljm7POjjW0gJckTdUrMNXir5xzUFsVpinU-zVoQuBrRdE7cxsK2AOKeTKZQkExYXrQJKn2Z-kszqdvc0eC6D7S2jdxei1ohTTs4lZNuF5K49p2FmKHHOs5SHke5kSKN-cPDwsrd4SkPQ-8e28gQJ9E0KUfpOO3qd6FLgmqXk0y4CBcXAK3lOqh3AX7LtJIG0LOWhDmLehdTdWnImondC132C_WwI9EPOpgVzpOuEI1WbxSSM6CtzhaxwTsRtmxv52CgdcnicGQWySIctLR8tPmf3vG1HaqOj2yBZpgREVBwZp" charset="UTF-8"></script><script>
-(function () {
-  var loc = window.location;
-  var path = (loc.pathname || "/").replace(/^\/+|\/+$/g, "");
-  var parts = path ? path.split("/") : [];
-  var isGhPagesSubpath = loc.hostname.toLowerCase().endsWith(".github.io") && parts.length >= 2;
-  var basePath = isGhPagesSubpath ? ("/" + parts[0] + "/") : "/";
-  var rawSlug = isGhPagesSubpath ? parts[1] : (parts[0] || "");
-  var cleanShop = rawSlug.trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
-
-  var params = new URLSearchParams(loc.search || "");
-  if (cleanShop && cleanShop !== "index_html" && cleanShop !== "404_html" && cleanShop !== "portal_pending") {
-    params.set("shop", cleanShop);
-  }
-  var qs = params.toString();
-  var target = loc.origin + basePath + (qs ? ("?" + qs) : "") + (loc.hash || "");
-  window.location.replace(target);
-})();
+<link rel="preconnect" href="https://yogam-fireworks-sivakasi-default-rtdb.firebaseio.com" crossorigin>
+<title>KING OF SIVAKASI — Smart Fireworks ERP & GST Billing Suite</title>
+<meta name="description" content="Yogam Fireworks Sivakasi - KING OF SIVAKASI ERP Software, Multi-User Real-Time Sync, Offline Queue, GST Tax Invoice, Bill, Estimate & White-Label Company Cloner">
+<script>
+window._loadedScripts = {};
+function loadScriptOnce(url) {
+if (window._loadedScripts[url]) return window._loadedScripts[url];
+window._loadedScripts[url] = new Promise((resolve, reject) => {
+const s = document.createElement('script');
+s.src = url;
+s.async = true;
+s.onload = resolve;
+s.onerror = () => reject(new Error('Library load failed: ' + url));
+document.head.appendChild(s);
+});
+return window._loadedScripts[url];
+}
 </script>
+
 <style>
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #0f172a;
-    color: #f8fafc;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    text-align: center;
-    padding: 20px;
-  }
-  .card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(251,191,36,0.35);
-    border-radius: 18px;
-    padding: 24px 28px;
-    max-width: 360px;
-    width: 100%;
-  }
-  h2 { margin: 0 0 6px; font-size: 18px; color: #fbbf24; letter-spacing: 0.5px; }
-  p { margin: 0; font-size: 13px; color: #cbd5e1; }
-  .foot { margin-top: 18px; font-size: 11.5px; color: #94a3b8; font-weight: 700; }
+:root {
+--bg-main: #f1f5f9;
+--bg-card: #ffffff;
+--sidebar-bg: #0f172a;
+--sidebar-hover: #1e293b;
+--primary: #dc2626;
+--primary-dark: #b91c1c;
+--accent: #f59e0b;
+--emerald: #059669;
+--blue: #2563eb;
+--indigo: #4f46e5;
+--border: #cbd5e1;
+--border-light: #e2e8f0;
+--text-main: #0f172a;
+--text-muted: #475569;
+--text-light: #64748b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+background: var(--bg-main);
+color: var(--text-main);
+line-height: 1.5;
+font-size: 14px;
+min-height: 100vh;
+}
+#printBatchContainer { display: none; }
+.print-copy-bar {
+display: flex;
+justify-content: flex-end;
+margin-bottom: 6px;
+}
+.print-copy-label {
+font-size: 10.5px;
+font-weight: 900;
+letter-spacing: 0.6px;
+color: #0f172a;
+border: 1.5px solid #0f172a;
+padding: 2px 9px;
+border-radius: 5px;
+text-transform: uppercase;
+background: #f8fafc;
+}
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+html, body {
+background: #fff !important;
+margin: 0 !important;
+padding: 0 !important;
+height: auto !important;
+min-height: 0 !important;
+overflow: visible !important;
+}
+body > *:not(#printBatchContainer) { display: none !important; }
+#printBatchContainer {
+display: block !important;
+width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+.print-copy-page {
+width: 100% !important;
+max-width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+box-shadow: none !important;
+border: none !important;
+background: #fff !important;
+}
+.print-copy-page:not(:last-child) {
+page-break-after: always !important;
+break-after: page !important;
+}
+.print-copy-page:last-child {
+page-break-after: auto !important;
+break-after: auto !important;
+}
+.print-copy-page.thermal-mode {
+width: 78mm !important;
+max-width: 78mm !important;
+font-size: 11px !important;
+}
+.no-print { display: none !important; }
+}
+.erp-shell { display: flex; min-height: 100vh; }
+.erp-sidebar {
+width: 268px;
+background: var(--sidebar-bg);
+color: #f8fafc;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+position: fixed;
+top: 0;
+bottom: 0;
+left: 0;
+z-index: 40;
+transition: transform 0.25s ease;
+overflow-y: auto;
+}
+.sidebar-brand {
+padding: 20px 18px;
+border-bottom: 1px solid rgba(255,255,255,0.1);
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.sidebar-brand img {
+width: 44px;
+height: 44px;
+border-radius: 10px;
+background: #fff;
+padding: 3px;
+object-fit: contain;
+}
+.sidebar-brand h2 {
+font-size: 15px;
+font-weight: 900;
+color: #fbbf24;
+letter-spacing: 0.4px;
+line-height: 1.2;
+}
+.sidebar-brand span {
+font-size: 11px;
+color: #94a3b8;
+font-weight: 600;
+display: block;
+margin-top: 2px;
+}
+.nav-section-title {
+font-size: 10px;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: #64748b;
+font-weight: 800;
+padding: 16px 20px 6px;
+}
+.nav-btn {
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 12px 20px;
+background: transparent;
+border: none;
+color: #cbd5e1;
+font-size: 13.5px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+border-left: 4px solid transparent;
+transition: all 0.15s ease;
+}
+.nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
+.nav-btn.active {
+background: rgba(220, 38, 38, 0.18);
+color: #fff;
+border-left-color: #ef4444;
+font-weight: 800;
+}
+.nav-badge {
+font-size: 10px;
+font-weight: 800;
+padding: 2px 8px;
+border-radius: 999px;
+background: rgba(255,255,255,0.12);
+color: #f8fafc;
+}
+.nav-badge.danger { background: #dc2626; color: #fff; }
+.nav-badge.success { background: #059669; color: #fff; }
+.nav-badge.amber { background: #d97706; color: #fff; }
+.nav-badge.indigo { background: #4f46e5; color: #fff; }
+.erp-main {
+flex: 1;
+margin-left: 268px;
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+}
+.topbar {
+background: #fff;
+border-bottom: 1px solid var(--border-light);
+padding: 14px 28px;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+position: sticky;
+top: 0;
+z-index: 30;
+box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.mobile-menu-btn {
+display: none;
+background: #f1f5f9;
+border: 1px solid #cbd5e1;
+padding: 8px 12px;
+border-radius: 8px;
+font-weight: 800;
+cursor: pointer;
+}
+.workspace-pad {
+padding: 24px 28px;
+max-width: 1480px;
+width: 100%;
+margin: 0 auto;
+flex: 1;
+}
+.card {
+background: #fff;
+border: 1px solid var(--border-light);
+border-radius: 16px;
+padding: 22px 24px;
+box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+margin-bottom: 22px;
+}
+.card-header {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+padding-bottom: 14px;
+margin-bottom: 18px;
+border-bottom: 1px solid var(--border-light);
+}
+.card-title { font-size: 16px; font-weight: 800; color: var(--text-main); }
+.card-subtitle { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+.kpi-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 18px;
+margin-bottom: 24px;
+}
+.kpi-card {
+background: #fff;
+border: 1px solid var(--border-light);
+border-radius: 16px;
+padding: 20px 22px;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-light); letter-spacing: 0.5px; }
+.kpi-value { font-size: 26px; font-weight: 900; margin: 6px 0 4px; color: var(--text-main); }
+.kpi-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.span-2 { grid-column: span 2; }
+.span-4 { grid-column: span 4; }
+.field-group label {
+display: block;
+font-size: 11.5px;
+font-weight: 700;
+color: var(--text-muted);
+margin-bottom: 6px;
+text-transform: uppercase;
+letter-spacing: 0.3px;
+}
+.field-input, .field-select, .field-textarea {
+width: 100%;
+padding: 10px 13px;
+border: 1.5px solid var(--border);
+border-radius: 10px;
+font-size: 13.5px;
+color: var(--text-main);
+background: #fff;
+transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+outline: none;
+border-color: var(--blue);
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.field-input.readonly-box { background: #f8fafc; font-weight: 800; }
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 7px;
+padding: 10px 16px;
+border-radius: 10px;
+font-size: 13px;
+font-weight: 700;
+border: 1.5px solid transparent;
+cursor: pointer;
+transition: all 0.15s ease;
+white-space: nowrap;
+}
+.btn-sm { padding: 6px 11px; font-size: 11.5px; border-radius: 8px; }
+.btn-lg { padding: 13px 20px; font-size: 14px; font-weight: 800; border-radius: 12px; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-emerald { background: var(--emerald); color: #fff; }
+.btn-emerald:hover { background: #047857; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover { background: #1d4ed8; }
+.btn-indigo { background: var(--indigo); color: #fff; }
+.btn-indigo:hover { background: #4338ca; }
+.btn-amber { background: var(--accent); color: #fff; }
+.btn-amber:hover { background: #d97706; }
+.btn-dark { background: #0f172a; color: #fff; }
+.btn-dark:hover { background: #1e293b; }
+.btn-outline { background: #fff; border-color: var(--border); color: var(--text-main); }
+.btn-outline:hover { background: #f8fafc; }
+.mode-switcher-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.mode-card {
+padding: 15px 16px;
+border-radius: 14px;
+border: 2px solid var(--border-light);
+background: #f8fafc;
+text-align: left;
+cursor: pointer;
+transition: all 0.15s ease;
+}
+.mode-card:hover { border-color: #94a3b8; }
+.mode-card.active-est { background: #fffbeb; border-color: #f59e0b; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.18); }
+.mode-card.active-bill { background: #eff6ff; border-color: #2563eb; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18); }
+.mode-card.active-tax { background: #ecfdf5; border-color: #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.18); }
+.mode-card h4 { font-size: 14px; font-weight: 900; margin-bottom: 3px; }
+.mode-card .series-tag { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.mode-card .stock-tag { font-size: 11px; font-weight: 800; margin-top: 5px; display: inline-block; padding: 2px 8px; border-radius: 6px; }
+.billing-workspace-grid {
+display: grid;
+grid-template-columns: 1.25fr 1fr;
+gap: 26px;
+align-items: start;
+}
+.table-wrap {
+overflow-x: auto;
+border: 1px solid var(--border-light);
+border-radius: 12px;
+background: #fff;
+}
+.erp-table { width: 100%; border-collapse: collapse; text-align: left; }
+.erp-table th {
+background: #f8fafc;
+padding: 12px 14px;
+font-size: 11.5px;
+font-weight: 800;
+text-transform: uppercase;
+color: var(--text-muted);
+border-bottom: 1.5px solid var(--border-light);
+white-space: nowrap;
+}
+.erp-table td {
+padding: 12px 14px;
+font-size: 13px;
+border-bottom: 1px solid #f1f5f9;
+vertical-align: middle;
+}
+.erp-table tr:hover td { background: #f8fafc; }
+.preview-container { position: sticky; top: 84px; }
+.preview-toolbar {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+background: #0f172a;
+color: #fff;
+padding: 12px 16px;
+border-radius: 14px 14px 0 0;
+}
+.invoice-sheet {
+background: #fff;
+border: 1.5px solid var(--border);
+border-top: none;
+border-radius: 0 0 14px 14px;
+padding: 22px;
+box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+.format-pill {
+padding: 5px 10px;
+border-radius: 7px;
+font-size: 11px;
+font-weight: 800;
+border: 1px solid rgba(255,255,255,0.25);
+background: transparent;
+color: #cbd5e1;
+cursor: pointer;
+}
+.format-pill.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+.ai-strip {
+background: linear-gradient(135deg, #b91c1c, #ea580c);
+color: #fff;
+border-radius: 16px;
+padding: 18px 22px;
+margin-bottom: 22px;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 14px;
+box-shadow: 0 6px 18px rgba(220, 38, 38, 0.22);
+}
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(15, 23, 42, 0.72);
+z-index: 60;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+.modal-box {
+background: #fff;
+border-radius: 18px;
+width: 100%;
+max-width: 680px;
+max-height: 88vh;
+overflow-y: auto;
+padding: 24px 28px;
+box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+.premium-dev-card {
+max-width: 470px;
+width: 100%;
+background: radial-gradient(circle at top right, #1e293b 0%, #090d16 65%, #000000 100%);
+border: 1.5px solid rgba(251, 191, 36, 0.55);
+border-radius: 26px;
+padding: 32px 28px;
+color: #f8fafc;
+text-align: center;
+position: relative;
+box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75), 0 0 40px rgba(245, 158, 11, 0.2);
+overflow: hidden;
+}
+.premium-dev-glow {
+position: absolute;
+top: -60px;
+left: 50%;
+transform: translateX(-50%);
+width: 240px;
+height: 120px;
+background: radial-gradient(circle, rgba(251,191,36,0.35), transparent 70%);
+pointer-events: none;
+}
+.premium-crown-badge {
+width: 116px;
+height: 116px;
+margin: 0 auto 14px;
+border-radius: 50%;
+background: #000000;
+display: flex;
+align-items: center;
+justify-content: center;
+border: 3px solid #fbbf24;
+box-shadow: 0 10px 28px rgba(245, 158, 11, 0.48), 0 0 18px rgba(251, 191, 36, 0.35);
+overflow: hidden;
+padding: 0;
+}
+.premium-crown-badge img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 50%;
+display: block;
+}
+.premium-title {
+font-size: 26px;
+font-weight: 900;
+letter-spacing: 2.5px;
+background: linear-gradient(90deg, #fde68a, #f59e0b, #fbbf24);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+text-transform: uppercase;
+}
+.premium-divider {
+height: 2px;
+width: 90px;
+margin: 12px auto;
+background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+}
+.premium-pill-row {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 8px;
+margin: 16px 0;
+}
+.premium-chip {
+font-size: 11px;
+font-weight: 700;
+padding: 5px 11px;
+border-radius: 999px;
+background: rgba(255,255,255,0.07);
+border: 1px solid rgba(251, 191, 36, 0.3);
+color: #fde68a;
+}
+.premium-contact-box {
+background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(220,38,38,0.12));
+border: 1px solid rgba(251, 191, 36, 0.35);
+border-radius: 16px;
+padding: 16px;
+margin: 18px 0;
+}
+.badge {
+display: inline-block;
+padding: 3px 9px;
+border-radius: 6px;
+font-size: 11px;
+font-weight: 800;
+}
+.badge-tax { background: #d1fae5; color: #047857; }
+.badge-bill { background: #dbeafe; color: #1d4ed8; }
+.badge-est { background: #fef3c7; color: #b45309; }
+.badge-low { background: #fee2e2; color: #b91c1c; }
+.ac-wrapper { position: relative; }
+.ac-dropdown {
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+background: #ffffff;
+border: 1.5px solid #2563eb;
+border-radius: 12px;
+margin-top: 4px;
+max-height: 240px;
+overflow-y: auto;
+z-index: 55;
+box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+}
+.ac-item {
+padding: 10px 12px;
+border-bottom: 1px solid #f1f5f9;
+cursor: pointer;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+font-size: 13px;
+}
+.ac-item:last-child { border-bottom: none; }
+.ac-item:hover, .ac-item:active { background: #eff6ff; }
+.ac-code { font-weight: 900; color: #dc2626; font-size: 12px; }
+.ac-name { font-weight: 700; color: #0f172a; }
+.ac-meta { font-size: 11px; font-weight: 800; color: #059669; white-space: nowrap; }
+.pager-bar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 12px 14px;
+background: #f8fafc;
+border-top: 1px solid #e2e8f0;
+font-size: 12px;
+font-weight: 700;
+color: #475569;
+}
+.gate-overlay {
+position: fixed;
+inset: 0;
+z-index: 9999;
+background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f1f5f9 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+overflow-y: auto;
+}
+.gate-card {
+background: #ffffff;
+border: 1.5px solid #e2e8f0;
+border-radius: 22px;
+width: 100%;
+max-width: 410px;
+padding: 28px 26px;
+box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+text-align: center;
+}
+.gate-logo {
+width: 78px;
+height: 78px;
+border-radius: 50%;
+object-fit: contain;
+margin: 0 auto 12px;
+border: 2.5px solid #e2e8f0;
+padding: 4px;
+background: #fff;
+display: block;
+}
+.gate-logo-round {
+width: 96px;
+height: 96px;
+border-radius: 50%;
+object-fit: cover;
+margin: 0 auto 12px;
+border: 3px solid #f59e0b;
+box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+display: block;
+}
+.pin-dots-input {
+width: 100%;
+padding: 13px 16px;
+font-size: 24px;
+font-weight: 900;
+letter-spacing: 12px;
+text-align: center;
+border: 2px solid #cbd5e1;
+border-radius: 12px;
+color: #0f172a;
+background: #f8fafc;
+}
+.pin-dots-input:focus {
+outline: none;
+border-color: #4f46e5;
+background: #fff;
+box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+.lic-pill {
+margin-top: 8px;
+font-size: 11px;
+font-weight: 800;
+padding: 5px 10px;
+border-radius: 8px;
+background: rgba(16, 185, 129, 0.16);
+color: #6ee7b7;
+border: 1px solid rgba(16, 185, 129, 0.35);
+text-align: center;
+}
+.lic-pill.warn {
+background: rgba(245, 158, 11, 0.2);
+color: #fde68a;
+border-color: rgba(245, 158, 11, 0.45);
+}
+.workspace-pad > section { content-visibility: auto; contain-intrinsic-size: 900px; }
+.hidden { display: none !important; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+@media (max-width: 1150px) {
+.billing-workspace-grid { grid-template-columns: 1fr; }
+.preview-container { position: static; }
+}
+@media (max-width: 860px) {
+.erp-sidebar { transform: translateX(-100%); }
+.erp-sidebar.open { transform: translateX(0); }
+.erp-main { margin-left: 0; }
+.mobile-menu-btn { display: inline-flex; }
+.form-grid-4 { grid-template-columns: repeat(2, 1fr); }
+.mode-switcher-grid { grid-template-columns: 1fr; }
+.workspace-pad { padding: 16px; }
+}
 </style>
 </head>
 <body>
-  <div class="card">
-    <h2>KING OF SIVAKASI</h2>
-    <p>Opening your shop billing portal...</p>
-  </div>
-  <div class="foot">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</div>
-</body>
-</html>
+<div id="printBatchContainer"></div>
+<div id="shopPortalOverlay" class="gate-overlay hidden no-print" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#0f172a 100%);">
+<div class="gate-card" style="background:#ffffff;border-color:#cbd5e1;max-width:410px;">
+<img id="portalKosLogo" class="gate-logo-round" src="" alt="King of Sivakasi Logo">
+<h2 style="font-size:20px;font-weight:900;color:#0f172a;letter-spacing:0.4px;">KING OF SIVAKASI</h2>
+<p style="font-size:11.5px;color:#64748b;font-weight:800;margin-top:2px;margin-bottom:16px;">SMART FIREWORKS ERP &amp; GST BILLING PORTAL</p>
+<div style="text-align:left;margin-bottom:12px;">
+<label style="display:block;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:6px;">Enter Your Shop ID (TENANT_ID)</label>
+<input type="text" id="portalShopIdInput" placeholder="e.g. sri_murugan" class="field-input" style="font-weight:800;font-size:15px;text-align:center;letter-spacing:0.5px;" onkeydown="if(event.key==='Enter')openPortalShop()">
+</div>
+<div id="portalShopErr" class="hidden" style="margin-bottom:10px;font-size:12px;font-weight:800;color:#dc2626;background:#fee2e2;padding:7px 10px;border-radius:8px;"></div>
+<button type="button" id="portalContinueBtn" onclick="openPortalShop()" class="btn btn-indigo btn-lg" style="width:100%;">Continue to Shop Login</button>
+<p style="margin-top:14px;font-size:11.5px;color:#64748b;line-height:1.45;">புதிய கடை தொடங்க <a href="https://kingofsivakasi.com/#pricing" style="color:#059669;font-weight:900;text-decoration:underline;">kingofsivakasi.com</a>-ல் Activate செய்யவும் • Support: <a href="tel:9790071662" style="color:#4f46e5;font-weight:900;text-decoration:none;">9790071662</a></p>
+</div>
+<p style="margin-top:18px;font-size:12px;color:#cbd5e1;font-weight:800;text-align:center;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
+</div>
+<div id="authGateOverlay" class="gate-overlay no-print">
+<div class="gate-card">
+<img id="authCompLogo" class="gate-logo" src="" alt="Company Logo">
+<h2 id="authCompName" style="font-size:19px;font-weight:900;color:#0f172a;letter-spacing:0.3px;">YOGAM FIREWORKS</h2>
+<p style="font-size:11.5px;color:#64748b;font-weight:700;margin-top:2px;">KING OF SIVAKASI - ERP SOFTWARE</p>
+<div id="authLicStatusLine" style="margin:10px 0 16px;font-size:11px;font-weight:800;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:5px 10px;border-radius:8px;">Checking Subscription...</div>
+<div id="authPinBox">
+<label style="display:block;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:8px;">Enter 4-Digit App PIN</label>
+<input type="password" id="loginPinInput" inputmode="numeric" maxlength="6" placeholder="••••" class="pin-dots-input" onkeydown="if(event.key==='Enter')verifyAppLogin()">
+</div>
+<div id="authUserPassBox" class="hidden" style="text-align:left;display:flex;flex-direction:column;gap:12px;">
+<div class="field-group">
+<label>User ID</label>
+<input type="text" id="loginUserIdInput" placeholder="admin" class="field-input" style="font-weight:700;">
+</div>
+<div class="field-group">
+<label>Password</label>
+<input type="password" id="loginPasswordInput" placeholder="Enter Password" class="field-input" onkeydown="if(event.key==='Enter')verifyAppLogin()">
+</div>
+</div>
+<label style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:12px;font-weight:700;color:#475569;cursor:pointer;">
+<input type="checkbox" id="loginRememberCheck" checked style="width:15px;height:15px;"> Keep me logged in on this device
+</label>
+<div id="authErrorMsg" class="hidden" style="margin-top:10px;font-size:12px;font-weight:800;color:#dc2626;background:#fee2e2;padding:7px 10px;border-radius:8px;"></div>
+<button type="button" onclick="verifyAppLogin()" class="btn btn-indigo btn-lg" style="width:100%;margin-top:14px;">Unlock &amp; Login</button>
+<button type="button" id="switchShopPortalBtn" onclick="switchPortalShop()" class="hidden" style="margin-top:10px;background:none;border:none;color:#64748b;font-size:11.5px;font-weight:800;text-decoration:underline;cursor:pointer;">Switch Shop ID</button>
+</div>
+<p style="margin-top:18px;font-size:12px;color:#475569;font-weight:800;text-align:center;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
+</div>
+<div id="licenseLockOverlay" class="gate-overlay hidden no-print" style="background:radial-gradient(circle at top,#1e293b 0%,#0f172a 70%,#020617 100%);">
+<div class="gate-card" style="background:#0f172a;border-color:rgba(251,191,36,0.45);color:#f8fafc;max-width:440px;">
+<img id="lockKosLogo" src="" class="gate-logo-round" alt="King of Sivakasi Logo">
+<span id="lockBadgeText" class="badge badge-low" style="font-size:11px;padding:4px 12px;margin-bottom:8px;">SUBSCRIPTION EXPIRED</span>
+<h2 id="lockTitleText" style="font-size:20px;font-weight:900;color:#fbbf24;margin-top:4px;">Activation / Renewal Required</h2>
+<p id="lockReasonText" style="font-size:13px;color:#cbd5e1;margin-top:8px;line-height:1.5;">உங்கள் மென்பொருள் சந்தா (Subscription / Yearly AMC) காலம் முடிந்துவிட்டது. உங்கள் பில்கள் மற்றும் ஸ்டாக் விவரங்கள் 100% பாதுகாப்பாக உள்ளன.</p>
+<div style="background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.3);border-radius:14px;padding:14px;margin:16px 0;font-size:12px;color:#e2e8f0;text-align:left;display:flex;flex-direction:column;gap:5px;">
+<div>Company: <b id="lockCompName" style="color:#fbbf24;">YOGAM FIREWORKS</b></div>
+<div>Company ID: <b id="lockTenantId" style="color:#93c5fd;">yogam_fireworks_erp</b></div>
+<div>Current Plan: <b id="lockPlanName">Not Activated</b></div>
+<div>Valid Till: <b id="lockExpiryDate">-</b></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+<a href="tel:9790071662" class="btn btn-amber" style="text-decoration:none;color:#0f172a;font-weight:900;">Call 9790071662</a>
+<a id="lockWaRenewBtn" href="https://kingofsivakasi.com/#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="text-decoration:none;font-weight:900;">Activate / Renew</a>
+</div>
+<button type="button" id="recheckLicBtn" onclick="recheckLicenseFromServer()" class="btn btn-indigo" style="width:100%;">Already Renewed? Check &amp; Unlock</button>
+<button type="button" onclick="switchPortalShop()" style="margin-top:10px;background:none;border:none;color:#94a3b8;font-size:11.5px;font-weight:800;text-decoration:underline;cursor:pointer;">Try Another Shop ID</button>
+<p style="margin-top:14px;font-size:11px;color:#94a3b8;font-weight:700;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
+</div>
+</div>
+<div id="customerUpiPayView" class="hidden" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;">
+<div class="card" style="max-width:420px;width:100%;text-align:center;">
+<img id="payViewLogo" src="" width="60" height="60" style="margin:0 auto 10px;object-fit:contain;" alt="Logo">
+<h1 id="payViewCompName" style="font-size:20px;font-weight:900;color:#dc2626;">YOGAM FIREWORKS</h1>
+<span class="badge badge-low" style="margin-top:6px;">DIRECT UPI PAYMENT</span>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:16px 0;">
+<div style="font-size:12px;font-weight:700;color:#64748b;">Document No: <b id="payViewBillNo" style="color:#0f172a;">#TAX-1001</b></div>
+<div style="font-size:28px;font-weight:900;color:#dc2626;margin:6px 0;" id="payViewAmount">₹0.00</div>
+<div style="font-size:12px;color:#475569;">UPI ID: <b id="payViewUpiId"></b></div>
+</div>
+<a id="payViewUpiBtn" href="#" class="btn btn-emerald btn-lg" style="width:100%;text-decoration:none;">Pay Now via UPI App</a>
+<button type="button" onclick="copyPayViewUpiId()" class="btn btn-outline" style="width:100%;margin-top:10px;">Copy UPI ID</button>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0;">
+<div style="font-size:11px;color:#64748b;margin-bottom:8px;">QR Code Scan செய்தும் Pay செய்யலாம்</div>
+<div id="payViewQrBox" style="display:inline-block;padding:8px;border:1px solid #cbd5e1;border-radius:10px;"></div>
+</div>
+</div>
+<p style="margin-top:18px;font-size:12px;color:#64748b;font-weight:700;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
+</div>
+<div id="appContainer" class="erp-shell">
+<aside id="erpSidebar" class="erp-sidebar no-print">
+<div>
+<div class="sidebar-brand">
+<img id="navLogo" src="" alt="Logo">
+<div>
+<h2 id="navCompanyName">YOGAM FIREWORKS</h2>
+<span>KING OF SIVAKASI - ERP SOFTWARE</span>
+</div>
+</div>
+<div class="nav-section-title">Main Operations</div>
+<button class="nav-btn active" id="nav-billing" onclick="switchErpSection('billing')">
+<span>POS Billing &amp; Invoices</span>
+<span class="nav-badge success">LIVE</span>
+</button>
+<button class="nav-btn" id="nav-dashboard" onclick="switchErpSection('dashboard')">
+<span>ERP Dashboard &amp; Analytics</span>
+</button>
+<button class="nav-btn" id="nav-documents" onclick="switchErpSection('documents')">
+<span>Invoices, Bills &amp; Estimates</span>
+<span class="nav-badge" id="sideDocCount">0</span>
+</button>
+<div class="nav-section-title">Inventory &amp; Sales Analysis</div>
+<button class="nav-btn" id="nav-inventory" onclick="switchErpSection('inventory')">
+<span>Stock &amp; Product Master</span>
+<span class="nav-badge danger" id="sideLowStockCount">0 Low</span>
+</button>
+<button class="nav-btn" id="nav-salesanalysis" onclick="switchErpSection('salesanalysis')">
+<span>Fast / Zero Sale Products</span>
+<span class="nav-badge amber">REPORT</span>
+</button>
+<button class="nav-btn" id="nav-gst" onclick="switchErpSection('gst')">
+<span>GST Reports (JSON &amp; Excel)</span>
+<span class="nav-badge success" id="sideGstCount">0</span>
+</button>
+<button class="nav-btn" id="nav-parties" onclick="switchErpSection('parties')">
+<span>Customer / Party Ledger</span>
+</button>
+<div class="nav-section-title">Configuration</div>
+<button class="nav-btn" id="nav-settings" onclick="switchErpSection('settings')">
+<span>Company, GST &amp; Series</span>
+</button>
+</div>
+<div style="padding:16px 18px;border-top:1px solid rgba(255,255,255,0.1);font-size:11px;color:#94a3b8;">
+<div style="font-weight:900;color:#fbbf24;letter-spacing:0.4px;margin-bottom:3px;">KING OF SIVAKASI - ERP SOFTWARE</div>
+<div id="sidebarSyncDetail">Multi-Device Sync &amp; Offline Ready</div>
+<div id="sidebarLicensePill" class="lic-pill">Plan: Checking...</div>
+</div>
+</aside>
+<div class="erp-main">
+<header class="topbar no-print">
+<div class="topbar-left">
+<button class="mobile-menu-btn" onclick="document.getElementById('erpSidebar').classList.toggle('open')">Menu</button>
+<div>
+<h1 id="pageHeaderTitle" style="font-size:18px;font-weight:900;color:#0f172a;">POS Billing, GST Tax Invoice &amp; Estimate</h1>
+<div style="display:flex;align-items:center;gap:10px;margin-top:2px;flex-wrap:wrap;">
+<span style="font-size:12px;color:#64748b;font-weight:700;">KING OF SIVAKASI - ERP SOFTWARE</span>
+<span id="cloudSyncBadge" onclick="syncCloudStateOnce(true)" title="Click to Sync Now" style="cursor:pointer;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;">Connecting...</span>
+<span id="offlineQueueBadge" class="hidden" onclick="flushOfflineQueue()" style="cursor:pointer;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;">0 Pending Sync</span>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;">
+<button onclick="switchErpSection('billing'); startNewDocument(true);" class="btn btn-dark btn-sm">+ New Bill</button>
+<button onclick="switchErpSection('salesanalysis')" class="btn btn-amber btn-sm">Fast / Zero Sales</button>
+<button onclick="switchErpSection('gst')" class="btn btn-outline btn-sm">GST Export</button>
+<button onclick="logoutAppSession()" class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5;">Lock App</button>
+</div>
+</header>
+<div class="workspace-pad">
+<section id="sec-billing">
+<div class="ai-strip no-print">
+<div>
+<h3 style="font-size:15px;font-weight:900;">Smart AI Billing (Gallery Photo, Voice &amp; WhatsApp Order)</h3>
+<p style="font-size:12px;opacity:0.92;margin-top:2px;">பொருட்களை போட்டோ எடுத்தாலோ, வாய்ஸில் சொன்னாலோ அல்லது வாட்ஸ்அப் பேஸ்ட் செய்தாலோ நேரடியாக பில்லில் சேரும்</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;">
+<button onclick="openVoiceModal()" class="btn btn-sm" style="background:#fff;color:#dc2626;font-weight:800;">Voice Bill</button>
+<button onclick="document.getElementById('photoInput').click()" id="photoBtn" class="btn btn-sm" style="background:#fff;color:#0f172a;">Gallery Photo</button>
+<button onclick="openWhatsAppParser()" class="btn btn-sm" style="background:#fff;color:#0f172a;">WhatsApp Paste</button>
+<input type="file" id="photoInput" accept="image/*" class="hidden" onchange="processSmartPhoto(event)">
+</div>
+</div>
+<div class="billing-workspace-grid">
+<div class="no-print">
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">1. Document Format &amp; Number Series தேர்வு செய்க</div>
+<div class="card-subtitle">ஒவ்வொன்றுக்கும் தனி Number Series உள்ளது • Estimate-ல் Stock குறையாது</div>
+</div>
+<button onclick="startNewDocument(true)" class="btn btn-amber btn-sm">+ Reset / New</button>
+</div>
+<div class="mode-switcher-grid">
+<button type="button" id="tabESTIMATE" onclick="switchDocMode('ESTIMATE')" class="mode-card">
+<h4 style="color:#b45309;">ESTIMATE / QUOTATION</h4>
+<div class="series-tag">Next No: <b id="seriesBadgeEST">EST-1001</b></div>
+<span class="stock-tag" style="background:#fef3c7;color:#92400e;">Stock குறையாது (No Stock Deduct)</span>
+</button>
+<button type="button" id="tabBILL" onclick="switchDocMode('BILL')" class="mode-card">
+<h4 style="color:#1d4ed8;">BILL (NO TAX)</h4>
+<div class="series-tag">Next No: <b id="seriesBadgeBILL">BILL-1001</b></div>
+<span class="stock-tag" style="background:#dbeafe;color:#1e40af;">Full Details • No GST • Stock -</span>
+</button>
+<button type="button" id="tabTAX" onclick="switchDocMode('TAX')" class="mode-card">
+<h4 style="color:#047857;">TAX INVOICE (GST)</h4>
+<div class="series-tag">Next No: <b id="seriesBadgeTAX">TAX-1001</b></div>
+<span class="stock-tag" style="background:#d1fae5;color:#065f46;">CGST / SGST / IGST • Stock -</span>
+</button>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">2. Customer, GSTIN &amp; All India State Code Details</div>
+<div class="card-subtitle">Tax Invoice மற்றும் Bill இரண்டிலும் வாடிக்கையாளர் &amp; State Code விவரங்கள் இடம்பெறும்</div>
+</div>
+<span id="activeModePill" class="badge badge-tax">TAX INVOICE MODE</span>
+</div>
+<div class="form-grid-4">
+<div class="field-group">
+<label>Document / Invoice No</label>
+<input type="text" id="billNo" class="field-input readonly-box">
+</div>
+<div class="field-group">
+<label>Invoice Date</label>
+<input type="text" id="docDateInput" class="field-input">
+</div>
+<div class="field-group ac-wrapper">
+<label>Customer / Party Name</label>
+<input type="text" id="custName" autocomplete="off" placeholder="பெயர் / நிறுவனம்" class="field-input" oninput="onCustomerSearchInput(this.value, 'custNameSuggestBox')" onfocus="onCustomerSearchInput(this.value, 'custNameSuggestBox')">
+<div id="custNameSuggestBox" class="ac-dropdown hidden"></div>
+</div>
+<div class="field-group ac-wrapper">
+<label>Mobile / Phone</label>
+<input type="text" id="cust
