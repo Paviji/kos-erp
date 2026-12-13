@@ -1973,16 +1973,35 @@ const KOS_ROUND_LOGO_URI = "data:image/webp;base64,UklGRnQZAABXRUJQVlA4WAoAAAAQA
 const FIREBASE_RTDB_URL = "https://yogam-fireworks-sivakasi-default-rtdb.firebaseio.com";
 const FIREBASE_ROOT = `/kos_erp_tenants/${T_PREFIX}`;
 const DEVICE_ID = "term_" + Math.random().toString(36).substring(2, 9);
-let appSettings = Object.assign({}, window.PRESET_SETTINGS);
+const _isYogamTenant = (window.TENANT_ID === "yogam_fireworks_erp");
+let appSettings = _isYogamTenant ? Object.assign({}, window.PRESET_SETTINGS) : {
+settingsPass: "admin123",
+name: (window.TENANT_ID || "NEW SHOP").replace(/_/g, " ").toUpperCase(),
+phone: "",
+gst: "",
+address: "Sivakasi, Tamil Nadu",
+logo: KOS_ROUND_LOGO_URI,
+upi: "",
+map: "",
+bank: "",
+aiApiKey: "",
+taxPrefix: "TAX-",
+billPrefix: "BILL-",
+estPrefix: "EST-",
+loginMode: "PIN",
+loginPin: "1234",
+loginUserId: "admin",
+loginPassword: "admin123"
+};
 let _hasLocalSettings = false;
 try {
 const s = localStorage.getItem(STORAGE_KEYS.SETTINGS);
 if (s) { appSettings = Object.assign({}, appSettings, JSON.parse(s)); _hasLocalSettings = true; }
 } catch(e) {}
-if (!_isDedicatedBuild && !_hasLocalSettings && window.TENANT_ID && window.TENANT_ID !== "yogam_fireworks_erp") {
+if (!_isDedicatedBuild && !_hasLocalSettings && window.TENANT_ID && !_isYogamTenant) {
 appSettings.name = window.TENANT_ID.replace(/_/g, " ").toUpperCase();
 }
-let productsList = window.PRESET_PRODUCTS.map(p => ({ ...p }));
+let productsList = _isYogamTenant ? window.PRESET_PRODUCTS.map(p => ({ ...p })) : [];
 try {
 const p = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
 if (p) {
@@ -2278,7 +2297,7 @@ if (btn) btn.innerText = orig;
 function renderAuthGateUI() {
 const logoEl = document.getElementById('authCompLogo');
 const nameEl = document.getElementById('authCompName');
-if (logoEl && appSettings.logo) logoEl.src = appSettings.logo;
+if (logoEl) logoEl.src = appSettings.logo || KOS_ROUND_LOGO_URI;
 if (nameEl) nameEl.innerText = appSettings.name || "YOGAM FIREWORKS";
 const mode = appSettings.loginMode || "PIN";
 const pinBox = document.getElementById('authPinBox');
@@ -3850,6 +3869,10 @@ if (stk <= 10) lowCnt++;
 });
 document.getElementById('totalStockValueLabel').innerText = "₹" + totalVal.toFixed(2);
 document.getElementById('lowStockCountLabel').innerText = lowCnt;
+if (productsList.length === 0) {
+tbody.innerHTML = `<tr><td colspan="8" class="text-center" style="padding:28px;color:#64748b;font-weight:700;">பொருட்கள் எதுவும் இல்லை — மேலே "+ Save Product &amp; Stock" அல்லது "Bulk Excel Import" மூலம் சேர்க்கவும்.</td></tr>`;
+return;
+}
 productsList.forEach((p, idx) => {
 if (q && !String(p.code).toLowerCase().includes(q) && !String(p.name).toLowerCase().includes(q)) return;
 const stk = Number(p.stock) || 0;
@@ -4416,16 +4439,17 @@ document.getElementById('billCompAddress').innerText = appSettings.address;
 document.getElementById('billUpiIdText').innerText = appSettings.upi;
 document.getElementById('billMapLink').href = appSettings.map || "#";
 document.getElementById('billBankInfo').innerText = appSettings.bank;
-if (appSettings.logo) {
+const activeLogo = appSettings.logo || KOS_ROUND_LOGO_URI;
+if (activeLogo) {
 const bL = document.getElementById('billLogo');
 const nL = document.getElementById('navLogo');
-if (bL && bL.getAttribute('data-logo-len') !== String(appSettings.logo.length)) {
-bL.src = appSettings.logo;
-bL.setAttribute('data-logo-len', String(appSettings.logo.length));
+if (bL && bL.getAttribute('data-logo-len') !== String(activeLogo.length)) {
+bL.src = activeLogo;
+bL.setAttribute('data-logo-len', String(activeLogo.length));
 }
-if (nL && nL.getAttribute('data-logo-len') !== String(appSettings.logo.length)) {
-nL.src = appSettings.logo;
-nL.setAttribute('data-logo-len', String(appSettings.logo.length));
+if (nL && nL.getAttribute('data-logo-len') !== String(activeLogo.length)) {
+nL.src = activeLogo;
+nL.setAttribute('data-logo-len', String(activeLogo.length));
 }
 }
 updateSeriesBadges();
