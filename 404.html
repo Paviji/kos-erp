@@ -161,11 +161,19 @@
   <a id="stShopCallBtn" href="tel:9790071662" class="store-call-btn">Call Shop</a>
 </header>
 <div class="store-hero-banner">
+  <div id="stGrandBannerWrap" class="store-grand-wrap hidden">
+    <div class="store-grand-badge">
+      <span class="sg-star">&#10022;</span>
+      <span id="stGrandBannerText">DIWALI SALE</span>
+      <span class="sg-star">&#10022;</span>
+    </div>
+  </div>
   <div class="store-hero-inner">
     <div>
       <span class="store-fest-pill">&#10024; DIRECT FACTORY PRICE &bull; LIVE STOCK</span>
       <h2 id="stHeroTitle" style="font-size:20px;font-weight:900;color:#fff;margin-top:6px;line-height:1.25;">Select Your Favourite Products</h2>
       <p style="font-size:12px;color:#e2e8f0;margin-top:3px;">Tap <b>+ Add</b> to pick items &bull; Instant WhatsApp &amp; UPI Order Confirmation</p>
+      <div id="stRuleTags" class="store-rule-tags hidden"></div>
     </div>
     <div id="stDiscBanner" class="store-disc-pill hidden"></div>
   </div>
@@ -182,14 +190,23 @@
   <div id="stProductsGrid" class="store-grid"></div>
 </div>
 <div id="stCartBar" class="store-cart-bar hidden">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <div class="store-cart-badge"><span id="stCartQty">0</span></div>
-    <div>
-      <div style="font-size:11px;color:#fde68a;font-weight:800;letter-spacing:0.3px;">TOTAL PAYABLE</div>
-      <div style="font-size:20px;font-weight:900;color:#fff;line-height:1.1;">&#8377;<span id="stCartTotal">0.00</span></div>
+  <div id="stMovBarWrap" class="store-mov-wrap hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:800;">
+      <span id="stMovText" style="color:#fde68a;">Add more to reach minimum order</span>
+      <span id="stMovPct" style="color:#a7f3d0;">0%</span>
     </div>
+    <div class="store-mov-track"><div id="stMovFill" class="store-mov-fill" style="width:0%;"></div></div>
   </div>
-  <button type="button" onclick="openStoreCheckoutModal()" class="store-checkout-btn">Place Order &rarr;</button>
+  <div class="store-cart-main">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="store-cart-badge"><span id="stCartQty">0</span></div>
+      <div>
+        <div id="stCartSubLbl" style="font-size:10.5px;color:#fde68a;font-weight:800;letter-spacing:0.3px;">TOTAL PAYABLE</div>
+        <div style="font-size:20px;font-weight:900;color:#fff;line-height:1.1;">&#8377;<span id="stCartTotal">0.00</span></div>
+      </div>
+    </div>
+    <button type="button" id="stPlaceOrderBtn" onclick="openStoreCheckoutModal()" class="store-checkout-btn">Place Order &rarr;</button>
+  </div>
 </div>
 <div id="stCheckoutModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeStoreCheckoutModal()">
   <div class="modal-box" style="max-width:480px;border:2px solid #fbbf24;">
@@ -1457,7 +1474,7 @@ Enable Website Webhook Sync
 </div>
 </div>
 <div style="border-top:1px dashed #c4b5fd;margin-top:12px;padding-top:12px;">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
 <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#065f46;text-transform:none;margin:0;cursor:pointer;">
 <input type="checkbox" id="cfgStoreEnabled" checked style="width:16px;height:16px;">
 Enable Built-in Online Order Catalog Link (?store=1)
@@ -1465,6 +1482,26 @@ Enable Built-in Online Order Catalog Link (?store=1)
 <div style="display:flex;align-items:center;gap:6px;">
 <span style="font-size:11.5px;font-weight:800;color:#475569;">Store Discount (%):</span>
 <input type="number" id="cfgStoreDiscount" min="0" max="90" value="0" class="field-input text-center" style="width:74px;padding:5px;font-weight:800;">
+</div>
+</div>
+<div class="form-grid-2" style="gap:10px;margin-bottom:10px;">
+<div class="field-group">
+<label>Top Center Grand Banner Text (Optional)</label>
+<input type="text" id="cfgStoreBannerText" maxlength="60" placeholder="e.g. DIWALI MEGA SALE 2026" class="field-input" style="font-weight:800;color:#b45309;">
+</div>
+<div class="field-group">
+<label>Minimum Order Value (₹) — 0 = No Limit</label>
+<input type="number" id="cfgStoreMinOrder" min="0" value="0" placeholder="e.g. 2000" class="field-input" style="font-weight:800;color:#dc2626;">
+</div>
+<div class="field-group span-2" style="background:#ffffff;border:1px solid #ddd6fe;border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#4c1d95;text-transform:none;margin:0;cursor:pointer;">
+<input type="checkbox" id="cfgStoreFreightEnabled" onchange="toggleStoreFreightInput()" style="width:16px;height:16px;">
+Add Packing / Freight Charges in Online Store (ON / OFF)
+</label>
+<div id="cfgStoreFreightWrap" style="display:flex;align-items:center;gap:6px;">
+<span style="font-size:11.5px;font-weight:800;color:#475569;">Charge (₹):</span>
+<input type="number" id="cfgStoreFreightAmt" min="0" value="0" placeholder="e.g. 150" class="field-input text-center" style="width:92px;padding:5px 8px;font-weight:900;color:#0f172a;">
+</div>
 </div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;">
