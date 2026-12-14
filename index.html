@@ -185,6 +185,10 @@
 <span>Monthly Chit / Saving Fund</span>
 <span class="nav-badge indigo" id="sideChitCount">0</span>
 </button>
+<button class="nav-btn" id="nav-accounts" onclick="switchErpSection('accounts')">
+<span>Cashbook, Expenses &amp; Closing</span>
+<span class="nav-badge success">LEDGER</span>
+</button>
 <div class="nav-section-title">Configuration</div>
 <button class="nav-btn" id="nav-settings" onclick="switchErpSection('settings')">
 <span>Company, GST &amp; Series</span>
@@ -442,7 +446,20 @@
 <div style="text-align:right;border-left:2px solid #e2e8f0;padding-left:16px;">
 <div style="font-size:11px;font-weight:900;color:#64748b;text-transform:uppercase;">Grand Total Payable</div>
 <div style="font-size:30px;font-weight:900;color:#dc2626;line-height:1.1;margin:4px 0;">₹<span id="summaryGrandTotal">0.00</span></div>
+<div id="summaryChitAppliedLine" class="hidden" style="font-size:12px;font-weight:800;color:#4f46e5;">Chit Paid: -₹<span id="summaryChitAmt">0.00</span> | Bal: ₹<span id="summaryNetBal">0.00</span></div>
 <div id="stockActionNote" style="font-size:11.5px;font-weight:800;color:#059669;">Save/Print செய்தால் Stock குறையும்</div>
+</div>
+</div>
+<div id="billChitBanner" class="hidden" style="margin-top:12px;background:#eef2ff;border:1.5px solid #818cf8;border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+<div>
+<div style="font-size:12.5px;font-weight:900;color:#3730a3;" id="billChitTitle">Chit Fund Balance Available!</div>
+<div style="font-size:11.5px;color:#475569;font-weight:700;" id="billChitDetail">-</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#3730a3;cursor:pointer;">
+<input type="checkbox" id="applyChitCheck" onchange="calculateTotals(); persistActiveDraft();" style="width:16px;height:16px;"> Adjust in Bill (₹):
+</label>
+<input type="number" id="chitApplyAmt" min="0" value="0" oninput="calculateTotals(); persistActiveDraft();" class="field-input text-center" style="width:95px;padding:5px 8px;font-weight:900;color:#4f46e5;">
 </div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px;">
@@ -550,6 +567,10 @@
 <div style="display:flex;justify-content:space-between;color:#64748b;font-size:10.5px;">
 <span>Round Off:</span>
 <span>₹<span id="billPreviewRoundOff">0.00</span></span>
+</div>
+<div id="previewChitRow" class="hidden" style="display:flex;justify-content:space-between;color:#4338ca;font-weight:800;font-size:11px;border-top:1px dashed #cbd5e1;padding-top:3px;">
+<span>Chit Fund Adjusted (Paid):</span>
+<span>-₹<span id="billPreviewChitAmt">0.00</span></span>
 </div>
 </div>
 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;margin-top:8px;font-size:10.5px;color:#334155;">
@@ -986,6 +1007,115 @@
 </div>
 </div>
 </section>
+<section id="sec-accounts" class="hidden">
+<div class="kpi-grid">
+<div class="kpi-card">
+<div class="kpi-label">Total Sales (<span id="accScopeLbl1">Today</span>)</div>
+<div class="kpi-value" style="color:#4f46e5;" id="accKpiSales">₹0.00</div>
+<div class="kpi-sub" id="accKpiSalesSub">Cash: ₹0 | Bank: ₹0 | Credit: ₹0</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Cash in Hand (Closing)</div>
+<div class="kpi-value" style="color:#059669;" id="accKpiCashHand">₹0.00</div>
+<div class="kpi-sub" id="accKpiCashSub">Open + Cash In − Cash Exp</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Bank / UPI Ledger (QR &amp; Online)</div>
+<div class="kpi-value" style="color:#2563eb;" id="accKpiBankBal">₹0.00</div>
+<div class="kpi-sub" id="accKpiBankSub">UPI/QR Bills + Chit − Bank Exp</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Total Expenses (<span id="accScopeLbl2">Today</span>)</div>
+<div class="kpi-value" style="color:#dc2626;" id="accKpiExpenses">₹0.00</div>
+<div class="kpi-sub" id="accKpiClosingSub">Net Closing (Cash+Bank): ₹0.00</div>
+</div>
+</div>
+<div style="background:#0f172a;color:#e2e8f0;border-radius:14px;padding:12px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px;">
+<div><b style="color:#fbbf24;">Accounting Golden Rules:</b> <b>Real A/c</b> (Cash/Bank: Debit In, Credit Out) &bull; <b>Personal A/c</b> (Customer/Chit: Debit Receiver, Credit Giver) &bull; <b>Nominal A/c</b> (Expenses Debit, Sales Income Credit)</div>
+<div style="display:flex;align-items:center;gap:6px;">
+<span style="color:#cbd5e1;font-weight:700;">Opening Cash (₹):</span>
+<input type="number" id="accOpeningCashInput" value="0" onchange="saveOpeningCash(this.value)" style="width:92px;padding:4px 8px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#fbbf24;font-weight:900;text-align:right;">
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">+ Add Daily Shop Expense (தினசரி செலவுகள்)</div>
+<div class="card-subtitle">அன்றாட செலவுகளை (Cash / Bank) பதிவு செய்தால் Day Closing &amp; Cash in Hand தானாக துல்லியமாக கணக்கிடப்படும்</div>
+</div>
+</div>
+<div class="form-grid-4" style="align-items:end;gap:10px;">
+<div class="field-group"><label>Date *</label><input type="date" id="expDateInput" class="field-input" style="font-weight:700;"></div>
+<div class="field-group"><label>Expense Category *</label>
+<select id="expCatInput" class="field-select" style="font-weight:700;">
+<option value="Shop Maintenance">Shop Maintenance / Tea / Snacks</option>
+<option value="Packing & Transport">Packing / Lorry / Transport</option>
+<option value="Staff Salary / Bata">Staff Salary / Daily Bata</option>
+<option value="Purchase / Supplier">Stock Purchase / Supplier Pay</option>
+<option value="Rent / EB / Internet">Shop Rent / EB / Internet</option>
+<option value="Owner Drawings">Owner Withdrawal / Drawings</option>
+<option value="Other Expense">Other Misc Expense</option>
+</select>
+</div>
+<div class="field-group"><label>Paid From *</label>
+<select id="expModeInput" class="field-select" style="font-weight:800;">
+<option value="Cash">Cash in Hand (Cash A/c)</option>
+<option value="Bank">Bank / UPI (Bank A/c)</option>
+</select>
+</div>
+<div class="field-group"><label>Amount (₹) *</label><input type="number" id="expAmtInput" placeholder="0.00" class="field-input" style="font-weight:900;"></div>
+<div class="field-group span-3" style="grid-column:span 3;"><label>Description / Voucher Note</label><input type="text" id="expNoteInput" placeholder="எ.கா: டீ செலவு, லாரி வாடகை, ஸ்டாப் பேட்டா..." class="field-input"></div>
+<div class="field-group"><button type="button" onclick="addDailyExpense()" class="btn btn-primary" style="width:100%;height:42px;">+ Save Expense</button></div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Date-Wise Cashbook, Bank Ledger &amp; Day Closing Register</div>
+<div class="card-subtitle">QR Scan / UPI பில்கள் தானாக Bank Ledger-லும், Cash பில்கள் Cash A/c-லும் Bill No &amp; Customer பெயருடன் பதிவாகும்</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+<select id="accPeriodMode" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:135px;padding:7px 10px;font-weight:800;">
+<option value="DAY">Selected Date</option>
+<option value="MONTH">This Month</option>
+<option value="ALL">All Dates</option>
+</select>
+<input type="date" id="accDateFilter" onchange="accPage=1; renderAccountsView()" class="field-input" style="width:155px;padding:7px 10px;font-weight:800;">
+<select id="accLedgerFilter" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:150px;padding:7px 10px;font-weight:700;">
+<option value="ALL">All Accounts</option>
+<option value="Cash">Cash A/c Only</option>
+<option value="Bank">Bank / UPI Only</option>
+<option value="Credit">Credit / Debtors</option>
+<option value="Expense">Expenses Only</option>
+</select>
+<button type="button" onclick="exportAccountsExcel()" class="btn btn-emerald btn-sm">Export Daybook Excel</button>
+</div>
+</div>
+<div class="table-wrap">
+<table class="erp-table">
+<thead>
+<tr>
+<th>Date</th>
+<th>Ref / Bill No</th>
+<th>Particulars (Customer / Expense)</th>
+<th>Account &amp; Golden Rule</th>
+<th class="text-right">Debit (In ₹)</th>
+<th class="text-right">Credit (Out ₹)</th>
+<th class="text-center">Del</th>
+</tr>
+</thead>
+<tbody id="accountsLedgerBody"></tbody>
+</table>
+<div class="pager-bar">
+<span id="accPageInfo">Showing 0 of 0</span>
+<div style="display:flex;gap:8px;">
+<button type="button" onclick="changeAccPage(-1)" class="btn btn-outline btn-sm">Prev</button>
+<button type="button" onclick="changeAccPage(1)" class="btn btn-outline btn-sm">Next</button>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="sec-settings" class="hidden">
 <div class="card" style="max-width:820px;">
 <div class="card-header">
@@ -1045,8 +1175,27 @@
 <input type="url" id="cfgGatewayLink" placeholder="https://rzp.io/l/yourshop (Optional for Card/NetBanking)" class="field-input">
 </div>
 <div class="field-group span-2">
-<label>Bank Account Details</label>
+<label>Primary Bank Account Details (Bill / Estimate)</label>
 <input type="text" id="cfgBankInfo" class="field-input">
+</div>
+<div class="field-group span-2" style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+<div style="font-size:12px;font-weight:900;color:#166534;">GST Tax Invoice — Separate UPI &amp; Bank Account</div>
+<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#065f46;text-transform:none;margin:0;cursor:pointer;">
+<input type="checkbox" id="cfgSameGstAccount" checked onchange="toggleGstAccountFields()" style="width:16px;height:16px;">
+Use Same UPI &amp; Bank for All (GST + Bill + Estimate)
+</label>
+</div>
+<div id="cfgGstAccountWrap" class="form-grid-2 hidden" style="margin-top:8px;">
+<div class="field-group">
+<label>GST Tax Invoice UPI ID</label>
+<input type="text" id="cfgGstUpiId" placeholder="gstshop@okaxis (Only for GST Tax Invoice)" class="field-input">
+</div>
+<div class="field-group">
+<label>GST Tax Invoice Bank Details</label>
+<input type="text" id="cfgGstBankInfo" placeholder="Current A/C No | IFSC | Bank Name" class="field-input">
+</div>
+</div>
 </div>
 <div class="field-group span-2">
 <label>Google Maps Location URL</label>
