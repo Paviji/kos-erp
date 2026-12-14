@@ -11,3 +11,13 @@
 .notif-card.urgent{background:#fef2f2;border-color:#fca5a5}
 .notif-card.quote{background:#fffbeb;border-color:#fde68a}
 .notif-card.custom{background:#eef2ff;border-color:#c7d2fe}
+.badge-web{background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}
+.store-shell{min-height:100vh;background:#f8fafc;padding-bottom:92px}
+.store-hdr{position:sticky;top:0;z-index:45;background:#0f172a;color:#fff;padding:12px 16px;border-bottom:2px solid #f59e0b;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.store-wrap{max-width:960px;margin:0 auto;padding:14px}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.store-item{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.store-stepper{display:inline-flex;align-items:center;gap:8px;background:#f1f5f9;border-radius:10px;padding:3px}
+.store-stepper button{width:30px;height:30px;border-radius:8px;border:none;background:#0f172a;color:#fff;font-weight:900;font-size:15px;cursor:pointer}
+.store-stepper span{min-width:22px;text-align:center;font-weight:900;font-size:14px}
+.store-cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0f172a;color:#fff;padding:12px 16px;border-top:2px solid #f59e0b;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px rgba(0,0,0,0.22)}
