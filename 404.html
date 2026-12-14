@@ -223,10 +223,26 @@
 <button onclick="switchErpSection('billing'); startNewDocument(true);" class="btn btn-dark btn-sm">+ New Bill</button>
 <button onclick="switchErpSection('salesanalysis')" class="btn btn-amber btn-sm">Fast / Zero Sales</button>
 <button onclick="switchErpSection('gst')" class="btn btn-outline btn-sm">GST Export</button>
+<button type="button" id="notifBellBtn" onclick="openNotificationModal()" class="notif-bell-btn" title="Notifications &amp; Daily Quote">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  <span>Alerts</span>
+  <span id="notifBadgeCount" class="notif-dot hidden">0</span>
+</button>
 <button onclick="logoutAppSession()" class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5;">Lock App</button>
 </div>
 </header>
 <div class="workspace-pad">
+<div id="topAlertStrip" class="top-alert-strip hidden no-print">
+  <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px;">
+    <span id="topAlertTag" class="badge badge-est">NOTICE</span>
+    <span id="topAlertText">-</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <a id="topAlertLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm hidden" style="color:#0f172a;text-decoration:none;">Open</a>
+    <button type="button" onclick="openNotificationModal()" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">All Alerts</button>
+    <button type="button" onclick="dismissTopAlertStrip()" style="background:none;border:none;color:#cbd5e1;font-weight:900;font-size:15px;cursor:pointer;padding:2px 6px;">&times;</button>
+  </div>
+</div>
 <section id="sec-billing">
 <div class="ai-strip no-print">
 <div>
@@ -1074,11 +1090,17 @@
 <div class="field-group"><button type="button" onclick="addDailyExpense()" class="btn btn-primary" style="width:100%;height:42px;">+ Save Expense</button></div>
 </div>
 </div>
-<div class="card">
+<div class="acc-subtabs">
+  <button type="button" id="accTab-ledger" class="acc-subtab active" onclick="switchAccSubTab('ledger')">General Ledger &amp; Running Balance</button>
+  <button type="button" id="accTab-trial" class="acc-subtab" onclick="switchAccSubTab('trial')">Trial Balance (Dr == Cr)</button>
+  <button type="button" id="accTab-pnl" class="acc-subtab" onclick="switchAccSubTab('pnl')">Profit &amp; Loss (P&amp;L) &amp; Chart of Accounts</button>
+</div>
+
+<div id="accPane-ledger" class="card">
 <div class="card-header">
 <div>
-<div class="card-title">Date-Wise Cashbook, Bank Ledger &amp; Day Closing Register</div>
-<div class="card-subtitle">QR Scan / UPI பில்கள் தானாக Bank Ledger-லும், Cash பில்கள் Cash A/c-லும் Bill No &amp; Customer பெயருடன் பதிவாகும்</div>
+<div class="card-title">Double-Entry General Ledger, Cashbook &amp; Running Balance</div>
+<div class="card-subtitle">Zero-Storage Engine • ஒவ்வொரு Account Head-க்கும் Auto Running Balance &amp; Golden Rules</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
 <select id="accPeriodMode" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:135px;padding:7px 10px;font-weight:800;">
@@ -1087,14 +1109,18 @@
 <option value="ALL">All Dates</option>
 </select>
 <input type="date" id="accDateFilter" onchange="accPage=1; renderAccountsView()" class="field-input" style="width:155px;padding:7px 10px;font-weight:800;">
-<select id="accLedgerFilter" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:150px;padding:7px 10px;font-weight:700;">
-<option value="ALL">All Accounts</option>
-<option value="Cash">Cash A/c Only</option>
-<option value="Bank">Bank / UPI Only</option>
-<option value="Credit">Credit / Debtors</option>
-<option value="Expense">Expenses Only</option>
+<select id="accLedgerFilter" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:185px;padding:7px 10px;font-weight:700;">
+<option value="ALL">All Journal Entries</option>
+<option value="CASH">Cash-in-Hand (Asset)</option>
+<option value="BANK">QR / Bank A/c (Asset)</option>
+<option value="DEBTORS">Sundry Debtors / Credit</option>
+<option value="GST_SALES">GST Sales A/c (Income)</option>
+<option value="NONGST_SALES">Non-GST Sales A/c (Income)</option>
+<option value="GST_TAX">Output GST Liability</option>
+<option value="CHIT_LIAB">Chit Fund Liability A/c</option>
+<option value="EXPENSE">Shop Expenses A/c</option>
 </select>
-<button type="button" onclick="exportAccountsExcel()" class="btn btn-emerald btn-sm">Export Daybook Excel</button>
+<button type="button" onclick="exportAccountsExcel()" class="btn btn-emerald btn-sm">Export Ledger Excel</button>
 </div>
 </div>
 <div class="table-wrap">
@@ -1103,10 +1129,11 @@
 <tr>
 <th>Date</th>
 <th>Ref / Bill No</th>
-<th>Particulars (Customer / Expense)</th>
-<th>Account &amp; Golden Rule</th>
-<th class="text-right">Debit (In ₹)</th>
-<th class="text-right">Credit (Out ₹)</th>
+<th>Particulars (Customer / Voucher)</th>
+<th>Account Head &amp; Golden Rule</th>
+<th class="text-right">Debit (₹)</th>
+<th class="text-right">Credit (₹)</th>
+<th class="text-right">Running Balance</th>
 <th class="text-center">Del</th>
 </tr>
 </thead>
@@ -1119,6 +1146,85 @@
 <button type="button" onclick="changeAccPage(1)" class="btn btn-outline btn-sm">Next</button>
 </div>
 </div>
+</div>
+</div>
+
+<div id="accPane-trial" class="card hidden">
+<div class="card-header">
+<div>
+<div class="card-title">Auto Trial Balance Statement (Double-Entry Verification)</div>
+<div class="card-subtitle">Total Debit == Total Credit சரிபார்ப்பு • Selected Period-க்கான அனைத்து Master Heads</div>
+</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+<span id="trialBalanceCheckBadge" class="badge badge-tax">BALANCED</span>
+<button type="button" onclick="exportTrialBalanceExcel()" class="btn btn-emerald btn-sm">Export Trial Balance</button>
+</div>
+</div>
+<div class="table-wrap">
+<table class="erp-table">
+<thead>
+<tr>
+<th>Account Head (Chart of Accounts)</th>
+<th>Category / Rule Type</th>
+<th class="text-right">Total Debit (₹)</th>
+<th class="text-right">Total Credit (₹)</th>
+<th class="text-right">Closing Balance</th>
+</tr>
+</thead>
+<tbody id="trialBalanceBody"></tbody>
+<tfoot>
+<tr style="background:#f8fafc;font-weight:900;border-top:2px solid #cbd5e1;">
+<td colspan="2">GRAND TOTAL (DOUBLE-ENTRY CHECK)</td>
+<td class="text-right" id="tbTotalDr" style="color:#059669;">₹0.00</td>
+<td class="text-right" id="tbTotalCr" style="color:#dc2626;">₹0.00</td>
+<td class="text-right" id="tbDiffText">Diff: ₹0.00</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+
+<div id="accPane-pnl" class="card hidden">
+<div class="card-header">
+<div>
+<div class="card-title">Profit &amp; Loss (P&amp;L) Summary &amp; Chart of Accounts</div>
+<div class="card-subtitle">மொத்த விற்பனை வருமானம் (GST + Non-GST) vs மொத்த கடை செலவுகள் = நிகர லாபம் / நஷ்டம்</div>
+</div>
+<button type="button" onclick="exportPnlExcel()" class="btn btn-emerald btn-sm">Export P&amp;L Excel</button>
+</div>
+<div class="kpi-grid" style="margin-bottom:18px;">
+<div class="kpi-card">
+<div class="kpi-label">Total Sales Income (Net of GST)</div>
+<div class="kpi-value" style="color:#059669;" id="pnlTotalIncome">₹0.00</div>
+<div class="kpi-sub" id="pnlIncomeSplit">GST Sales: ₹0 | Non-GST: ₹0</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Total Operating Expenses</div>
+<div class="kpi-value" style="color:#dc2626;" id="pnlTotalExp">₹0.00</div>
+<div class="kpi-sub" id="pnlExpCount">0 Expense Vouchers</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Net Profit / (Loss)</div>
+<div class="kpi-value" style="color:#4338ca;" id="pnlNetProfit">₹0.00</div>
+<div class="kpi-sub" id="pnlMarginPct">Profit Margin: 0%</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">GST Output Tax Collected</div>
+<div class="kpi-value" style="color:#d97706;" id="pnlGstCollected">₹0.00</div>
+<div class="kpi-sub">Liability Payable to Govt</div>
+</div>
+</div>
+<div class="table-wrap">
+<table class="erp-table">
+<thead>
+<tr>
+<th>P&amp;L Head / Expense Category</th>
+<th>Account Classification</th>
+<th class="text-right">Amount (₹)</th>
+</tr>
+</thead>
+<tbody id="pnlBreakdownBody"></tbody>
+</table>
 </div>
 </div>
 </section>
@@ -1440,6 +1546,18 @@ Creater and Founder by <span style="color:#fbbf24;font-weight:900;font-size:15px
 </div>
 </div>
 <p style="font-size:11px;color:#94a3b8;line-height:1.5;">Sivakasi's Trusted Custom Business Software, E-Commerce &amp; Automation Solutions</p>
+</div>
+</div>
+<div id="notifModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeNotificationModal()">
+<div class="modal-box" style="max-width:560px;">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px;">
+<div>
+<h3 style="font-size:17px;font-weight:900;color:#0f172a;">Notifications, Alerts &amp; Daily Motivation</h3>
+<div style="font-size:11.5px;color:#64748b;font-weight:700;">KING OF SIVAKASI ERP — Live Updates &amp; Subscription Alerts</div>
+</div>
+<button type="button" onclick="closeNotificationModal()" class="btn btn-outline btn-sm">Close</button>
+</div>
+<div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
 <script src="/assets/app.min.js" defer></script>
