@@ -71,9 +71,10 @@
 <div>Current Plan: <b id="lockPlanName">Not Activated</b></div>
 <div>Valid Till: <b id="lockExpiryDate">-</b></div>
 </div>
+<a id="lockOnlineRenewBtn" href="https://kingofsivakasi.com/#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="width:100%;margin-bottom:10px;text-decoration:none;font-weight:900;">Renew Online Instantly (UPI / Card) &rarr;</a>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
 <a href="tel:9790071662" class="btn btn-amber" style="text-decoration:none;color:#0f172a;font-weight:900;">Call 9790071662</a>
-<a id="lockWaRenewBtn" href="https://wa.me/919790071662" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="text-decoration:none;font-weight:900;">WhatsApp Renew</a>
+<a id="lockWaRenewBtn" href="https://wa.me/919790071662" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="text-decoration:none;font-weight:900;">WhatsApp Support</a>
 </div>
 <button type="button" id="recheckLicBtn" onclick="recheckLicenseFromServer()" class="btn btn-indigo" style="width:100%;">Already Renewed? Check &amp; Unlock</button>
 <p style="margin-top:14px;font-size:11px;color:#94a3b8;font-weight:700;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
@@ -112,15 +113,20 @@
 <div style="font-size:11.5px;color:#475569;margin-top:2px;">Merchant UPI: <b id="chitPayUpiId">-</b></div>
 </div>
 </div>
-<a id="chitPayUpiBtn" href="#" onclick="markChitUpiStarted()" class="btn btn-emerald btn-lg" style="width:100%;text-decoration:none;">Pay via UPI App (GPay / PhonePe)</a>
-<button type="button" id="chitPersonalCopyPrimaryBtn" onclick="copyChitPayUpiId()" class="btn btn-emerald btn-lg hidden" style="width:100%;">1. Copy UPI ID (Pay in GPay / PhonePe)</button>
+<a id="chitPayUpiBtn" href="#" onclick="markChitUpiStarted()" class="btn btn-emerald btn-lg" style="width:100%;text-decoration:none;">Pay Now via UPI App (Direct Pay)</a>
+<div id="chitMerchantAppRow" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;">
+<a id="chitGpayBtn" href="#" onclick="markChitUpiStarted()" class="btn btn-outline btn-sm" style="text-decoration:none;font-weight:800;">GPay</a>
+<a id="chitPhonepeBtn" href="#" onclick="markChitUpiStarted()" class="btn btn-outline btn-sm" style="text-decoration:none;font-weight:800;">PhonePe</a>
+<a id="chitPaytmBtn" href="#" onclick="markChitUpiStarted()" class="btn btn-outline btn-sm" style="text-decoration:none;font-weight:800;">Paytm</a>
+</div>
+<button type="button" id="chitPersonalCopyPrimaryBtn" onclick="personalUpiCopyAndOpen()" class="btn btn-emerald btn-lg hidden" style="width:100%;">Copy UPI ID &amp; Open UPI App</button>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;">
 <button type="button" onclick="copyChitPayUpiId()" class="btn btn-outline btn-sm" style="width:100%;">Copy UPI ID</button>
 <button type="button" onclick="downloadChitQr()" class="btn btn-outline btn-sm" style="width:100%;">Save QR Image</button>
 </div>
 <a id="chitPayGatewayBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-indigo hidden" style="width:100%;margin-top:9px;text-decoration:none;">Pay via Card / NetBanking Gateway</a>
 <div id="chitPersonalUpiNote" class="hidden" style="margin-top:9px;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-weight:700;text-align:left;line-height:1.45;">
-<b>Personal UPI வழிமுறை:</b> மேலே <b>Copy UPI ID</b> அழுத்தி உங்கள் GPay / PhonePe-ல் Paste செய்து Pay செய்யவும் (அல்லது மற்றொரு மொபைலில் QR Scan செய்யவும்). பின் கீழே <b>I Paid — Notify Shop</b> அழுத்தவும்.
+<b>Personal UPI:</b> மேலே அழுத்தியதும் UPI ID தானாக Copy ஆகி UPI App திறக்கும் — Amount உள்ளிட்டு Pay செய்யவும் (அல்லது Save QR பயன்படுத்தவும்).
 </div>
 <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;">
 <div style="font-size:11px;color:#64748b;margin-bottom:6px;">QR Code Scan செய்தும் Pay செய்யலாம்</div>
@@ -979,8 +985,9 @@
 <div class="field-group"><label>WhatsApp Mobile *</label><input type="tel" id="chitNewPhone" placeholder="10 Digit Mobile" class="field-input"></div>
 <div class="field-group"><label>Scheme Name</label><input type="text" id="chitNewScheme" value="Diwali 2026" class="field-input"></div>
 <div class="field-group"><label>Monthly Amount (₹) *</label><input type="number" id="chitNewAmt" placeholder="1000" class="field-input" style="font-weight:800;"></div>
-<div class="field-group"><label>Total Months</label><input type="number" id="chitNewMonths" value="10" min="1" max="60" class="field-input text-center" style="font-weight:800;"></div>
-<div class="field-group span-2"><label>Note / Address (Optional)</label><input type="text" id="chitNewNote" placeholder="Area / Group No" class="field-input"></div>
+<div class="field-group"><label>Target Months</label><input type="number" id="chitNewMonths" value="10" min="1" max="60" class="field-input text-center" style="font-weight:800;"></div>
+<div class="field-group"><label>Bonus Months (0/1/2)</label><input type="number" id="chitNewBonus" value="1" min="0" max="6" class="field-input text-center" style="font-weight:800;"></div>
+<div class="field-group"><label>Note / Address</label><input type="text" id="chitNewNote" placeholder="Area / Group No" class="field-input"></div>
 <div class="field-group"><button type="button" onclick="addChitMember()" class="btn btn-dark" style="width:100%;height:42px;">+ Add Member</button></div>
 </div>
 </div>
@@ -1194,6 +1201,33 @@ Use Same UPI &amp; Bank for All (GST + Bill + Estimate)
 <div class="field-group">
 <label>GST Tax Invoice Bank Details</label>
 <input type="text" id="cfgGstBankInfo" placeholder="Current A/C No | IFSC | Bank Name" class="field-input">
+</div>
+</div>
+</div>
+<div class="field-group span-2" style="background:#eef2ff;border:1.5px solid #a5b4fc;border-radius:12px;padding:14px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+<div style="font-size:12px;font-weight:900;color:#3730a3;">Monthly Chit / Saving Fund Module (Optional)</div>
+<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#312e81;text-transform:none;margin:0;cursor:pointer;">
+<input type="checkbox" id="cfgEnableChit" checked onchange="toggleChitConfigFields()" style="width:16px;height:16px;">
+Enable Monthly Chit Module for this Company
+</label>
+</div>
+<div id="cfgChitSchemeWrap" class="form-grid-2" style="margin-top:8px;">
+<div class="field-group">
+<label>Default Chit Scheme Name</label>
+<input type="text" id="cfgChitSchemeName" placeholder="Diwali 2026" class="field-input">
+</div>
+<div class="field-group">
+<label>Default Monthly Amount (₹)</label>
+<input type="number" id="cfgChitDefaultAmt" placeholder="1000" class="field-input">
+</div>
+<div class="field-group">
+<label>Default Target Months (e.g. 10 / 12)</label>
+<input type="number" id="cfgChitDefaultMonths" value="10" min="1" max="60" class="field-input">
+</div>
+<div class="field-group">
+<label>Default Bonus Months (e.g. 1 or 0)</label>
+<input type="number" id="cfgChitDefaultBonus" value="1" min="0" max="6" class="field-input">
 </div>
 </div>
 </div>
