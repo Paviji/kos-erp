@@ -151,38 +151,54 @@
 </div>
 <div id="customerStoreView" class="store-shell hidden">
 <header class="store-hdr">
-  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-    <img id="stShopLogo" src="" width="40" height="40" style="width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;flex-shrink:0;" alt="Logo">
+  <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+    <img id="stShopLogo" src="" width="44" height="44" class="store-logo-ring" alt="Logo">
     <div style="min-width:0;">
-      <div id="stShopName" style="font-size:15.5px;font-weight:900;color:#fbbf24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ONLINE ORDER STORE</div>
+      <div id="stShopName" style="font-size:16px;font-weight:900;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.3px;">ONLINE ORDER STORE</div>
       <div id="stShopMeta" style="font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live Stock &amp; Direct Factory Price</div>
     </div>
   </div>
-  <a id="stShopCallBtn" href="tel:9790071662" class="btn btn-amber btn-sm" style="color:#0f172a;text-decoration:none;font-weight:900;">Call Shop</a>
+  <a id="stShopCallBtn" href="tel:9790071662" class="store-call-btn">Call Shop</a>
 </header>
-<div class="store-wrap">
-  <div id="stDiscBanner" class="hidden" style="background:linear-gradient(90deg,#059669,#10b981);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px;font-weight:800;text-align:center;"></div>
-  <div style="display:flex;gap:8px;margin-bottom:14px;">
-    <input type="text" id="stSearchInput" oninput="renderStoreProducts()" placeholder="Search product name or code..." class="field-input" style="font-weight:700;">
+<div class="store-hero-banner">
+  <div class="store-hero-inner">
+    <div>
+      <span class="store-fest-pill">&#10024; DIRECT FACTORY PRICE &bull; LIVE STOCK</span>
+      <h2 id="stHeroTitle" style="font-size:20px;font-weight:900;color:#fff;margin-top:6px;line-height:1.25;">Select Your Favourite Products</h2>
+      <p style="font-size:12px;color:#e2e8f0;margin-top:3px;">Tap <b>+ Add</b> to pick items &bull; Instant WhatsApp &amp; UPI Order Confirmation</p>
+    </div>
+    <div id="stDiscBanner" class="store-disc-pill hidden"></div>
   </div>
-  <div id="stStatusMsg" style="text-align:center;padding:30px;color:#64748b;font-weight:800;">Loading Live Products...</div>
+</div>
+<div class="store-wrap">
+  <div class="store-toolbar">
+    <input type="text" id="stSearchInput" oninput="renderStoreProducts()" placeholder="Search product name or code..." class="field-input store-search-inp">
+    <div class="store-filter-pills">
+      <button type="button" id="stTabAll" class="store-fpill active" onclick="setStoreFilterMode('ALL')">All (<span id="stCountAll">0</span>)</button>
+      <button type="button" id="stTabSel" class="store-fpill" onclick="setStoreFilterMode('SELECTED')">Selected (<span id="stCountSel">0</span>)</button>
+    </div>
+  </div>
+  <div id="stStatusMsg" style="text-align:center;padding:34px;color:#64748b;font-weight:800;">Loading Live Products...</div>
   <div id="stProductsGrid" class="store-grid"></div>
 </div>
 <div id="stCartBar" class="store-cart-bar hidden">
-  <div>
-    <div style="font-size:11px;color:#cbd5e1;font-weight:700;"><span id="stCartQty">0</span> Items Selected</div>
-    <div style="font-size:19px;font-weight:900;color:#fbbf24;">&#8377;<span id="stCartTotal">0.00</span></div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="store-cart-badge"><span id="stCartQty">0</span></div>
+    <div>
+      <div style="font-size:11px;color:#fde68a;font-weight:800;letter-spacing:0.3px;">TOTAL PAYABLE</div>
+      <div style="font-size:20px;font-weight:900;color:#fff;line-height:1.1;">&#8377;<span id="stCartTotal">0.00</span></div>
+    </div>
   </div>
-  <button type="button" onclick="openStoreCheckoutModal()" class="btn btn-emerald" style="padding:11px 20px;font-size:14px;font-weight:900;">Place Order &rarr;</button>
+  <button type="button" onclick="openStoreCheckoutModal()" class="store-checkout-btn">Place Order &rarr;</button>
 </div>
 <div id="stCheckoutModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeStoreCheckoutModal()">
-  <div class="modal-box" style="max-width:480px;">
+  <div class="modal-box" style="max-width:480px;border:2px solid #fbbf24;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
-      <h3 style="font-size:17px;font-weight:900;">Confirm Your Order</h3>
+      <h3 style="font-size:17px;font-weight:900;color:#0f172a;">Confirm Your Order</h3>
       <button type="button" onclick="closeStoreCheckoutModal()" class="btn btn-outline btn-sm">Close</button>
     </div>
     <div id="stFormPane">
-      <div id="stOrderSummaryMini" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;"></div>
+      <div id="stOrderSummaryMini" style="background:linear-gradient(135deg,#fffbeb,#eef2ff);border:1.5px solid #fde68a;border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:12.5px;"></div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div class="field-group"><label>Your Name *</label><input type="text" id="stCustName" class="field-input" placeholder="Full Name"></div>
         <div class="field-group"><label>WhatsApp / Mobile Number *</label><input type="tel" id="stCustPhone" class="field-input" placeholder="10 Digit Mobile" maxlength="12"></div>
