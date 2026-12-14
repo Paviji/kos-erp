@@ -10,8 +10,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-
-<link rel="stylesheet" href="/assets/app.min.css">
+<link rel="stylesheet" href="/assets/app.min.css?v=14">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -151,97 +150,97 @@
 </div>
 <div id="customerStoreView" class="store-shell hidden">
 <header class="store-hdr">
-  <div style="display:flex;align-items:center;gap:11px;min-width:0;">
-    <img id="stShopLogo" src="" width="44" height="44" class="store-logo-ring" alt="Logo">
-    <div style="min-width:0;">
-      <div id="stShopName" style="font-size:16px;font-weight:900;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.3px;">ONLINE ORDER STORE</div>
-      <div id="stShopMeta" style="font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live Stock &amp; Direct Factory Price</div>
-    </div>
-  </div>
-  <a id="stShopCallBtn" href="tel:9790071662" class="store-call-btn">Call Shop</a>
+<div style="display:flex;align-items:center;gap:11px;min-width:0;">
+<img id="stShopLogo" src="" width="44" height="44" class="store-logo-ring" alt="Logo">
+<div style="min-width:0;">
+<div id="stShopName" style="font-size:16px;font-weight:900;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.3px;">ONLINE ORDER STORE</div>
+<div id="stShopMeta" style="font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live Stock &amp; Direct Factory Price</div>
+</div>
+</div>
+<a id="stShopCallBtn" href="tel:9790071662" class="store-call-btn">Call Shop</a>
 </header>
 <div class="store-hero-banner">
-  <div id="stGrandBannerWrap" class="store-grand-wrap hidden">
-    <div class="store-grand-badge">
-      <span class="sg-star">&#10022;</span>
-      <span id="stGrandBannerText">DIWALI SALE</span>
-      <span class="sg-star">&#10022;</span>
-    </div>
-  </div>
-  <div class="store-hero-inner">
-    <div>
-      <span class="store-fest-pill">&#10024; DIRECT FACTORY PRICE &bull; LIVE STOCK</span>
-      <h2 id="stHeroTitle" style="font-size:20px;font-weight:900;color:#fff;margin-top:6px;line-height:1.25;">Select Your Favourite Products</h2>
-      <p style="font-size:12px;color:#e2e8f0;margin-top:3px;">Tap <b>+ Add</b> to pick items &bull; Instant WhatsApp &amp; UPI Order Confirmation</p>
-      <div id="stRuleTags" class="store-rule-tags hidden"></div>
-    </div>
-    <div id="stDiscBanner" class="store-disc-pill hidden"></div>
-  </div>
+<div id="stGrandBannerWrap" class="store-grand-wrap hidden">
+<div class="store-grand-badge">
+<span class="sg-star">&#10022;</span>
+<span id="stGrandBannerText">DIWALI SALE</span>
+<span class="sg-star">&#10022;</span>
+</div>
+</div>
+<div class="store-hero-inner">
+<div>
+<span class="store-fest-pill">&#10024; DIRECT FACTORY PRICE &bull; LIVE STOCK</span>
+<h2 id="stHeroTitle" style="font-size:20px;font-weight:900;color:#fff;margin-top:6px;line-height:1.25;">Select Your Favourite Products</h2>
+<p style="font-size:12px;color:#e2e8f0;margin-top:3px;">Tap <b>+ Add</b> to pick items &bull; Instant WhatsApp &amp; UPI Order Confirmation</p>
+<div id="stRuleTags" class="store-rule-tags hidden"></div>
+</div>
+<div id="stDiscBanner" class="store-disc-pill hidden"></div>
+</div>
 </div>
 <div class="store-wrap">
-  <div class="store-toolbar">
-    <input type="text" id="stSearchInput" oninput="renderStoreProducts()" placeholder="Search product name or code..." class="field-input store-search-inp">
-    <div class="store-filter-pills">
-      <button type="button" id="stTabAll" class="store-fpill active" onclick="setStoreFilterMode('ALL')">All (<span id="stCountAll">0</span>)</button>
-      <button type="button" id="stTabSel" class="store-fpill" onclick="setStoreFilterMode('SELECTED')">Selected (<span id="stCountSel">0</span>)</button>
-    </div>
-  </div>
-  <div id="stStatusMsg" style="text-align:center;padding:34px;color:#64748b;font-weight:800;">Loading Live Products...</div>
-  <div id="stProductsGrid" class="store-grid"></div>
+<div class="store-toolbar">
+<input type="text" id="stSearchInput" oninput="renderStoreProducts()" placeholder="Search product name or code..." class="field-input store-search-inp">
+<div class="store-filter-pills">
+<button type="button" id="stTabAll" class="store-fpill active" onclick="setStoreFilterMode('ALL')">All (<span id="stCountAll">0</span>)</button>
+<button type="button" id="stTabSel" class="store-fpill" onclick="setStoreFilterMode('SELECTED')">Selected (<span id="stCountSel">0</span>)</button>
+</div>
+</div>
+<div id="stStatusMsg" style="text-align:center;padding:34px;color:#64748b;font-weight:800;">Loading Live Products...</div>
+<div id="stProductsGrid" class="store-grid"></div>
 </div>
 <div id="stCartBar" class="store-cart-bar hidden">
-  <div id="stMovBarWrap" class="store-mov-wrap hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:800;">
-      <span id="stMovText" style="color:#fde68a;">Add more to reach minimum order</span>
-      <span id="stMovPct" style="color:#a7f3d0;">0%</span>
-    </div>
-    <div class="store-mov-track"><div id="stMovFill" class="store-mov-fill" style="width:0%;"></div></div>
-  </div>
-  <div class="store-cart-main">
-    <div style="display:flex;align-items:center;gap:12px;">
-      <div class="store-cart-badge"><span id="stCartQty">0</span></div>
-      <div>
-        <div id="stCartSubLbl" style="font-size:10.5px;color:#fde68a;font-weight:800;letter-spacing:0.3px;">TOTAL PAYABLE</div>
-        <div style="font-size:20px;font-weight:900;color:#fff;line-height:1.1;">&#8377;<span id="stCartTotal">0.00</span></div>
-      </div>
-    </div>
-    <button type="button" id="stPlaceOrderBtn" onclick="openStoreCheckoutModal()" class="store-checkout-btn">Place Order &rarr;</button>
-  </div>
+<div id="stMovBarWrap" class="store-mov-wrap hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:800;">
+<span id="stMovText" style="color:#fde68a;">Add more to reach minimum order</span>
+<span id="stMovPct" style="color:#a7f3d0;">0%</span>
+</div>
+<div class="store-mov-track"><div id="stMovFill" class="store-mov-fill" style="width:0%;"></div></div>
+</div>
+<div class="store-cart-main">
+<div style="display:flex;align-items:center;gap:12px;">
+<div class="store-cart-badge"><span id="stCartQty">0</span></div>
+<div>
+<div id="stCartSubLbl" style="font-size:10.5px;color:#fde68a;font-weight:800;letter-spacing:0.3px;">TOTAL PAYABLE</div>
+<div style="font-size:20px;font-weight:900;color:#fff;line-height:1.1;">&#8377;<span id="stCartTotal">0.00</span></div>
+</div>
+</div>
+<button type="button" id="stPlaceOrderBtn" onclick="openStoreCheckoutModal()" class="store-checkout-btn">Place Order &rarr;</button>
+</div>
 </div>
 <div id="stCheckoutModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeStoreCheckoutModal()">
-  <div class="modal-box" style="max-width:480px;border:2px solid #fbbf24;">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
-      <h3 style="font-size:17px;font-weight:900;color:#0f172a;">Confirm Your Order</h3>
-      <button type="button" onclick="closeStoreCheckoutModal()" class="btn btn-outline btn-sm">Close</button>
-    </div>
-    <div id="stFormPane">
-      <div id="stOrderSummaryMini" style="background:linear-gradient(135deg,#fffbeb,#eef2ff);border:1.5px solid #fde68a;border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:12.5px;"></div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="field-group"><label>Your Name *</label><input type="text" id="stCustName" class="field-input" placeholder="Full Name"></div>
-        <div class="field-group"><label>WhatsApp / Mobile Number *</label><input type="tel" id="stCustPhone" class="field-input" placeholder="10 Digit Mobile" maxlength="12"></div>
-        <div class="field-group"><label>Delivery City / Address *</label><input type="text" id="stCustAddr" class="field-input" placeholder="Door No, Street, City"></div>
-        <div class="field-group"><label>Payment Method</label>
-          <select id="stPayMode" class="field-select" style="font-weight:800;">
-            <option value="UPI / Online">UPI / Online Pay</option>
-            <option value="Cash">Cash on Pickup / Delivery</option>
-          </select>
-        </div>
-      </div>
-      <button type="button" id="stSubmitBtn" onclick="submitStorefrontOrder()" class="btn btn-emerald btn-lg" style="width:100%;margin-top:14px;">Confirm &amp; Send Order to Shop</button>
-    </div>
-    <div id="stSuccessPane" class="hidden" style="text-align:center;">
-      <span class="badge badge-tax" style="font-size:12px;padding:5px 12px;">ORDER RECEIVED &#10003;</span>
-      <h3 style="font-size:19px;font-weight:900;color:#059669;margin-top:8px;">Order #<span id="stConfNo">-</span> Confirmed!</h3>
-      <div style="font-size:24px;font-weight:900;color:#dc2626;margin:6px 0;">&#8377;<span id="stConfAmt">0.00</span></div>
-      <p style="font-size:12.5px;color:#475569;margin-bottom:12px;">உங்கள் ஆர்டர் கடையின் ERP Billing App-ல் நேரடியாக பதிவாகிவிட்டது.</p>
-      <div id="stConfUpiBox" class="hidden" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:12px;">
-        <div style="font-size:11.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">Scan or Tap to Pay via UPI</div>
-        <div id="stConfQr" style="display:inline-block;padding:6px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;"></div>
-        <div><a id="stConfUpiBtn" href="#" class="btn btn-indigo btn-sm" style="text-decoration:none;width:100%;">Pay Now via UPI App</a></div>
-      </div>
-      <a id="stConfWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="width:100%;text-decoration:none;">Send Order Copy on WhatsApp</a>
-    </div>
-  </div>
+<div class="modal-box" style="max-width:480px;border:2px solid #fbbf24;">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+<h3 style="font-size:17px;font-weight:900;color:#0f172a;">Confirm Your Order</h3>
+<button type="button" onclick="closeStoreCheckoutModal()" class="btn btn-outline btn-sm">Close</button>
+</div>
+<div id="stFormPane">
+<div id="stOrderSummaryMini" style="background:linear-gradient(135deg,#fffbeb,#eef2ff);border:1.5px solid #fde68a;border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:12.5px;"></div>
+<div style="display:flex;flex-direction:column;gap:10px;">
+<div class="field-group"><label>Your Name *</label><input type="text" id="stCustName" class="field-input" placeholder="Full Name"></div>
+<div class="field-group"><label>WhatsApp / Mobile Number *</label><input type="tel" id="stCustPhone" class="field-input" placeholder="10 Digit Mobile" maxlength="12"></div>
+<div class="field-group"><label>Delivery City / Address *</label><input type="text" id="stCustAddr" class="field-input" placeholder="Door No, Street, City"></div>
+<div class="field-group"><label>Payment Method</label>
+<select id="stPayMode" class="field-select" style="font-weight:800;">
+<option value="UPI / Online">UPI / Online Pay</option>
+<option value="Cash">Cash on Pickup / Delivery</option>
+</select>
+</div>
+</div>
+<button type="button" id="stSubmitBtn" onclick="submitStorefrontOrder()" class="btn btn-emerald btn-lg" style="width:100%;margin-top:14px;">Confirm &amp; Send Order to Shop</button>
+</div>
+<div id="stSuccessPane" class="hidden" style="text-align:center;">
+<span class="badge badge-tax" style="font-size:12px;padding:5px 12px;">ORDER RECEIVED &#10003;</span>
+<h3 style="font-size:19px;font-weight:900;color:#059669;margin-top:8px;">Order #<span id="stConfNo">-</span> Confirmed!</h3>
+<div style="font-size:24px;font-weight:900;color:#dc2626;margin:6px 0;">&#8377;<span id="stConfAmt">0.00</span></div>
+<p style="font-size:12.5px;color:#475569;margin-bottom:12px;">உங்கள் ஆர்டர் கடையின் ERP Billing App-ல் நேரடியாக பதிவாகிவிட்டது.</p>
+<div id="stConfUpiBox" class="hidden" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:12px;">
+<div style="font-size:11.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">Scan or Tap to Pay via UPI</div>
+<div id="stConfQr" style="display:inline-block;padding:6px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;"></div>
+<div><a id="stConfUpiBtn" href="#" class="btn btn-indigo btn-sm" style="text-decoration:none;width:100%;">Pay Now via UPI App</a></div>
+</div>
+<a id="stConfWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="width:100%;text-decoration:none;">Send Order Copy on WhatsApp</a>
+</div>
+</div>
 </div>
 <p style="text-align:center;font-size:11.5px;color:#64748b;font-weight:700;padding:18px 12px;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
 </div>
@@ -320,24 +319,24 @@
 <button onclick="switchErpSection('salesanalysis')" class="btn btn-amber btn-sm">Fast / Zero Sales</button>
 <button onclick="switchErpSection('gst')" class="btn btn-outline btn-sm">GST Export</button>
 <button type="button" id="notifBellBtn" onclick="openNotificationModal()" class="notif-bell-btn" title="Notifications &amp; Daily Quote">
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-  <span>Alerts</span>
-  <span id="notifBadgeCount" class="notif-dot hidden">0</span>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+<span>Alerts</span>
+<span id="notifBadgeCount" class="notif-dot hidden">0</span>
 </button>
 <button onclick="logoutAppSession()" class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5;">Lock App</button>
 </div>
 </header>
 <div class="workspace-pad">
 <div id="topAlertStrip" class="top-alert-strip hidden no-print">
-  <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px;">
-    <span id="topAlertTag" class="badge badge-est">NOTICE</span>
-    <span id="topAlertText">-</span>
-  </div>
-  <div style="display:flex;align-items:center;gap:8px;">
-    <a id="topAlertLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm hidden" style="color:#0f172a;text-decoration:none;">Open</a>
-    <button type="button" onclick="openNotificationModal()" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">All Alerts</button>
-    <button type="button" onclick="dismissTopAlertStrip()" style="background:none;border:none;color:#cbd5e1;font-weight:900;font-size:15px;cursor:pointer;padding:2px 6px;">&times;</button>
-  </div>
+<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px;">
+<span id="topAlertTag" class="badge badge-est">NOTICE</span>
+<span id="topAlertText">-</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<a id="topAlertLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm hidden" style="color:#0f172a;text-decoration:none;">Open</a>
+<button type="button" onclick="openNotificationModal()" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">All Alerts</button>
+<button type="button" onclick="dismissTopAlertStrip()" style="background:none;border:none;color:#cbd5e1;font-weight:900;font-size:15px;cursor:pointer;padding:2px 6px;">&times;</button>
+</div>
 </div>
 <section id="sec-billing">
 <div class="ai-strip no-print">
@@ -1193,11 +1192,10 @@
 </div>
 </div>
 <div class="acc-subtabs">
-  <button type="button" id="accTab-ledger" class="acc-subtab active" onclick="switchAccSubTab('ledger')">General Ledger &amp; Running Balance</button>
-  <button type="button" id="accTab-trial" class="acc-subtab" onclick="switchAccSubTab('trial')">Trial Balance (Dr == Cr)</button>
-  <button type="button" id="accTab-pnl" class="acc-subtab" onclick="switchAccSubTab('pnl')">Profit &amp; Loss (P&amp;L) &amp; Chart of Accounts</button>
+<button type="button" id="accTab-ledger" class="acc-subtab active" onclick="switchAccSubTab('ledger')">General Ledger &amp; Running Balance</button>
+<button type="button" id="accTab-trial" class="acc-subtab" onclick="switchAccSubTab('trial')">Trial Balance (Dr == Cr)</button>
+<button type="button" id="accTab-pnl" class="acc-subtab" onclick="switchAccSubTab('pnl')">Profit &amp; Loss (P&amp;L) &amp; Chart of Accounts</button>
 </div>
-
 <div id="accPane-ledger" class="card">
 <div class="card-header">
 <div>
@@ -1252,7 +1250,6 @@
 </div>
 </div>
 </div>
-
 <div id="accPane-trial" class="card hidden">
 <div class="card-header">
 <div>
@@ -1287,7 +1284,6 @@
 </table>
 </div>
 </div>
-
 <div id="accPane-pnl" class="card hidden">
 <div class="card-header">
 <div>
@@ -1756,6 +1752,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js" defer></script>
+<script src="/assets/app.min.js?v=14" defer></script>
 </body>
 </html>
