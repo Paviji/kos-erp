@@ -149,6 +149,69 @@
 </div>
 <p style="margin-top:18px;font-size:12px;color:#64748b;font-weight:700;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
 </div>
+<div id="customerStoreView" class="store-shell hidden">
+<header class="store-hdr">
+  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+    <img id="stShopLogo" src="" width="40" height="40" style="width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;flex-shrink:0;" alt="Logo">
+    <div style="min-width:0;">
+      <div id="stShopName" style="font-size:15.5px;font-weight:900;color:#fbbf24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ONLINE ORDER STORE</div>
+      <div id="stShopMeta" style="font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live Stock &amp; Direct Factory Price</div>
+    </div>
+  </div>
+  <a id="stShopCallBtn" href="tel:9790071662" class="btn btn-amber btn-sm" style="color:#0f172a;text-decoration:none;font-weight:900;">Call Shop</a>
+</header>
+<div class="store-wrap">
+  <div id="stDiscBanner" class="hidden" style="background:linear-gradient(90deg,#059669,#10b981);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13px;font-weight:800;text-align:center;"></div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;">
+    <input type="text" id="stSearchInput" oninput="renderStoreProducts()" placeholder="Search product name or code..." class="field-input" style="font-weight:700;">
+  </div>
+  <div id="stStatusMsg" style="text-align:center;padding:30px;color:#64748b;font-weight:800;">Loading Live Products...</div>
+  <div id="stProductsGrid" class="store-grid"></div>
+</div>
+<div id="stCartBar" class="store-cart-bar hidden">
+  <div>
+    <div style="font-size:11px;color:#cbd5e1;font-weight:700;"><span id="stCartQty">0</span> Items Selected</div>
+    <div style="font-size:19px;font-weight:900;color:#fbbf24;">&#8377;<span id="stCartTotal">0.00</span></div>
+  </div>
+  <button type="button" onclick="openStoreCheckoutModal()" class="btn btn-emerald" style="padding:11px 20px;font-size:14px;font-weight:900;">Place Order &rarr;</button>
+</div>
+<div id="stCheckoutModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeStoreCheckoutModal()">
+  <div class="modal-box" style="max-width:480px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+      <h3 style="font-size:17px;font-weight:900;">Confirm Your Order</h3>
+      <button type="button" onclick="closeStoreCheckoutModal()" class="btn btn-outline btn-sm">Close</button>
+    </div>
+    <div id="stFormPane">
+      <div id="stOrderSummaryMini" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="field-group"><label>Your Name *</label><input type="text" id="stCustName" class="field-input" placeholder="Full Name"></div>
+        <div class="field-group"><label>WhatsApp / Mobile Number *</label><input type="tel" id="stCustPhone" class="field-input" placeholder="10 Digit Mobile" maxlength="12"></div>
+        <div class="field-group"><label>Delivery City / Address *</label><input type="text" id="stCustAddr" class="field-input" placeholder="Door No, Street, City"></div>
+        <div class="field-group"><label>Payment Method</label>
+          <select id="stPayMode" class="field-select" style="font-weight:800;">
+            <option value="UPI / Online">UPI / Online Pay</option>
+            <option value="Cash">Cash on Pickup / Delivery</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="stSubmitBtn" onclick="submitStorefrontOrder()" class="btn btn-emerald btn-lg" style="width:100%;margin-top:14px;">Confirm &amp; Send Order to Shop</button>
+    </div>
+    <div id="stSuccessPane" class="hidden" style="text-align:center;">
+      <span class="badge badge-tax" style="font-size:12px;padding:5px 12px;">ORDER RECEIVED &#10003;</span>
+      <h3 style="font-size:19px;font-weight:900;color:#059669;margin-top:8px;">Order #<span id="stConfNo">-</span> Confirmed!</h3>
+      <div style="font-size:24px;font-weight:900;color:#dc2626;margin:6px 0;">&#8377;<span id="stConfAmt">0.00</span></div>
+      <p style="font-size:12.5px;color:#475569;margin-bottom:12px;">உங்கள் ஆர்டர் கடையின் ERP Billing App-ல் நேரடியாக பதிவாகிவிட்டது.</p>
+      <div id="stConfUpiBox" class="hidden" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:12px;">
+        <div style="font-size:11.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">Scan or Tap to Pay via UPI</div>
+        <div id="stConfQr" style="display:inline-block;padding:6px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;"></div>
+        <div><a id="stConfUpiBtn" href="#" class="btn btn-indigo btn-sm" style="text-decoration:none;width:100%;">Pay Now via UPI App</a></div>
+      </div>
+      <a id="stConfWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="width:100%;text-decoration:none;">Send Order Copy on WhatsApp</a>
+    </div>
+  </div>
+</div>
+<p style="text-align:center;font-size:11.5px;color:#64748b;font-weight:700;padding:18px 12px;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
+</div>
 <div id="appContainer" class="erp-shell">
 <aside id="erpSidebar" class="erp-sidebar no-print">
 <div>
@@ -1344,6 +1407,57 @@ Enable Monthly Chit Module for this Company
 </div>
 </div>
 </div>
+<div class="field-group span-2" style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:14px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+<div style="font-size:12px;font-weight:900;color:#5b21b6;">Own Website Order Sync (WooCommerce / Shopify / Custom) &amp; Online Store</div>
+<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#4c1d95;text-transform:none;margin:0;cursor:pointer;">
+<input type="checkbox" id="cfgWebOrderEnabled" onchange="updateWebSyncPreviewBox()" style="width:16px;height:16px;">
+Enable Website Webhook Sync
+</label>
+</div>
+<div class="form-grid-2" style="gap:10px;">
+<div class="field-group">
+<label>Paid Website Order Action</label>
+<select id="cfgWebOrderDocMode" class="field-select" style="font-weight:800;">
+<option value="AUTO_PAID_BILL">Auto-Save as BILL (Deduct Stock &amp; Accounts)</option>
+<option value="AUTO_PAID_TAX">Auto-Save as GST TAX INVOICE (Deduct Stock)</option>
+<option value="ALWAYS_ESTIMATE">Save All as ESTIMATE (Manual Verify)</option>
+</select>
+</div>
+<div class="field-group">
+<label>Webhook Secret Key</label>
+<div style="display:flex;gap:6px;">
+<input type="text" id="cfgWebOrderKey" class="field-input" style="font-family:monospace;font-weight:800;" oninput="updateWebSyncPreviewBox()">
+<button type="button" onclick="generateNewWebOrderKey()" class="btn btn-outline btn-sm">New Key</button>
+</div>
+</div>
+<div class="field-group span-2">
+<label>Your Private Webhook URL (Paste in WooCommerce / Own Website)</label>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<input type="text" id="cfgWebOrderUrl" readonly class="field-input readonly-box" style="flex:1;min-width:220px;font-family:monospace;font-size:12px;color:#4338ca;">
+<button type="button" onclick="copyWebOrderUrl()" class="btn btn-indigo btn-sm">Copy URL</button>
+<button type="button" onclick="openWebSyncCodeModal()" class="btn btn-dark btn-sm">Setup &amp; Code</button>
+</div>
+</div>
+</div>
+<div style="border-top:1px dashed #c4b5fd;margin-top:12px;padding-top:12px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#065f46;text-transform:none;margin:0;cursor:pointer;">
+<input type="checkbox" id="cfgStoreEnabled" checked style="width:16px;height:16px;">
+Enable Built-in Online Order Catalog Link (?store=1)
+</label>
+<div style="display:flex;align-items:center;gap:6px;">
+<span style="font-size:11.5px;font-weight:800;color:#475569;">Store Discount (%):</span>
+<input type="number" id="cfgStoreDiscount" min="0" max="90" value="0" class="field-input text-center" style="width:74px;padding:5px;font-weight:800;">
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<button type="button" onclick="copyBuiltInStoreLink()" class="btn btn-emerald btn-sm">Copy Online Store Link</button>
+<button type="button" onclick="openBuiltInStoreLink()" class="btn btn-outline btn-sm">Preview Store</button>
+<button type="button" onclick="shareBuiltInStoreWa()" class="btn btn-amber btn-sm" style="color:#0f172a;">Share Store (WA)</button>
+</div>
+</div>
+</div>
 <div class="field-group span-2">
 <label>Google Maps Location URL</label>
 <input type="text" id="cfgMapLink" class="field-input">
@@ -1554,6 +1668,27 @@ Creater and Founder by <span style="color:#fbbf24;font-weight:900;font-size:15px
 </div>
 </div>
 <p style="font-size:11px;color:#94a3b8;line-height:1.5;">Sivakasi's Trusted Custom Business Software, E-Commerce &amp; Automation Solutions</p>
+</div>
+</div>
+<div id="webSyncCodeModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeWebSyncCodeModal()">
+<div class="modal-box" style="max-width:620px;">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+<div>
+<h3 style="font-size:16.5px;font-weight:900;color:#0f172a;">Connect Your Website to KING OF SIVAKASI ERP</h3>
+<div style="font-size:11.5px;color:#64748b;font-weight:700;">WooCommerce / Shopify (No Coding) or Custom Website (10-Line JS)</div>
+</div>
+<button type="button" onclick="closeWebSyncCodeModal()" class="btn btn-outline btn-sm">Close</button>
+</div>
+<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:12px;margin-bottom:12px;font-size:12.5px;color:#166534;line-height:1.55;">
+<b>1. WordPress / WooCommerce (Zero Coding):</b><br>
+WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add Webhook &rarr; Topic: <b>Order created</b> &rarr; Delivery URL: Paste your Webhook URL &rarr; Status: Active &rarr; Save!
+</div>
+<div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px;">2. Custom Website Checkout Snippet (Copy &amp; Paste on Payment Success):</div>
+<textarea id="webSyncSnippetBox" rows="11" readonly class="field-textarea" style="font-family:monospace;font-size:11.5px;background:#0f172a;color:#e2e8f0;"></textarea>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+<button type="button" onclick="copyWebSyncSnippet()" class="btn btn-indigo btn-sm">Copy Code Snippet</button>
+<button type="button" onclick="closeWebSyncCodeModal()" class="btn btn-outline btn-sm">Done</button>
+</div>
 </div>
 </div>
 <div id="notifModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeNotificationModal()">
