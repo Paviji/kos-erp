@@ -10,7 +10,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-<link rel="stylesheet" href="/assets/app.min.css?v=15">
+<link rel="stylesheet" href="/assets/app.min.css?v=16">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -240,6 +240,13 @@
 </div>
 <a id="stConfWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="width:100%;text-decoration:none;">Send Order Copy on WhatsApp</a>
 </div>
+</div>
+</div>
+<div id="stImgZoomModal" class="modal-backdrop hidden" onclick="this.classList.add('hidden')">
+<div style="max-width:420px;width:92%;background:#fff;border-radius:22px;padding:14px;border:2.5px solid #fbbf24;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;" onclick="event.stopPropagation()">
+<img id="stZoomImg" src="" alt="Product" style="width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:#f8fafc;">
+<div id="stZoomCaption" style="font-weight:900;font-size:14.5px;color:#0f172a;margin-top:10px;"></div>
+<button type="button" onclick="document.getElementById('stImgZoomModal').classList.add('hidden')" class="btn btn-dark btn-sm" style="margin-top:10px;width:100%;">Close Preview</button>
 </div>
 </div>
 <p style="text-align:center;font-size:11.5px;color:#64748b;font-weight:700;padding:18px 12px;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
@@ -827,6 +834,8 @@
 <div style="display:flex;gap:10px;flex-wrap:wrap;">
 <button onclick="downloadSampleTemplate()" class="btn btn-outline btn-sm">Sample File (Excel)</button>
 <button onclick="exportStockExcel()" class="btn btn-blue btn-sm">Export Stock Excel</button>
+<button onclick="document.getElementById('webpCompInput').click()" class="btn btn-indigo btn-sm" title="Compress any photo to tiny WebP (<15KB) for CDN">WebP Compressor</button>
+<input type="file" id="webpCompInput" accept="image/*" class="hidden" onchange="compressProductPhotoToWebp(event)">
 <button onclick="document.getElementById('bulkFileInput').click()" class="btn btn-emerald btn-sm">Bulk Excel Import</button>
 </div>
 </div>
@@ -854,6 +863,10 @@
 <input type="number" id="newProdStock" value="50" class="field-input" style="font-weight:800;">
 </div>
 <div class="field-group span-2">
+<label>Product Image URL (Optional — https:// CDN link only)</label>
+<input type="url" id="newProdImg" placeholder="https://... (Leave blank for Auto CDN / 3D Badge)" class="field-input">
+</div>
+<div class="field-group span-4">
 <button onclick="addNewSingleProduct()" class="btn btn-dark" style="width:100%;height:42px;">+ Save Product &amp; Stock</button>
 </div>
 </div>
@@ -1489,6 +1502,10 @@ Enable Built-in Online Order Catalog Link (?store=1)
 <label>Minimum Order Value (₹) — 0 = No Limit</label>
 <input type="number" id="cfgStoreMinOrder" min="0" value="0" placeholder="e.g. 2000" class="field-input" style="font-weight:800;color:#dc2626;">
 </div>
+<div class="field-group span-2">
+<label>Shared Product Image CDN Folder URL (Optional — 0 Bytes DB, Auto-loads {code}.webp)</label>
+<input type="url" id="cfgStoreImgBaseUrl" placeholder="e.g. https://pub-xxxx.r2.dev/crackers (Leave blank for Built-in 3D Badges)" class="field-input" style="font-family:monospace;font-size:12.5px;">
+</div>
 <div class="field-group span-2" style="background:#ffffff;border:1px solid #ddd6fe;border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
 <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#4c1d95;text-transform:none;margin:0;cursor:pointer;">
 <input type="checkbox" id="cfgStoreFreightEnabled" onchange="toggleStoreFreightInput()" style="width:16px;height:16px;">
@@ -1752,6 +1769,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=15" defer></script>
+<script src="/assets/app.min.js?v=16" defer></script>
 </body>
 </html>
