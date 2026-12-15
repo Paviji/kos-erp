@@ -10,7 +10,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-<link rel="stylesheet" href="/assets/app.min.css?v=17">
+<link rel="stylesheet" href="/assets/app.min.css?v=18">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -837,6 +837,7 @@
 <button onclick="document.getElementById('webpCompInput').click()" class="btn btn-indigo btn-sm" title="Compress any photo to tiny WebP (<15KB) for CDN">WebP Compressor</button>
 <input type="file" id="webpCompInput" accept="image/*" class="hidden" onchange="compressProductPhotoToWebp(event)">
 <button onclick="document.getElementById('bulkFileInput').click()" class="btn btn-emerald btn-sm">Bulk Excel Import</button>
+<button onclick="openBulkWebCatalogModal()" class="btn btn-amber btn-sm" style="color:#0f172a;font-weight:900;">Website Auto-Match</button>
 </div>
 </div>
 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:18px;">
@@ -1783,6 +1784,58 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 </div>
 </div>
 </div>
+<div id="bulkWebCatalogModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeBulkWebCatalogModal()">
+<div class="modal-box" style="max-width:760px;">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px;">
+<div>
+<h3 style="font-size:16.5px;font-weight:900;color:#0f172a;">Bulk Website Catalog Image Auto-Matcher (0 Bytes Firebase)</h3>
+<div style="font-size:11.5px;color:#64748b;font-weight:700;">Customer-ன் Quick Shopping / Product List URL கொடுத்தால் அனைத்து பொருட்களுக்கும் தானாக Photo Match ஆகும்</div>
+</div>
+<button type="button" onclick="closeBulkWebCatalogModal()" class="btn btn-outline btn-sm">Close</button>
+</div>
+<div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:12px;margin-bottom:12px;">
+<label style="display:block;font-size:11.5px;font-weight:800;color:#92400e;margin-bottom:6px;">Customer Website Catalog / Quick Shopping URL:</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
+<input type="url" id="bwcUrlInput" placeholder="e.g. https://yogamfireworks.com/quickshopping" class="field-input" style="flex:1;min-width:230px;font-weight:700;">
+<button type="button" id="bwcFetchBtn" onclick="fetchAndMatchWebsiteCatalog()" class="btn btn-emerald">Fetch &amp; Auto-Match</button>
+</div>
+<div style="margin-top:8px;">
+<button type="button" onclick="document.getElementById('bwcHtmlWrap').classList.toggle('hidden')" style="background:none;border:none;color:#4338ca;font-size:11.5px;font-weight:800;text-decoration:underline;cursor:pointer;">Website block செய்தால் Page Source HTML (Ctrl+U) இங்கே Paste செய்யலாம் &darr;</button>
+<div id="bwcHtmlWrap" class="hidden" style="margin-top:6px;">
+<textarea id="bwcHtmlInput" rows="3" class="field-textarea" placeholder="Paste full webpage HTML source here (Ctrl+A, Ctrl+C from View Source)..." style="font-family:monospace;font-size:11px;"></textarea>
+</div>
+</div>
+</div>
+<div id="bwcStatusMsg" class="hidden" style="font-size:12.5px;font-weight:800;margin-bottom:10px;padding:8px 12px;border-radius:9px;"></div>
+<div id="bwcResultsWrap" class="hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+<span id="bwcMatchSummary" style="font-size:12.5px;font-weight:900;color:#059669;">0 Matched</span>
+<div style="display:flex;gap:8px;">
+<button type="button" onclick="toggleAllBwcChecks(true)" class="btn btn-outline btn-sm">Select All</button>
+<button type="button" onclick="toggleAllBwcChecks(false)" class="btn btn-outline btn-sm">Unselect All</button>
+</div>
+</div>
+<div class="table-wrap" style="max-height:330px;overflow-y:auto;margin-bottom:12px;">
+<table class="erp-table">
+<thead>
+<tr>
+<th class="text-center">Apply</th>
+<th>Photo</th>
+<th>ERP Product</th>
+<th>Matched Website Item</th>
+<th class="text-right">Score</th>
+</tr>
+</thead>
+<tbody id="bwcTableBody"></tbody>
+</table>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:10px;">
+<button type="button" onclick="closeBulkWebCatalogModal()" class="btn btn-outline">Cancel</button>
+<button type="button" onclick="applyMatchedWebsiteCatalogImages()" class="btn btn-dark">Save All Selected Photos (0 Bytes DB)</button>
+</div>
+</div>
+</div>
+</div>
 <div id="prodImgModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeProdImgModal()">
 <div class="modal-box" style="max-width:520px;">
 <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px;">
@@ -1835,6 +1888,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=17" defer></script>
+<script src="/assets/app.min.js?v=18" defer></script>
 </body>
 </html>
