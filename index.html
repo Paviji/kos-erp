@@ -12,7 +12,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-<link rel="stylesheet" href="/assets/app.min.css?v=19">
+<link rel="stylesheet" href="/assets/app.min.css?v=20">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -876,6 +876,7 @@
 </div>
 <div style="margin-bottom:14px;">
 <input type="text" id="stockSearchInput" oninput="renderInventoryModalList()" placeholder="Search item by code or name..." class="field-input">
+<input type="file" id="directRowPhotoInput" accept="image/*" class="hidden" onchange="handleDirectRowPhotoSelected(event)">
 </div>
 <div class="table-wrap" style="max-height:520px;overflow-y:auto;">
 <table class="erp-table">
@@ -1890,6 +1891,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=19" defer></script>
+<script src="/assets/app.min.js?v=20" defer></script>
 </body>
 </html>
