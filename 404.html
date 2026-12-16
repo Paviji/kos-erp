@@ -12,7 +12,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-<link rel="stylesheet" href="/assets/app.min.css?v=21">
+<link rel="stylesheet" href="/assets/app.min.css?v=23">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -37,6 +37,14 @@
 <h2 id="authCompName" style="font-size:19px;font-weight:900;color:#0f172a;letter-spacing:0.3px;">YOGAM FIREWORKS</h2>
 <p style="font-size:11.5px;color:#64748b;font-weight:700;margin-top:2px;">KING OF SIVAKASI - ERP SOFTWARE</p>
 <div id="authLicStatusLine" style="margin:10px 0 16px;font-size:11px;font-weight:800;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:5px 10px;border-radius:8px;">Checking Subscription...</div>
+<div style="display:flex;gap:6px;margin-bottom:12px;">
+<button type="button" id="authTabOwner" onclick="setAuthLoginRole('OWNER')" class="btn btn-indigo btn-sm" style="flex:1;">Owner Login</button>
+<button type="button" id="authTabStaff" onclick="setAuthLoginRole('STAFF')" class="btn btn-outline btn-sm" style="flex:1;">Staff Login</button>
+</div>
+<div id="authStaffBox" class="hidden" style="text-align:left;display:flex;flex-direction:column;gap:10px;margin-bottom:6px;">
+<div class="field-group"><label>Staff ID</label><input type="text" id="loginStaffIdInput" placeholder="e.g. staff1" class="field-input" style="font-weight:700;" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('loginStaffPassInput').focus();}"></div>
+<div class="field-group"><label>Staff Password</label><input type="password" id="loginStaffPassInput" placeholder="Enter Staff Password" class="field-input" onkeydown="if(event.key==='Enter')verifyAppLogin()"></div>
+</div>
 <div id="authPinBox">
 <label style="display:block;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:8px;">Enter 4-Digit App PIN</label>
 <input type="password" id="loginPinInput" inputmode="numeric" maxlength="6" placeholder="••••" class="pin-dots-input" onkeydown="if(event.key==='Enter')verifyAppLogin()">
@@ -188,6 +196,7 @@
 </div>
 </div>
 <div id="stStatusMsg" style="text-align:center;padding:34px;color:#64748b;font-weight:800;">Loading Live Products...</div>
+<div id="stCategoryBar" class="hidden" style="display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px;margin-bottom:6px;"></div>
 <div id="stProductsGrid" class="store-grid"></div>
 </div>
 <div id="stCartBar" class="store-cart-bar hidden">
@@ -855,6 +864,7 @@
 <label>HSN Code</label>
 <input type="text" id="newProdHsn" value="36041000" class="field-input">
 </div>
+<div class="form-group"><label class="form-label">Category (Pro Store)</label><input type="text" id="newProdCategory" class="form-input" placeholder="e.g. Sparklers / Rockets" value="General"></div>
 <div class="field-group">
 <label>Selling Rate (₹)</label>
 <input type="number" id="newProdRate" placeholder="0.00" class="field-input">
@@ -1604,6 +1614,19 @@ Add Packing / Freight Charges in Online Store (ON / OFF)
 </div>
 </div>
 </div>
+<div class="field-group span-2"><div class="field-group span-2" style="background:#f8fafc;border:1.5px solid #94a3b8;border-radius:12px;padding:14px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+<div style="font-size:12px;font-weight:900;color:#0f172a;">Staff Login Accounts (Limited Billing Access)</div>
+<span id="cfgStaffLimitBadge" style="font-size:11px;font-weight:800;color:#4338ca;background:#eef2ff;padding:3px 9px;border-radius:999px;">Limit: 0</span>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+<input type="text" id="newStaffId" placeholder="Staff ID (e.g. staff1)" class="field-input" style="flex:1;min-width:130px;padding:7px 10px;font-weight:700;">
+<input type="text" id="newStaffPass" placeholder="Password (e.g. 1234)" class="field-input" style="flex:1;min-width:120px;padding:7px 10px;font-weight:700;">
+<button type="button" onclick="addStaffAccount()" class="btn btn-indigo btn-sm">+ Add Staff</button>
+</div>
+<div id="cfgStaffListBox" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;"></div>
+</div>
+</div>
 <div class="field-group span-2">
 <label style="color:#dc2626;">Change Settings Password</label>
 <input type="password" id="cfgNewSettingsPass" placeholder="Leave blank to keep existing password" class="field-input">
@@ -1889,6 +1912,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=21" defer></script>
+<script src="/assets/app.min.js?v=23" defer></script>
 </body>
 </html>
