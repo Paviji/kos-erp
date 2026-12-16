@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://kingofsivakasi.com" crossorigin>
 <link rel="preconnect" href="https://imgcdn.iar.net.in" crossorigin>
 <link rel="dns-prefetch" href="https://imgcdn.iar.net.in">
-<title>KING OF SIVAKASI — Smart Fireworks ERP & GST Billing Suite</title>
+<title>KING OF SIVAKASI — Smart Business ERP, Online Store &amp; GST Billing Suite</title>
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
-<meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-<link rel="stylesheet" href="/assets/app.min.css?v=31">
+<meta name="description" content="KING OF SIVAKASI ERP — Universal Retail, Wholesale & GST Billing, Online Storefront, Live Stock & Cloud Sync POS Software for All Shops.">
+<link rel="stylesheet" href="/assets/app.min.css?v=32">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -20,10 +20,10 @@
 <div class="gate-card" style="background:#ffffff;border-color:#cbd5e1;max-width:410px;">
 <img id="portalKosLogo" class="gate-logo-round" src="" alt="King of Sivakasi Logo">
 <h2 style="font-size:20px;font-weight:900;color:#0f172a;letter-spacing:0.4px;">KING OF SIVAKASI</h2>
-<p style="font-size:11.5px;color:#64748b;font-weight:800;margin-top:2px;margin-bottom:16px;">SMART FIREWORKS ERP &amp; GST BILLING PORTAL</p>
+<p style="font-size:11.5px;color:#64748b;font-weight:800;margin-top:2px;margin-bottom:16px;">SMART BUSINESS ERP &amp; GST BILLING PORTAL</p>
 <div style="text-align:left;margin-bottom:12px;">
 <label style="display:block;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:6px;">Enter Your Shop ID (TENANT_ID)</label>
-<input type="text" id="portalShopIdInput" placeholder="e.g. sri_murugan" class="field-input" style="font-weight:800;font-size:15px;text-align:center;letter-spacing:0.5px;" onkeydown="if(event.key==='Enter')openPortalShop()">
+<input type="text" id="portalShopIdInput" placeholder="e.g. sri_murugan_stores" class="field-input" style="font-weight:800;font-size:15px;text-align:center;letter-spacing:0.5px;" onkeydown="if(event.key==='Enter')openPortalShop()">
 </div>
 <div id="portalShopErr" class="hidden" style="margin-bottom:10px;font-size:12px;font-weight:800;color:#dc2626;background:#fee2e2;padding:7px 10px;border-radius:8px;"></div>
 <button type="button" onclick="openPortalShop()" class="btn btn-indigo btn-lg" style="width:100%;">Continue to Shop Login</button>
@@ -164,7 +164,7 @@
 <img id="stShopLogo" src="" width="44" height="44" class="store-logo-ring" alt="Logo">
 <div style="min-width:0;">
 <div id="stShopName" style="font-size:16px;font-weight:900;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.3px;">ONLINE ORDER STORE</div>
-<div id="stShopMeta" style="font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live Stock &amp; Direct Factory Price</div>
+<div id="stShopMeta" style="font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live Stock &amp; Instant Online Order</div>
 </div>
 </div>
 <a id="stShopCallBtn" href="tel:9790071662" class="store-call-btn">Call Shop</a>
@@ -183,7 +183,7 @@
 <div class="store-hero-banner">
 <div class="store-hero-inner">
 <div>
-<span class="store-fest-pill">&#10024; DIRECT FACTORY PRICE &bull; LIVE STOCK</span>
+<span class="store-fest-pill">&#10024; DIRECT SHOP PRICE &bull; LIVE STOCK</span>
 <h2 id="stHeroTitle" style="font-size:20px;font-weight:900;color:#fff;margin-top:6px;line-height:1.25;">Select Your Favourite Products</h2>
 <p style="font-size:12px;color:#e2e8f0;margin-top:3px;">Tap <b>+ Add</b> to pick items &bull; Instant WhatsApp &amp; UPI Order Confirmation</p>
 <div id="stRuleTags" class="store-rule-tags hidden"></div>
@@ -518,14 +518,22 @@
 </div>
 <div class="field-group">
 <label>HSN / SAC Code</label>
-<input type="text" id="itemHsn" value="36041000" class="field-input">
+<input type="text" id="itemHsn" value="" placeholder="HSN / SAC" class="field-input">
 </div>
 <div class="field-group">
 <label>Unit / Pack</label>
 <select id="itemUnit" class="field-select">
+<option value="Pcs">Pcs</option>
 <option value="Box">Box</option>
 <option value="Pkt">Pkt</option>
-<option value="Pcs">Pcs</option>
+<option value="Kg">Kg</option>
+<option value="Gm">Gm</option>
+<option value="Ltr">Ltr</option>
+<option value="Mtr">Mtr</option>
+<option value="Set">Set</option>
+<option value="Dozen">Dozen</option>
+<option value="Bottle">Bottle</option>
+<option value="Bag">Bag</option>
 <option value="Case">Case</option>
 </select>
 </div>
@@ -859,11 +867,11 @@
 </div>
 </div>
 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:18px;">
-<div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:10px;">+ Add New Cracker Product to Stock Master</div>
+<div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:10px;">+ Add New Product / Item to Stock Master</div>
 <div class="form-grid-4" style="align-items:end;">
 <div class="field-group">
 <label>Item Code</label>
-<input type="text" id="newProdCode" placeholder="0263" class="field-input" style="font-weight:800;">
+<input type="text" id="newProdCode" placeholder="101" class="field-input" style="font-weight:800;">
 </div>
 <div class="field-group span-2">
 <label>Product Name (English / Tamil)</label>
@@ -871,9 +879,9 @@
 </div>
 <div class="field-group">
 <label>HSN Code</label>
-<input type="text" id="newProdHsn" value="36041000" class="field-input">
+<input type="text" id="newProdHsn" value="" placeholder="HSN / SAC (Optional)" class="field-input">
 </div>
-<div class="field-group"><label>Category (Pro Store)</label><input type="text" id="newProdCategory" class="field-input" placeholder="e.g. Sparklers / Rockets" value="General"></div>
+<div class="field-group"><label>Category (Pro Store)</label><input type="text" id="newProdCategory" class="field-input" placeholder="e.g. Grocery / Fashion / Electronics" value="General"></div>
 <div class="field-group">
 <label>Selling Rate (₹)</label>
 <input type="number" id="newProdRate" placeholder="0.00" class="field-input">
@@ -1128,7 +1136,7 @@
 <div class="form-grid-4" style="align-items:end;gap:10px;">
 <div class="field-group"><label>Member Name *</label><input type="text" id="chitNewName" placeholder="வாடிக்கையாளர் பெயர்" class="field-input"></div>
 <div class="field-group"><label>WhatsApp Mobile *</label><input type="tel" id="chitNewPhone" placeholder="10 Digit Mobile" class="field-input"></div>
-<div class="field-group"><label>Scheme Name</label><input type="text" id="chitNewScheme" value="Diwali 2026" class="field-input"></div>
+<div class="field-group"><label>Scheme Name</label><input type="text" id="chitNewScheme" value="Monthly Fund 2026" class="field-input"></div>
 <div class="field-group"><label>Monthly Amount (₹) *</label><input type="number" id="chitNewAmt" placeholder="1000" class="field-input" style="font-weight:800;"></div>
 <div class="field-group"><label>Target Months</label><input type="number" id="chitNewMonths" value="10" min="1" max="60" class="field-input text-center" style="font-weight:800;"></div>
 <div class="field-group"><label>Bonus Months (0/1/2)</label><input type="number" id="chitNewBonus" value="1" min="0" max="6" class="field-input text-center" style="font-weight:800;"></div>
@@ -1597,7 +1605,7 @@ Enable Monthly Chit Module for this Company
 <div id="cfgChitSchemeWrap" class="form-grid-2 hidden" style="margin-top:8px;">
 <div class="field-group">
 <label>Default Chit Scheme Name</label>
-<input type="text" id="cfgChitSchemeName" placeholder="Diwali 2026" class="field-input">
+<input type="text" id="cfgChitSchemeName" placeholder="Monthly Fund 2026" class="field-input">
 </div>
 <div class="field-group">
 <label>Default Monthly Amount (₹)</label>
@@ -1660,7 +1668,7 @@ Enable Built-in Online Order Catalog Link (?store=1)
 <div class="form-grid-2" style="gap:10px;margin-bottom:10px;">
 <div class="field-group">
 <label>Top Center Grand Banner Text (Optional)</label>
-<input type="text" id="cfgStoreBannerText" maxlength="60" placeholder="e.g. DIWALI MEGA SALE 2026" class="field-input" style="font-weight:800;color:#b45309;">
+<input type="text" id="cfgStoreBannerText" maxlength="60" placeholder="e.g. MEGA SEASON OFFER — UP TO 25% OFF" class="field-input" style="font-weight:800;color:#b45309;">
 </div>
 <div class="field-group">
 <label>Minimum Order Value (₹) — 0 = No Limit</label>
@@ -1668,7 +1676,7 @@ Enable Built-in Online Order Catalog Link (?store=1)
 </div>
 <div class="field-group span-2">
 <label>Shared Product Image CDN Folder URL (Optional — 0 Bytes DB, Auto-loads {code}.webp)</label>
-<input type="url" id="cfgStoreImgBaseUrl" placeholder="e.g. https://pub-xxxx.r2.dev/crackers (Leave blank for Built-in 3D Badges)" class="field-input" style="font-family:monospace;font-size:12.5px;">
+<input type="url" id="cfgStoreImgBaseUrl" placeholder="e.g. https://pub-xxxx.r2.dev/products (Leave blank for Shop Logo / Auto Badges)" class="field-input" style="font-family:monospace;font-size:12.5px;">
 </div>
 <div class="field-group span-2" style="background:#ffffff;border:1px solid #c7d2fe;border-radius:10px;padding:10px 12px;">
 <div style="font-size:11.5px;font-weight:900;color:#4338ca;margin-bottom:8px;">1-Click Free Photo Upload (0 Bytes Firebase Storage • Auto WebP &lt; 15KB)</div>
@@ -1711,6 +1719,45 @@ Add Packing / Freight Charges in Online Store (ON / OFF)
 <button type="button" onclick="openBuiltInStoreLink()" class="btn btn-outline btn-sm">Preview Store</button>
 <button type="button" onclick="shareBuiltInStoreWa()" class="btn btn-amber btn-sm" style="color:#0f172a;">Share Store (WA)</button>
 </div>
+</div>
+</div>
+<div class="field-group span-2 theme-studio-box">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+<div>
+<div style="font-size:13px;font-weight:900;color:#0f172a;">App &amp; Online Store Appearance Studio (4 Styles &times; 4 Luxury Colors)</div>
+<div style="font-size:11.5px;color:#475569;font-weight:600;">உங்கள் கடை ERP App மற்றும் Online Order Storefront (?store=1) நிறம் &amp; டிசைனை நீங்களே தேர்வு செய்யலாம் (0 Storage Load)</div>
+</div>
+<button type="button" onclick="previewSelectedStoreTheme()" class="btn btn-indigo btn-sm">Live Preview Store Theme &rarr;</button>
+</div>
+<div style="margin-bottom:14px;">
+<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">1. Customer ERP App Color Theme (4 Luxury Variants)</label>
+<div class="theme-swatch-grid" id="cfgAppThemeGrid">
+<button type="button" class="theme-swatch-card" data-app-pick="ROYAL_GOLD" onclick="selectAppThemeOpt('ROYAL_GOLD')"><span class="sw-dots"><i style="background:#0f172a"></i><i style="background:#4338ca"></i><i style="background:#fbbf24"></i></span><b>Royal Indigo &amp; Gold</b><small>Flagship Executive</small></button>
+<button type="button" class="theme-swatch-card" data-app-pick="EMERALD_LUXE" onclick="selectAppThemeOpt('EMERALD_LUXE')"><span class="sw-dots"><i style="background:#022c22"></i><i style="background:#059669"></i><i style="background:#fde047"></i></span><b>Emerald Jade &amp; Gold</b><small>Fresh Retail &amp; Mart</small></button>
+<button type="button" class="theme-swatch-card" data-app-pick="ROSE_VELVET" onclick="selectAppThemeOpt('ROSE_VELVET')"><span class="sw-dots"><i style="background:#2a0815"></i><i style="background:#be123c"></i><i style="background:#fdba74"></i></span><b>Velvet Ruby &amp; Rose</b><small>Boutique &amp; Gifts</small></button>
+<button type="button" class="theme-swatch-card" data-app-pick="OCEAN_SLATE" onclick="selectAppThemeOpt('OCEAN_SLATE')"><span class="sw-dots"><i style="background:#082f49"></i><i style="background:#0284c7"></i><i style="background:#5eead4"></i></span><b>Sapphire Ocean &amp; Teal</b><small>Modern Corporate</small></button>
+</div>
+<input type="hidden" id="cfgAppTheme" value="ROYAL_GOLD">
+</div>
+<div style="margin-bottom:14px;">
+<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">2. Online Storefront (?store=1) High-Style Layout (4 Variants)</label>
+<div class="theme-swatch-grid" id="cfgStoreStyleGrid">
+<button type="button" class="theme-swatch-card" data-style-pick="ROYAL" onclick="selectStoreStyleOpt('ROYAL')"><span class="st-mini-prev st-mp-royal"><span></span><span></span></span><b>Royal Glass Studio</b><small>Elevated Cards &amp; Glow</small></button>
+<button type="button" class="theme-swatch-card" data-style-pick="BOUTIQUE" onclick="selectStoreStyleOpt('BOUTIQUE')"><span class="st-mini-prev st-mp-boutique"><span></span><span></span></span><b>Minimal Boutique</b><small>Clean Luxury Editorial</small></button>
+<button type="button" class="theme-swatch-card" data-style-pick="NEON" onclick="selectStoreStyleOpt('NEON')"><span class="st-mini-prev st-mp-neon"><span></span><span></span></span><b>Midnight Dark Luxe</b><small>Sleek Dark Glass UI</small></button>
+<button type="button" class="theme-swatch-card" data-style-pick="MARKET" onclick="selectStoreStyleOpt('MARKET')"><span class="st-mini-prev st-mp-market"><span></span><span></span></span><b>Express Mart Grid</b><small>Fast 2-Col Supermarket</small></button>
+</div>
+<input type="hidden" id="cfgStoreStyle" value="ROYAL">
+</div>
+<div>
+<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">3. Online Storefront (?store=1) Color Palette (4 Variants)</label>
+<div class="theme-swatch-grid" id="cfgStoreThemeGrid">
+<button type="button" class="theme-swatch-card" data-stheme-pick="ROYAL_GOLD" onclick="selectStoreThemeOpt('ROYAL_GOLD')"><span class="sw-dots"><i style="background:#0f172a"></i><i style="background:#4338ca"></i><i style="background:#fbbf24"></i></span><b>Royal Indigo &amp; Gold</b><small>Classic Luxury</small></button>
+<button type="button" class="theme-swatch-card" data-stheme-pick="EMERALD_LUXE" onclick="selectStoreThemeOpt('EMERALD_LUXE')"><span class="sw-dots"><i style="background:#022c22"></i><i style="background:#059669"></i><i style="background:#fde047"></i></span><b>Emerald Jade &amp; Gold</b><small>Organic &amp; Supermart</small></button>
+<button type="button" class="theme-swatch-card" data-stheme-pick="ROSE_VELVET" onclick="selectStoreThemeOpt('ROSE_VELVET')"><span class="sw-dots"><i style="background:#2a0815"></i><i style="background:#be123c"></i><i style="background:#fdba74"></i></span><b>Velvet Ruby &amp; Rose</b><small>Fashion &amp; Festive</small></button>
+<button type="button" class="theme-swatch-card" data-stheme-pick="OCEAN_SLATE" onclick="selectStoreThemeOpt('OCEAN_SLATE')"><span class="sw-dots"><i style="background:#082f49"></i><i style="background:#0284c7"></i><i style="background:#5eead4"></i></span><b>Sapphire Ocean &amp; Teal</b><small>Tech &amp; Wholesale</small></button>
+</div>
+<input type="hidden" id="cfgStoreTheme" value="ROYAL_GOLD">
 </div>
 </div>
 <div class="field-group span-2">
@@ -1786,8 +1833,8 @@ Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662
 <div id="whatsappModal" class="modal-backdrop hidden no-print">
 <div class="modal-box" style="max-width:460px;">
 <h3 style="font-size:16px;font-weight:900;margin-bottom:4px;">WhatsApp Order List-ஐ பேஸ்ட் செய்யவும்</h3>
-<p style="font-size:12px;color:#64748b;margin-bottom:12px;">எ.கா: 0101 - 5 box, Lakshmi - 2</p>
-<textarea id="waTextInput" rows="5" class="field-textarea" placeholder="0101 - 5&#10;0102 - 10 box&#10;Lakshmi - 2"></textarea>
+<p style="font-size:12px;color:#64748b;margin-bottom:12px;">எ.கா: 101 - 5 pcs, Sugar 1kg - 2</p>
+<textarea id="waTextInput" rows="5" class="field-textarea" placeholder="101 - 5&#10;102 - 10 pcs&#10;Coffee Powder - 2"></textarea>
 <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
 <button onclick="closeWhatsAppParser()" class="btn btn-outline btn-sm">Cancel</button>
 <button onclick="parseWhatsAppOrder()" class="btn btn-emerald btn-sm">Add to Bill</button>
@@ -1811,7 +1858,7 @@ Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662
 <button type="button" id="voiceRecordToggleBtn" onclick="toggleVoiceRecognition()" style="width:68px;height:68px;border-radius:50%;background:#dc2626;color:#fff;font-weight:900;border:none;cursor:pointer;box-shadow:0 6px 15px rgba(220,38,38,0.3);">MIC</button>
 <p id="voiceStatusText" style="font-size:12px;font-weight:700;color:#475569;margin-top:10px;">மைக்கை அழுத்தி பொருட்களை சொல்லுங்கள்</p>
 </div>
-<textarea id="voiceTranscriptInput" rows="3" class="field-textarea" placeholder="லட்சுமி 5 பாக்ஸ், 30 ஷாட் 2..."></textarea>
+<textarea id="voiceTranscriptInput" rows="3" class="field-textarea" placeholder="காபி பவுடர் 2 பாக்கெட், சர்க்கரை 5 கிலோ..."></textarea>
 <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
 <button type="button" onclick="document.getElementById('voiceTranscriptInput').value=''" class="btn btn-outline btn-sm">Clear</button>
 <button type="button" id="voiceAddBtn" onclick="submitVoiceOrder()" class="btn btn-emerald btn-sm">Add to Bill</button>
@@ -1905,7 +1952,7 @@ Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662
 Creater and Founder by <span style="color:#fbbf24;font-weight:900;font-size:15px;">PAVITHIRAN T</span>
 </p>
 <div class="premium-pill-row">
-<span class="premium-chip">Fireworks ERP &amp; GST</span>
+<span class="premium-chip">All-Shop ERP &amp; GST</span>
 <span class="premium-chip">POS Billing Suites</span>
 <span class="premium-chip">Custom Web &amp; Cloud Apps</span>
 <span class="premium-chip">Studio &amp; Retail Systems</span>
@@ -2025,7 +2072,7 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;margin-bottom:12px;">
 <div style="font-size:12px;font-weight:900;color:#166534;margin-bottom:6px;">2. Auto-Grab from Customer Website Page URL</div>
 <div style="display:flex;gap:6px;">
-<input type="url" id="pmWebPageInput" placeholder="https://customershop.com/product/lakshmi" class="field-input" style="flex:1;padding:8px 10px;font-size:12.5px;">
+<input type="url" id="pmWebPageInput" placeholder="https://yourshop.com/product/item-name" class="field-input" style="flex:1;padding:8px 10px;font-size:12.5px;">
 <button type="button" id="pmGrabBtn" onclick="grabImageFromWebsiteUrl()" class="btn btn-emerald btn-sm">Grab Image</button>
 </div>
 <div id="pmGrabChoices" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
@@ -2056,6 +2103,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=31" defer></script>
+<script src="/assets/app.min.js?v=32" defer></script>
 </body>
 </html>
