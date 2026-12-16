@@ -12,7 +12,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-<link rel="stylesheet" href="/assets/app.min.css?v=25">
+<link rel="stylesheet" href="/assets/app.min.css?v=26">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -308,7 +308,11 @@
 <span>Cashbook, Expenses &amp; Closing</span>
 <span class="nav-badge success">LEDGER</span>
 </button>
-<div class="nav-section-title">Configuration</div>
+<div class="nav-section-title">Team &amp; Configuration</div>
+<button class="nav-btn" id="nav-staff" onclick="switchErpSection('staff')">
+<span>Staff &amp; Access Monitor</span>
+<span class="nav-badge indigo" id="sideStaffCount">0</span>
+</button>
 <button class="nav-btn" id="nav-settings" onclick="switchErpSection('settings')">
 <span>Company, GST &amp; Series</span>
 </button>
@@ -334,8 +338,8 @@
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;">
 <button onclick="switchErpSection('billing'); startNewDocument(true);" class="btn btn-dark btn-sm">+ New Bill</button>
-<button onclick="switchErpSection('salesanalysis')" class="btn btn-amber btn-sm">Fast / Zero Sales</button>
-<button onclick="switchErpSection('gst')" class="btn btn-outline btn-sm">GST Export</button>
+<button id="topBtnSales" onclick="switchErpSection('salesanalysis')" class="btn btn-amber btn-sm">Fast / Zero Sales</button>
+<button id="topBtnGst" onclick="switchErpSection('gst')" class="btn btn-outline btn-sm">GST Export</button>
 <button type="button" id="notifBellBtn" onclick="openNotificationModal()" class="notif-bell-btn" title="Notifications &amp; Daily Quote">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
 <span>Alerts</span>
@@ -1354,6 +1358,148 @@
 </div>
 </div>
 </section>
+<section id="sec-staff" class="hidden">
+<div class="kpi-grid">
+<div class="kpi-card">
+<div class="kpi-label">Staff Accounts Used</div>
+<div class="kpi-value" style="color:#4f46e5;" id="stfKpiUsed">0 / 0</div>
+<div class="kpi-sub" id="stfKpiPlanHint">Plan Staff Quota</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Active Staff Counters</div>
+<div class="kpi-value" style="color:#059669;" id="stfKpiActive">0</div>
+<div class="kpi-sub" id="stfKpiPaused">0 Paused</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Today's Staff Bills</div>
+<div class="kpi-value" style="color:#2563eb;" id="stfKpiTodaySales">₹0.00</div>
+<div class="kpi-sub"><span id="stfKpiTodayCnt">0</span> Bills Today</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Total Staff Sales</div>
+<div class="kpi-value" style="color:#0f172a;" id="stfKpiAllSales">₹0.00</div>
+<div class="kpi-sub"><span id="stfKpiAllCnt">0</span> Total Staff Bills</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title" id="stfFormHeading">+ Create Staff Login &amp; Set Permissions</div>
+<div class="card-subtitle">ஒவ்வொரு Staff-க்கும் என்னென்ன அனுமதி (Billing, Stock, History, Chit, Accounts) கொடுக்க வேண்டும் என்பதை நீங்களே தேர்வு செய்யலாம்</div>
+</div>
+<span id="cfgStaffLimitBadge" class="badge badge-bill" style="font-size:11.5px;padding:4px 11px;">Used: 0 / 0</span>
+</div>
+<div class="form-grid-4" style="align-items:end;margin-bottom:14px;">
+<div class="field-group">
+<label>Staff Login ID *</label>
+<input type="text" id="newStaffId" placeholder="e.g. counter1" class="field-input" style="font-weight:800;color:#4338ca;">
+</div>
+<div class="field-group">
+<label>Staff Password *</label>
+<input type="text" id="newStaffPass" placeholder="e.g. 1234" class="field-input" style="font-weight:800;">
+</div>
+<div class="field-group span-2">
+<label>Staff / Counter Name (Optional)</label>
+<input type="text" id="newStaffName" placeholder="e.g. Karthik - Counter 1" class="field-input">
+</div>
+</div>
+<div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:14px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+<div style="font-size:12px;font-weight:900;color:#0f172a;">Select Allowed Options for this Staff:</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;">
+<button type="button" onclick="applyStaffPermPreset('BILLER')" class="btn btn-outline btn-sm">Counter Biller</button>
+<button type="button" onclick="applyStaffPermPreset('STOCK')" class="btn btn-outline btn-sm">Biller + Stock</button>
+<button type="button" onclick="applyStaffPermPreset('MANAGER')" class="btn btn-outline btn-sm">Full Manager</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;font-size:12.5px;font-weight:700;color:#334155;">
+<label style="display:flex;align-items:center;gap:7px;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:9px;color:#065f46;">
+<input type="checkbox" checked disabled style="width:15px;height:15px;"> POS Billing (Always ON)
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm1" checked style="width:15px;height:15px;"> Invoices &amp; Bill History
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm2" checked style="width:15px;height:15px;"> View &amp; Add Stock Master
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm64" style="width:15px;height:15px;"> Edit Product Rate / Stock
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm32" style="width:15px;height:15px;"> Delete Saved Bills
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm4" style="width:15px;height:15px;"> Customer / Party Ledger
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm8" style="width:15px;height:15px;"> Monthly Chit Collection
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm16" style="width:15px;height:15px;"> Cashbook &amp; Expenses
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm128" style="width:15px;height:15px;"> GST Reports &amp; GSTR-1
+</label>
+<label style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;cursor:pointer;">
+<input type="checkbox" id="stfPerm256" style="width:15px;height:15px;"> Fast / Zero Sales Report
+</label>
+</div>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+<button type="button" id="stfCancelEditBtn" onclick="cancelStaffEdit()" class="btn btn-outline hidden">Cancel Edit</button>
+<button type="button" id="stfSubmitBtn" onclick="addStaffAccount()" class="btn btn-indigo">+ Create Staff Account</button>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Active Staff Accounts &amp; Counter Performance Monitor</div>
+<div class="card-subtitle">ஒவ்வொரு Staff-ன் இன்றைய பில்கள், விற்பனை தொகை மற்றும் அனுமதிகளை உடனே கண்காணித்து மாற்றலாம் (0 Extra Storage)</div>
+</div>
+</div>
+<div class="table-wrap">
+<table class="erp-table">
+<thead>
+<tr>
+<th>Staff ID &amp; Status</th>
+<th>Password</th>
+<th>Allowed Permissions</th>
+<th class="text-right">Today's Sales</th>
+<th class="text-right">Total Sales</th>
+<th class="text-center">Actions</th>
+</tr>
+</thead>
+<tbody id="stfMonitorTableBody"></tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Recent Bills Created by Staff</div>
+<div class="card-subtitle">Staff போட்ட சமீபத்திய பில்கள் — யார் எந்த பில் போட்டார்கள் என்பதை உடனே பார்க்கலாம்</div>
+</div>
+<select id="stfActivityFilter" onchange="renderStaffActivityFeed()" class="field-select" style="width:190px;padding:7px 10px;font-weight:700;">
+<option value="ALL">All Staff Members</option>
+</select>
+</div>
+<div class="table-wrap">
+<table class="erp-table">
+<thead>
+<tr>
+<th>Staff</th>
+<th>Bill No &amp; Type</th>
+<th>Customer</th>
+<th>Date</th>
+<th class="text-right">Amount</th>
+<th class="text-center">Open</th>
+</tr>
+</thead>
+<tbody id="stfActivityBody"></tbody>
+</table>
+</div>
+</div>
+</section>
 <section id="sec-settings" class="hidden">
 <div class="card" style="max-width:820px;">
 <div class="card-header">
@@ -1614,18 +1760,7 @@ Add Packing / Freight Charges in Online Store (ON / OFF)
 </div>
 </div>
 </div>
-<div class="field-group span-2" style="background:#f8fafc;border:1.5px solid #94a3b8;border-radius:12px;padding:14px;">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-<div style="font-size:12px;font-weight:900;color:#0f172a;">Staff Login Accounts (Limited Billing Access)</div>
-<span id="cfgStaffLimitBadge" style="font-size:11px;font-weight:800;color:#4338ca;background:#eef2ff;padding:3px 9px;border-radius:999px;">Limit: 0</span>
-</div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-<input type="text" id="newStaffId" placeholder="Staff ID (e.g. staff1)" class="field-input" style="flex:1;min-width:130px;padding:7px 10px;font-weight:700;">
-<input type="text" id="newStaffPass" placeholder="Password (e.g. 1234)" class="field-input" style="flex:1;min-width:120px;padding:7px 10px;font-weight:700;">
-<button type="button" onclick="addStaffAccount()" class="btn btn-indigo btn-sm">+ Add Staff</button>
-</div>
-<div id="cfgStaffListBox" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;"></div>
-</div>
+
 <div class="field-group span-2">
 <label style="color:#dc2626;">Change Settings Password</label>
 <input type="password" id="cfgNewSettingsPass" placeholder="Leave blank to keep existing password" class="field-input">
@@ -1911,6 +2046,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=25" defer></script>
+<script src="/assets/app.min.js?v=26" defer></script>
 </body>
 </html>
