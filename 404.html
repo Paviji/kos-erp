@@ -12,7 +12,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-<link rel="stylesheet" href="/assets/app.min.css?v=30">
+<link rel="stylesheet" href="/assets/app.min.css?v=31">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -34,7 +34,7 @@
 <div id="authGateOverlay" class="gate-overlay no-print">
 <div class="gate-card">
 <img id="authCompLogo" class="gate-logo" src="" alt="Company Logo">
-<h2 id="authCompName" style="font-size:19px;font-weight:900;color:#0f172a;letter-spacing:0.3px;">YOGAM FIREWORKS</h2>
+<h2 id="authCompName" style="font-size:19px;font-weight:900;color:#0f172a;letter-spacing:0.3px;">YOUR SHOP NAME</h2>
 <p style="font-size:11.5px;color:#64748b;font-weight:700;margin-top:2px;">KING OF SIVAKASI - ERP SOFTWARE</p>
 <div id="authLicStatusLine" style="margin:10px 0 16px;font-size:11px;font-weight:800;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:5px 10px;border-radius:8px;">Checking Subscription...</div>
 <div style="display:flex;gap:6px;margin-bottom:12px;">
@@ -75,8 +75,8 @@
 <h2 id="lockTitleText" style="font-size:20px;font-weight:900;color:#fbbf24;margin-top:4px;">Activation / Renewal Required</h2>
 <p id="lockReasonText" style="font-size:13px;color:#cbd5e1;margin-top:8px;line-height:1.5;">உங்கள் மென்பொருள் சந்தா (Subscription / Yearly AMC) காலம் முடிந்துவிட்டது. உங்கள் பில்கள் மற்றும் ஸ்டாக் விவரங்கள் 100% பாதுகாப்பாக உள்ளன.</p>
 <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.3);border-radius:14px;padding:14px;margin:16px 0;font-size:12px;color:#e2e8f0;text-align:left;display:flex;flex-direction:column;gap:5px;">
-<div>Company: <b id="lockCompName" style="color:#fbbf24;">YOGAM FIREWORKS</b></div>
-<div>Company ID: <b id="lockTenantId" style="color:#93c5fd;">yogam_fireworks_erp</b></div>
+<div>Company: <b id="lockCompName" style="color:#fbbf24;">YOUR SHOP NAME</b></div>
+<div>Company ID: <b id="lockTenantId" style="color:#93c5fd;">-</b></div>
 <div>Current Plan: <b id="lockPlanName">Not Activated</b></div>
 <div>Valid Till: <b id="lockExpiryDate">-</b></div>
 </div>
@@ -92,7 +92,7 @@
 <div id="customerUpiPayView" class="hidden" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;">
 <div class="card" style="max-width:420px;width:100%;text-align:center;">
 <img id="payViewLogo" src="" width="60" height="60" style="margin:0 auto 10px;object-fit:contain;" alt="Logo">
-<h1 id="payViewCompName" style="font-size:20px;font-weight:900;color:#dc2626;">YOGAM FIREWORKS</h1>
+<h1 id="payViewCompName" style="font-size:20px;font-weight:900;color:#dc2626;">YOUR SHOP NAME</h1>
 <span class="badge badge-low" style="margin-top:6px;">DIRECT UPI PAYMENT</span>
 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:16px 0;">
 <div style="font-size:12px;font-weight:700;color:#64748b;">Document No: <b id="payViewBillNo" style="color:#0f172a;">#TAX-1001</b></div>
@@ -169,14 +169,18 @@
 </div>
 <a id="stShopCallBtn" href="tel:9790071662" class="store-call-btn">Call Shop</a>
 </header>
-<div class="store-hero-banner">
 <div id="stGrandBannerWrap" class="store-grand-wrap hidden">
+<div class="store-grand-inner">
+<span class="sg-ornament" aria-hidden="true">&#10022; &#9733;</span>
 <div class="store-grand-badge">
 <span class="sg-star">&#10022;</span>
 <span id="stGrandBannerText">DIWALI SALE</span>
 <span class="sg-star">&#10022;</span>
 </div>
+<span class="sg-ornament" aria-hidden="true">&#9733; &#10022;</span>
 </div>
+</div>
+<div class="store-hero-banner">
 <div class="store-hero-inner">
 <div>
 <span class="store-fest-pill">&#10024; DIRECT FACTORY PRICE &bull; LIVE STOCK</span>
@@ -268,7 +272,7 @@
 <div class="sidebar-brand">
 <img id="navLogo" src="" alt="Logo">
 <div>
-<h2 id="navCompanyName">YOGAM FIREWORKS</h2>
+<h2 id="navCompanyName">YOUR SHOP NAME</h2>
 <span>KING OF SIVAKASI - ERP SOFTWARE</span>
 </div>
 </div>
@@ -621,9 +625,9 @@
 <div style="display:flex;gap:12px;align-items:flex-start;">
 <img id="billLogo" src="" width="54" height="54" style="width:54px;height:54px;object-fit:contain;border-radius:8px;" alt="Logo">
 <div>
-<h2 id="billCompName" style="font-size:18px;font-weight:900;color:#dc2626;line-height:1.2;">YOGAM FIREWORKS</h2>
-<p id="billCompAddress" style="font-size:11px;color:#475569;margin-top:2px;">2/162-4, Virudhunagar to Sivakasi Road, Sivakasi</p>
-<p id="billCompPhone" style="font-size:11px;font-weight:800;color:#1e293b;margin-top:2px;">Ph: 9865928353</p>
+<h2 id="billCompName" style="font-size:18px;font-weight:900;color:#dc2626;line-height:1.2;">YOUR SHOP NAME</h2>
+<p id="billCompAddress" style="font-size:11px;color:#475569;margin-top:2px;">Sivakasi, Tamil Nadu</p>
+<p id="billCompPhone" style="font-size:11px;font-weight:800;color:#1e293b;margin-top:2px;">Ph: -</p>
 <p id="billCompGst" style="font-size:11px;font-weight:800;color:#0f172a;">GSTIN: 33XXXXX0000X1Z5 | State: 33-Tamil Nadu</p>
 </div>
 </div>
@@ -719,8 +723,8 @@
 <div id="paymentQrCode" style="padding:4px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></div>
 <div style="font-size:10px;color:#475569;line-height:1.4;">
 <div style="font-weight:800;color:#0f172a;">Scan &amp; Pay (UPI)</div>
-<div id="billUpiIdText">senthil.senthil03@ybl</div>
-<a id="billMapLink" href="https://maps.app.goo.gl/e9YEGpofVxHRCRgh8" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;text-decoration:underline;">Store Location</a>
+<div id="billUpiIdText">-</div>
+<a id="billMapLink" href="#" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;text-decoration:underline;">Store Location</a>
 </div>
 </div>
 <div style="text-align:right;">
@@ -730,17 +734,17 @@
 </div>
 <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:9.5px;color:#475569;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
 <div style="flex:1;">
-<div><b>Bank Details:</b> <span id="billBankInfo">A/C: 008501000059404 | IFSC: IOBA0000085 | Bank: Indian Overseas Bank | Sivakasi</span></div>
+<div><b>Bank Details:</b> <span id="billBankInfo">Bank details in Settings</span></div>
 <div style="font-size:9px;color:#64748b;margin-top:2px;">Declaration: Goods once sold cannot be taken back. Subject to Sivakasi Jurisdiction.</div>
 </div>
 <div style="text-align:right;white-space:nowrap;">
-<div style="font-weight:800;color:#0f172a;">For <span id="billSignCompName">YOGAM FIREWORKS</span></div>
+<div style="font-weight:800;color:#0f172a;">For <span id="billSignCompName">YOUR SHOP NAME</span></div>
 <div style="margin-top:18px;font-size:9px;color:#64748b;">Authorized Signatory</div>
 </div>
 </div>
 <div style="margin-top:10px;padding-top:8px;border-top:2px solid #0f172a;text-align:center;">
-<div id="billBottomCompName" style="font-weight:900;font-size:12px;color:#0f172a;">YOGAM FIREWORKS</div>
-<div id="billBottomContact" style="font-size:10.5px;font-weight:700;color:#475569;">Contact: 9865928353</div>
+<div id="billBottomCompName" style="font-weight:900;font-size:12px;color:#0f172a;">YOUR SHOP NAME</div>
+<div id="billBottomContact" style="font-size:10.5px;font-weight:700;color:#475569;">Contact: -</div>
 <div style="font-size:10.5px;font-weight:800;color:#dc2626;">*** THANK YOU FOR PURCHASE ***</div>
 </div>
 </div>
@@ -1955,7 +1959,7 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:12px;margin-bottom:12px;">
 <label style="display:block;font-size:11.5px;font-weight:800;color:#92400e;margin-bottom:6px;">Customer Website Catalog / Quick Shopping URL:</label>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-<input type="url" id="bwcUrlInput" placeholder="e.g. https://yogamfireworks.com/quickshopping" class="field-input" style="flex:1;min-width:230px;font-weight:700;">
+<input type="url" id="bwcUrlInput" placeholder="e.g. https://yourshop.com/quickshopping" class="field-input" style="flex:1;min-width:230px;font-weight:700;">
 <button type="button" id="bwcFetchBtn" onclick="fetchAndMatchWebsiteCatalog()" class="btn btn-emerald">Fetch &amp; Auto-Match</button>
 </div>
 <div style="margin-top:8px;">
@@ -2052,6 +2056,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=30" defer></script>
+<script src="/assets/app.min.js?v=31" defer></script>
 </body>
 </html>
