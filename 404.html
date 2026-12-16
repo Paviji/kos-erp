@@ -12,7 +12,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Fireworks & Retail GST Billing, Live Stock, Cloud Sync & POS Software.">
-<link rel="stylesheet" href="/assets/app.min.css?v=26">
+<link rel="stylesheet" href="/assets/app.min.css?v=27">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -1987,9 +1987,14 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <tbody id="bwcTableBody"></tbody>
 </table>
 </div>
-<div style="display:flex;justify-content:flex-end;gap:10px;">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#4338ca;cursor:pointer;">
+<input type="checkbox" id="bwcCloudUploadChk" checked style="width:16px;height:16px;"> Auto-Upload to Cloudinary CDN (Permanent)
+</label>
+<div style="display:flex;gap:10px;">
 <button type="button" onclick="closeBulkWebCatalogModal()" class="btn btn-outline">Cancel</button>
-<button type="button" onclick="applyMatchedWebsiteCatalogImages()" class="btn btn-dark">Save All Selected Photos (0 Bytes DB)</button>
+<button type="button" id="bwcApplyBtn" onclick="applyMatchedWebsiteCatalogImages()" class="btn btn-dark">Save &amp; Upload Selected Photos</button>
+</div>
 </div>
 </div>
 </div>
@@ -2046,6 +2051,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=26" defer></script>
+<script src="/assets/app.min.js?v=27" defer></script>
 </body>
 </html>
