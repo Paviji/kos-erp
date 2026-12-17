@@ -9,11 +9,13 @@
 <link rel="preconnect" href="https://kingofsivakasi.com" crossorigin>
 <link rel="preconnect" href="https://imgcdn.iar.net.in" crossorigin>
 <link rel="dns-prefetch" href="https://imgcdn.iar.net.in">
+<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+<link rel="dns-prefetch" href="https://res.cloudinary.com">
 <title>KING OF SIVAKASI — Smart Business ERP, Online Store &amp; GST Billing Suite</title>
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Universal Retail, Wholesale & GST Billing, Online Storefront, Live Stock & Cloud Sync POS Software for All Shops.">
-<link rel="stylesheet" href="/assets/app.min.css?v=34">
+<link rel="stylesheet" href="/assets/app.min.css?v=36">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -260,7 +262,7 @@
 </div>
 <div id="stImgZoomModal" class="modal-backdrop hidden" onclick="this.classList.add('hidden')">
 <div style="max-width:420px;width:92%;background:#fff;border-radius:22px;padding:14px;border:2.5px solid #fbbf24;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;" onclick="event.stopPropagation()">
-<img id="stZoomImg" src="" alt="Product" style="width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:#f8fafc;">
+<img id="stZoomImg" src="" alt="Product" decoding="async" style="width:100%;max-height:65vh;object-fit:contain;border-radius:14px;background:#f8fafc;">
 <div id="stZoomCaption" style="font-weight:900;font-size:14.5px;color:#0f172a;margin-top:10px;"></div>
 <button type="button" onclick="document.getElementById('stImgZoomModal').classList.add('hidden')" class="btn btn-dark btn-sm" style="margin-top:10px;width:100%;">Close Preview</button>
 </div>
@@ -901,8 +903,15 @@
 <input type="number" id="newProdStock" value="50" class="field-input" style="font-weight:800;">
 </div>
 <div class="field-group span-2">
-<label>Product Image URL / Google Drive Link (Optional — 0 Bytes DB)</label>
-<input type="url" id="newProdImg" placeholder="https://... (Leave blank for Auto CDN / 3D Badge)" class="field-input">
+<label>Product Photo (HD Low-Size WebP &bull; Cloud CDN)</label>
+<div class="prod-upload-row">
+<img id="newProdImgThumb" src="" alt="" width="40" height="40" class="prod-thumb-mini hidden">
+<input type="url" id="newProdImg" placeholder="Image URL / Drive link or tap Photo" class="field-input" style="flex:1;min-width:140px;" oninput="syncNewProdThumb()">
+<input type="file" id="newProdFileInput" accept="image/*" class="hidden" onchange="onNewProdFilePick(event)">
+<button type="button" id="newProdUploadBtn" onclick="pickNewProdPhoto()" class="btn btn-indigo btn-sm" style="height:40px;padding:0 12px;white-space:nowrap;">Photo / Cam</button>
+<button type="button" id="newProdImgClearBtn" onclick="clearNewProdPhoto()" class="btn btn-sm hidden" style="height:40px;background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;font-weight:900;" title="Remove Photo">&times;</button>
+</div>
+<div id="newProdImgStat" class="hidden" style="font-size:11px;font-weight:700;margin-top:4px;"></div>
 </div>
 <div class="field-group span-4">
 <button onclick="addNewSingleProduct()" class="btn btn-dark" style="width:100%;height:42px;">+ Save Product &amp; Stock</button>
@@ -910,7 +919,7 @@
 </div>
 </div>
 <div style="margin-bottom:14px;">
-<input type="text" id="stockSearchInput" oninput="renderInventoryModalList()" placeholder="Search item by code or name..." class="field-input">
+<input type="text" id="stockSearchInput" oninput="debouncedStockSearch()" placeholder="Search item by code or name..." class="field-input">
 <input type="file" id="directRowPhotoInput" accept="image/*" class="hidden" onchange="handleDirectRowPhotoSelected(event)">
 </div>
 <div class="table-wrap" style="max-height:520px;overflow-y:auto;">
@@ -1771,7 +1780,7 @@ Add Packing / Freight Charges in Online Store (ON / OFF)
 <button type="button" onclick="previewSelectedStoreTheme()" class="btn btn-indigo btn-sm">Live Preview Store Theme &rarr;</button>
 </div>
 <div style="margin-bottom:14px;">
-<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">1. ERP App Accent Color (60-30-10 Corporate SaaS — 4 Variants)</label>
+<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">1. ERP App Accent Color (4 Themes)</label>
 <div class="theme-swatch-grid" id="cfgAppThemeGrid">
 <button type="button" class="theme-swatch-card" data-app-pick="ROYAL_GOLD" onclick="selectAppThemeOpt('ROYAL_GOLD')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#4f46e5"></i><i style="background:#10b981"></i></span><b>Royal Indigo</b><small>SaaS Flagship (#4F46E5)</small></button>
 <button type="button" class="theme-swatch-card" data-app-pick="OCEAN_SLATE" onclick="selectAppThemeOpt('OCEAN_SLATE')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#2563eb"></i><i style="background:#10b981"></i></span><b>Trust Blue</b><small>Banking &amp; GST (#2563EB)</small></button>
@@ -2144,6 +2153,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=34" defer></script>
+<script src="/assets/app.min.js?v=36" defer></script>
 </body>
 </html>
