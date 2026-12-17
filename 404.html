@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- KING OF SIVAKASI ERP | Developed by PAVITHIRAN T | Contact: 9790071662 -->
+<!-- Kingofsivakasi | PAVITHIRAN T | 9790071662 -->
+
 <html lang="ta">
 <head>
 <meta charset="UTF-8">
@@ -12,7 +13,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Universal Retail, Wholesale & GST Billing, Online Storefront, Live Stock & Cloud Sync POS Software for All Shops.">
-<link rel="stylesheet" href="/assets/app.min.css?v=32">
+<link rel="stylesheet" href="/assets/app.min.css?v=34">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -309,7 +310,7 @@
 <span class="nav-badge indigo" id="sideChitCount">0</span>
 </button>
 <button class="nav-btn" id="nav-accounts" onclick="switchErpSection('accounts')">
-<span>Cashbook, Expenses &amp; Closing</span>
+<span>Banking, Cashbook &amp; Vouchers</span>
 <span class="nav-badge success">LEDGER</span>
 </button>
 <div class="nav-section-title">Team &amp; Configuration</div>
@@ -442,12 +443,21 @@
 </div>
 <div class="field-group">
 <label>Payment Mode</label>
-<select id="paymentMode" onchange="syncHeaderFieldsToPreview(); persistActiveDraft();" class="field-select" style="font-weight:700;">
-<option value="UPI / Online">UPI / Online</option>
-<option value="Cash">Cash</option>
+<select id="paymentMode" onchange="syncPayModeUi(); syncHeaderFieldsToPreview(); persistActiveDraft();" class="field-select" style="font-weight:700;">
+<option value="UPI / Online">UPI / Online (Primary Bank)</option>
+<option value="Cash">Cash (Cash-in-Hand)</option>
 <option value="NEFT / Bank Transfer">NEFT / Bank Transfer</option>
+<option value="GST Current Bank">GST Current Bank A/c</option>
+<option value="Split (Cash + Bank)">Split (Cash + Bank)</option>
 <option value="Credit / To Pay">Credit / To Pay</option>
 </select>
+</div>
+<div id="splitPayRow" class="field-group span-4 hidden" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+<div class="field-group"><label>Cash Received (₹)</label><input type="number" id="splitCashInput" min="0" value="0" oninput="calcSplitPay('cash')" class="field-input" style="font-weight:800;"></div>
+<div class="field-group"><label>Bank / UPI Received (₹)</label><input type="number" id="splitBankInput" min="0" value="0" oninput="calcSplitPay('bank')" class="field-input" style="font-weight:800;"></div>
+<div class="field-group"><label>Bank Account</label><select id="splitBankAcc" onchange="persistActiveDraft()" class="field-select" style="font-weight:700;"><option value="BANK">Primary / UPI Bank</option><option value="BANK_GST">GST Current Bank</option></select></div>
+</div>
 </div>
 <div class="field-group span-4">
 <label>Place of Supply (All Indian States &amp; UTs with GST State Code)</label>
@@ -834,7 +844,7 @@
 <th>Type &amp; Series No</th>
 <th>Customer &amp; GSTIN</th>
 <th>Date</th>
-<th>Stock Impact</th>
+<th>Payment Mode</th>
 <th class="text-right">Net Total</th>
 <th class="text-center">Convert / Edit / Delete</th>
 </tr>
@@ -1177,45 +1187,55 @@
 <div class="kpi-card">
 <div class="kpi-label">Cash in Hand (Closing)</div>
 <div class="kpi-value" style="color:#059669;" id="accKpiCashHand">₹0.00</div>
-<div class="kpi-sub" id="accKpiCashSub">Open + Cash In − Cash Exp</div>
+<div class="kpi-sub" id="accKpiCashSub">Open + Cash In − Cash Out</div>
 </div>
 <div class="kpi-card">
-<div class="kpi-label">Bank / UPI Ledger (QR &amp; Online)</div>
+<div class="kpi-label">Bank Accounts (Primary + GST)</div>
 <div class="kpi-value" style="color:#2563eb;" id="accKpiBankBal">₹0.00</div>
-<div class="kpi-sub" id="accKpiBankSub">UPI/QR Bills + Chit − Bank Exp</div>
+<div class="kpi-sub" id="accKpiBankSub">Primary: ₹0 | GST Bank: ₹0</div>
 </div>
 <div class="kpi-card">
-<div class="kpi-label">Total Expenses (<span id="accScopeLbl2">Today</span>)</div>
+<div class="kpi-label">Expenses &amp; Bank Charges (<span id="accScopeLbl2">Today</span>)</div>
 <div class="kpi-value" style="color:#dc2626;" id="accKpiExpenses">₹0.00</div>
-<div class="kpi-sub" id="accKpiClosingSub">Net Closing (Cash+Bank): ₹0.00</div>
+<div class="kpi-sub" id="accKpiClosingSub">Net Liquid (Cash+Banks): ₹0.00</div>
 </div>
 </div>
-<div style="background:#0f172a;color:#e2e8f0;border-radius:14px;padding:12px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px;">
-<div><b style="color:#fbbf24;">Accounting Golden Rules:</b> <b>Real A/c</b> (Cash/Bank: Debit In, Credit Out) &bull; <b>Personal A/c</b> (Customer/Chit: Debit Receiver, Credit Giver) &bull; <b>Nominal A/c</b> (Expenses Debit, Sales Income Credit)</div>
+<div class="acc-open-bar">
+<div style="font-size:12px;color:#cbd5e1;font-weight:600;">
+<b style="color:#fff;">Opening Balances &amp; Double-Entry Ledger</b> &bull; Real (Cash/Bank) &bull; Personal (Debtors/Chit) &bull; Nominal (Income/Expenses)
+</div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-<div style="display:flex;align-items:center;gap:6px;">
-<span style="color:#cbd5e1;font-weight:700;">Opening Cash (₹):</span>
-<input type="number" id="accOpeningCashInput" value="0" onchange="saveOpeningBalances()" style="width:88px;padding:4px 8px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#fbbf24;font-weight:900;text-align:right;">
-</div>
-<div style="display:flex;align-items:center;gap:6px;">
-<span style="color:#cbd5e1;font-weight:700;">Opening Bank / QR (₹):</span>
-<input type="number" id="accOpeningBankInput" value="0" onchange="saveOpeningBalances()" style="width:88px;padding:4px 8px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#60a5fa;font-weight:900;text-align:right;">
-</div>
+<label class="open-bal-field"><span>Cash (₹)</span><input type="number" id="accOpeningCashInput" value="0" onchange="saveOpenBal()"></label>
+<label class="open-bal-field"><span>Primary / UPI Bank (₹)</span><input type="number" id="accOpeningBankInput" value="0" onchange="saveOpenBal()"></label>
+<label class="open-bal-field"><span>GST Current Bank (₹)</span><input type="number" id="accOpeningGstBankInput" value="0" onchange="saveOpenBal()"></label>
 </div>
 </div>
 <div class="card">
 <div class="card-header">
 <div>
-<div class="card-title">+ Add Daily Shop Expense (தினசரி செலவுகள்)</div>
-<div class="card-subtitle">அன்றாட செலவுகளை (Cash / Bank) பதிவு செய்தால் Day Closing &amp; Cash in Hand தானாக துல்லியமாக கணக்கிடப்படும்</div>
+<div class="card-title">Banking, Cash &amp; Accounting Vouchers</div>
+<div class="card-subtitle">Expenses, Cash-to-Bank Deposit/Withdraw (Contra), Bank Charges, Bank Interest &amp; Customer Credit Receipts — ~75 bytes per entry</div>
 </div>
+</div>
+<div class="vch-type-tabs" id="vchTypeTabs">
+<button type="button" class="vch-pill active" data-vtype="EXP" onclick="pickVchType('EXP')">Shop Expense</button>
+<button type="button" class="vch-pill" data-vtype="CONTRA_DEP" onclick="pickVchType('CONTRA_DEP')">Cash &rarr; Bank Deposit</button>
+<button type="button" class="vch-pill" data-vtype="CONTRA_WDL" onclick="pickVchType('CONTRA_WDL')">Bank &rarr; Cash Withdraw</button>
+<button type="button" class="vch-pill" data-vtype="BANK_CHG" onclick="pickVchType('BANK_CHG')">Bank Charges / MDR</button>
+<button type="button" class="vch-pill" data-vtype="BANK_INT" onclick="pickVchType('BANK_INT')">Bank Interest Income</button>
+<button type="button" class="vch-pill" data-vtype="CUST_REC" onclick="pickVchType('CUST_REC')">Credit Receipt</button>
+<button type="button" class="vch-pill" data-vtype="CAPITAL_IN" onclick="pickVchType('CAPITAL_IN')">Owner Capital In</button>
+</div>
+<input type="hidden" id="vchTypeInput" value="EXP">
+<div id="vchRuleHint" style="font-size:12px;font-weight:700;color:#4f46e5;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:7px 12px;margin-bottom:12px;">
+Dr: Expense A/c &nbsp;|&nbsp; Cr: Cash / Bank A/c
 </div>
 <div class="form-grid-4" style="align-items:end;gap:10px;">
 <div class="field-group"><label>Date *</label><input type="date" id="expDateInput" class="field-input" style="font-weight:700;"></div>
-<div class="field-group"><label>Expense Category *</label>
+<div class="field-group" id="vchCatWrap"><label id="vchCatLabel">Category / Head *</label>
 <select id="expCatInput" class="field-select" style="font-weight:700;">
-<option value="Shop Maintenance">Shop Maintenance / Tea / Snacks</option>
-<option value="Packing & Transport">Packing / Lorry / Transport</option>
+<option value="Shop Maintenance">Shop Maintenance / Tea / Misc</option>
+<option value="Packing & Transport">Packing / Lorry / Freight</option>
 <option value="Staff Salary / Bata">Staff Salary / Daily Bata</option>
 <option value="Purchase / Supplier">Stock Purchase / Supplier Pay</option>
 <option value="Rent / EB / Internet">Shop Rent / EB / Internet</option>
@@ -1223,15 +1243,32 @@
 <option value="Other Expense">Other Misc Expense</option>
 </select>
 </div>
-<div class="field-group"><label>Paid From *</label>
+<div class="field-group" id="vchModeWrap"><label id="vchModeLabel">Account (Cash / Bank) *</label>
 <select id="expModeInput" class="field-select" style="font-weight:800;">
-<option value="Cash">Cash in Hand (Cash A/c)</option>
-<option value="Bank">Bank / UPI (Bank A/c)</option>
+<option value="Cash">Cash-in-Hand</option>
+<option value="Bank">Primary / UPI Bank</option>
+<option value="GSTBank">GST Current Bank</option>
 </select>
 </div>
 <div class="field-group"><label>Amount (₹) *</label><input type="number" id="expAmtInput" placeholder="0.00" class="field-input" style="font-weight:900;"></div>
-<div class="field-group span-3" style="grid-column:span 3;"><label>Description / Voucher Note</label><input type="text" id="expNoteInput" placeholder="எ.கா: டீ செலவு, லாரி வாடகை, ஸ்டாப் பேட்டா..." class="field-input"></div>
-<div class="field-group"><button type="button" onclick="addDailyExpense()" class="btn btn-primary" style="width:100%;height:42px;">+ Save Expense</button></div>
+<div class="field-group span-3" style="grid-column:span 3;"><label id="vchNoteLabel">Description / Ref / Customer Name</label><input type="text" id="expNoteInput" placeholder="Voucher note, UTR / Cheque no, or party name" class="field-input"></div>
+<div class="field-group"><button type="button" id="vchSaveBtn" onclick="addDailyExpense()" class="btn btn-indigo" style="width:100%;height:42px;">Save Voucher</button></div>
+</div>
+</div>
+<div class="card" style="padding:14px 18px;margin-bottom:16px;background:#f8fafc;">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+<div>
+<div style="font-size:13px;font-weight:900;color:#0f172a;">Bank Statement Reconciliation (Passbook Check)</div>
+<div style="font-size:11.5px;color:#475569;font-weight:600;">Enter your bank passbook closing balance to compare with ERP Bank Ledger (ticks stored locally, 0 bytes DB)</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+<select id="reconBankSelect" onchange="refreshReconDiff()" class="field-select" style="width:165px;padding:7px 10px;font-weight:700;">
+<option value="BANK">Primary / UPI Bank</option>
+<option value="BANK_GST">GST Current Bank</option>
+</select>
+<input type="number" id="reconStmtInput" placeholder="Passbook Bal ₹" oninput="refreshReconDiff()" class="field-input" style="width:145px;padding:7px 10px;font-weight:800;">
+<span id="reconDiffBadge" class="badge badge-bill" style="padding:6px 11px;font-size:11.5px;">Enter Passbook Balance</span>
+</div>
 </div>
 </div>
 <div class="acc-subtabs">
@@ -1242,28 +1279,31 @@
 <div id="accPane-ledger" class="card">
 <div class="card-header">
 <div>
-<div class="card-title">Double-Entry General Ledger, Cashbook &amp; Running Balance</div>
-<div class="card-subtitle">Zero-Storage Engine • ஒவ்வொரு Account Head-க்கும் Auto Running Balance &amp; Golden Rules</div>
+<div class="card-title">Double-Entry General Ledger &amp; Cashbook</div>
+<div class="card-subtitle">Auto-computed running balance across Cash, Banks, Sales, Credit &amp; Vouchers</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-<select id="accPeriodMode" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:135px;padding:7px 10px;font-weight:800;">
+<select id="accPeriodMode" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:130px;padding:7px 10px;font-weight:800;">
 <option value="DAY">Selected Date</option>
 <option value="MONTH">This Month</option>
 <option value="ALL">All Dates</option>
 </select>
-<input type="date" id="accDateFilter" onchange="accPage=1; renderAccountsView()" class="field-input" style="width:155px;padding:7px 10px;font-weight:800;">
-<select id="accLedgerFilter" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:185px;padding:7px 10px;font-weight:700;">
+<input type="date" id="accDateFilter" onchange="accPage=1; renderAccountsView()" class="field-input" style="width:150px;padding:7px 10px;font-weight:800;">
+<select id="accLedgerFilter" onchange="accPage=1; renderAccountsView()" class="field-select" style="width:190px;padding:7px 10px;font-weight:700;">
 <option value="ALL">All Journal Entries</option>
 <option value="CASH">Cash-in-Hand (Asset)</option>
-<option value="BANK">QR / Bank A/c (Asset)</option>
+<option value="BANK">Primary / UPI Bank (Asset)</option>
+<option value="BANK_GST">GST Current Bank (Asset)</option>
 <option value="DEBTORS">Sundry Debtors / Credit</option>
 <option value="GST_SALES">GST Sales A/c (Income)</option>
 <option value="NONGST_SALES">Non-GST Sales A/c (Income)</option>
+<option value="BANK_INT">Bank Interest Income</option>
 <option value="GST_TAX">Output GST Liability</option>
 <option value="CHIT_LIAB">Chit Fund Liability A/c</option>
-<option value="EXP_FREIGHT">Transport / Lorry Freight A/c</option>
+<option value="EXP_BANK">Bank Charges &amp; MDR</option>
+<option value="EXP_FREIGHT">Transport / Freight A/c</option>
 <option value="EXP_STAFF">Salary &amp; Wages A/c</option>
-<option value="EXPENSE">Shop &amp; Other Expenses A/c</option>
+<option value="EXPENSE">Shop &amp; Other Expenses</option>
 </select>
 <button type="button" onclick="exportAccountsExcel()" class="btn btn-emerald btn-sm">Export Ledger Excel</button>
 </div>
@@ -1272,14 +1312,15 @@
 <table class="erp-table">
 <thead>
 <tr>
+<th class="text-center" style="width:36px;">&#10003;</th>
 <th>Date</th>
 <th>Ref / Bill No</th>
-<th>Particulars (Customer / Voucher)</th>
-<th>Account Head &amp; Golden Rule</th>
+<th>Particulars</th>
+<th>Account Head &amp; Rule</th>
 <th class="text-right">Debit (₹)</th>
 <th class="text-right">Credit (₹)</th>
 <th class="text-right">Running Balance</th>
-<th class="text-center">Del</th>
+<th class="text-center">Action</th>
 </tr>
 </thead>
 <tbody id="accountsLedgerBody"></tbody>
@@ -1296,8 +1337,8 @@
 <div id="accPane-trial" class="card hidden">
 <div class="card-header">
 <div>
-<div class="card-title">Auto Trial Balance Statement (Double-Entry Verification)</div>
-<div class="card-subtitle">Total Debit == Total Credit சரிபார்ப்பு • Selected Period-க்கான அனைத்து Master Heads</div>
+<div class="card-title">Trial Balance Statement (Double-Entry Verification)</div>
+<div class="card-subtitle">Total Debit == Total Credit verification across all active ledger heads</div>
 </div>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
 <span id="trialBalanceCheckBadge" class="badge badge-tax">BALANCED</span>
@@ -1330,39 +1371,39 @@
 <div id="accPane-pnl" class="card hidden">
 <div class="card-header">
 <div>
-<div class="card-title">Profit &amp; Loss (P&amp;L) Summary &amp; Chart of Accounts</div>
-<div class="card-subtitle">மொத்த விற்பனை வருமானம் (GST + Non-GST) vs மொத்த கடை செலவுகள் = நிகர லாபம் / நஷ்டம்</div>
+<div class="card-title">Profit &amp; Loss (P&amp;L) Summary</div>
+<div class="card-subtitle">Sales + Bank Interest Income vs Operating Expenses &amp; Bank Charges</div>
 </div>
 <button type="button" onclick="exportPnlExcel()" class="btn btn-emerald btn-sm">Export P&amp;L Excel</button>
 </div>
 <div class="kpi-grid" style="margin-bottom:18px;">
 <div class="kpi-card">
-<div class="kpi-label">Total Sales Income (Net of GST)</div>
+<div class="kpi-label">Total Operating Income</div>
 <div class="kpi-value" style="color:#059669;" id="pnlTotalIncome">₹0.00</div>
-<div class="kpi-sub" id="pnlIncomeSplit">GST Sales: ₹0 | Non-GST: ₹0</div>
+<div class="kpi-sub" id="pnlIncomeSplit">GST Sales: ₹0 | Non-GST: ₹0 | Int: ₹0</div>
 </div>
 <div class="kpi-card">
-<div class="kpi-label">Total Operating Expenses</div>
+<div class="kpi-label">Total Expenses &amp; Bank Charges</div>
 <div class="kpi-value" style="color:#dc2626;" id="pnlTotalExp">₹0.00</div>
 <div class="kpi-sub" id="pnlExpCount">0 Expense Vouchers</div>
 </div>
 <div class="kpi-card">
 <div class="kpi-label">Net Profit / (Loss)</div>
-<div class="kpi-value" style="color:#4338ca;" id="pnlNetProfit">₹0.00</div>
-<div class="kpi-sub" id="pnlMarginPct">Profit Margin: 0%</div>
+<div class="kpi-value" style="color:#4f46e5;" id="pnlNetProfit">₹0.00</div>
+<div class="kpi-sub" id="pnlMarginPct">Net Margin: 0%</div>
 </div>
 <div class="kpi-card">
-<div class="kpi-label">GST Output Tax Collected</div>
-<div class="kpi-value" style="color:#d97706;" id="pnlGstCollected">₹0.00</div>
-<div class="kpi-sub">Liability Payable to Govt</div>
+<div class="kpi-label">Output GST Payable</div>
+<div class="kpi-value" style="color:#0f172a;" id="pnlGstCollected">₹0.00</div>
+<div class="kpi-sub">Tax Liability Collected</div>
 </div>
 </div>
 <div class="table-wrap">
 <table class="erp-table">
 <thead>
 <tr>
-<th>P&amp;L Head / Expense Category</th>
-<th>Account Classification</th>
+<th>P&amp;L Head / Category</th>
+<th>Classification</th>
 <th class="text-right">Amount (₹)</th>
 </tr>
 </thead>
@@ -1730,32 +1771,32 @@ Add Packing / Freight Charges in Online Store (ON / OFF)
 <button type="button" onclick="previewSelectedStoreTheme()" class="btn btn-indigo btn-sm">Live Preview Store Theme &rarr;</button>
 </div>
 <div style="margin-bottom:14px;">
-<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">1. Customer ERP App Color Theme (4 Luxury Variants)</label>
+<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">1. ERP App Accent Color (60-30-10 Corporate SaaS — 4 Variants)</label>
 <div class="theme-swatch-grid" id="cfgAppThemeGrid">
-<button type="button" class="theme-swatch-card" data-app-pick="ROYAL_GOLD" onclick="selectAppThemeOpt('ROYAL_GOLD')"><span class="sw-dots"><i style="background:#0f172a"></i><i style="background:#4338ca"></i><i style="background:#fbbf24"></i></span><b>Royal Indigo &amp; Gold</b><small>Flagship Executive</small></button>
-<button type="button" class="theme-swatch-card" data-app-pick="EMERALD_LUXE" onclick="selectAppThemeOpt('EMERALD_LUXE')"><span class="sw-dots"><i style="background:#022c22"></i><i style="background:#059669"></i><i style="background:#fde047"></i></span><b>Emerald Jade &amp; Gold</b><small>Fresh Retail &amp; Mart</small></button>
-<button type="button" class="theme-swatch-card" data-app-pick="ROSE_VELVET" onclick="selectAppThemeOpt('ROSE_VELVET')"><span class="sw-dots"><i style="background:#2a0815"></i><i style="background:#be123c"></i><i style="background:#fdba74"></i></span><b>Velvet Ruby &amp; Rose</b><small>Boutique &amp; Gifts</small></button>
-<button type="button" class="theme-swatch-card" data-app-pick="OCEAN_SLATE" onclick="selectAppThemeOpt('OCEAN_SLATE')"><span class="sw-dots"><i style="background:#082f49"></i><i style="background:#0284c7"></i><i style="background:#5eead4"></i></span><b>Sapphire Ocean &amp; Teal</b><small>Modern Corporate</small></button>
+<button type="button" class="theme-swatch-card" data-app-pick="ROYAL_GOLD" onclick="selectAppThemeOpt('ROYAL_GOLD')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#4f46e5"></i><i style="background:#10b981"></i></span><b>Royal Indigo</b><small>SaaS Flagship (#4F46E5)</small></button>
+<button type="button" class="theme-swatch-card" data-app-pick="OCEAN_SLATE" onclick="selectAppThemeOpt('OCEAN_SLATE')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#2563eb"></i><i style="background:#10b981"></i></span><b>Trust Blue</b><small>Banking &amp; GST (#2563EB)</small></button>
+<button type="button" class="theme-swatch-card" data-app-pick="EMERALD_LUXE" onclick="selectAppThemeOpt('EMERALD_LUXE')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#0d9488"></i><i style="background:#10b981"></i></span><b>Executive Teal</b><small>Retail &amp; Mart (#0D9488)</small></button>
+<button type="button" class="theme-swatch-card" data-app-pick="ROSE_VELVET" onclick="selectAppThemeOpt('ROSE_VELVET')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#1e293b"></i><i style="background:#10b981"></i></span><b>Slate Charcoal</b><small>Enterprise Minimal (#1E293B)</small></button>
 </div>
 <input type="hidden" id="cfgAppTheme" value="ROYAL_GOLD">
 </div>
 <div style="margin-bottom:14px;">
-<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">2. Online Storefront (?store=1) High-Style Layout (4 Variants)</label>
+<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">2. Online Storefront (?store=1) Layout Style (4 Variants)</label>
 <div class="theme-swatch-grid" id="cfgStoreStyleGrid">
-<button type="button" class="theme-swatch-card" data-style-pick="ROYAL" onclick="selectStoreStyleOpt('ROYAL')"><span class="st-mini-prev st-mp-royal"><span></span><span></span></span><b>Royal Glass Studio</b><small>Elevated Cards &amp; Glow</small></button>
-<button type="button" class="theme-swatch-card" data-style-pick="BOUTIQUE" onclick="selectStoreStyleOpt('BOUTIQUE')"><span class="st-mini-prev st-mp-boutique"><span></span><span></span></span><b>Minimal Boutique</b><small>Clean Luxury Editorial</small></button>
-<button type="button" class="theme-swatch-card" data-style-pick="NEON" onclick="selectStoreStyleOpt('NEON')"><span class="st-mini-prev st-mp-neon"><span></span><span></span></span><b>Midnight Dark Luxe</b><small>Sleek Dark Glass UI</small></button>
-<button type="button" class="theme-swatch-card" data-style-pick="MARKET" onclick="selectStoreStyleOpt('MARKET')"><span class="st-mini-prev st-mp-market"><span></span><span></span></span><b>Express Mart Grid</b><small>Fast 2-Col Supermarket</small></button>
+<button type="button" class="theme-swatch-card" data-style-pick="ROYAL" onclick="selectStoreStyleOpt('ROYAL')"><span class="st-mini-prev st-mp-royal"><span></span><span></span></span><b>Corporate SaaS Grid</b><small>Clean Elevated Cards</small></button>
+<button type="button" class="theme-swatch-card" data-style-pick="BOUTIQUE" onclick="selectStoreStyleOpt('BOUTIQUE')"><span class="st-mini-prev st-mp-boutique"><span></span><span></span></span><b>Minimal Editorial</b><small>White Gallery Showcase</small></button>
+<button type="button" class="theme-swatch-card" data-style-pick="NEON" onclick="selectStoreStyleOpt('NEON')"><span class="st-mini-prev st-mp-neon"><span></span><span></span></span><b>Midnight Executive</b><small>Dark Navy Surface</small></button>
+<button type="button" class="theme-swatch-card" data-style-pick="MARKET" onclick="selectStoreStyleOpt('MARKET')"><span class="st-mini-prev st-mp-market"><span></span><span></span></span><b>Express Mart Grid</b><small>Compact 2-Col Quick Order</small></button>
 </div>
 <input type="hidden" id="cfgStoreStyle" value="ROYAL">
 </div>
 <div>
-<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">3. Online Storefront (?store=1) Color Palette (4 Variants)</label>
+<label style="display:block;font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">3. Online Storefront (?store=1) Accent Color (4 Variants)</label>
 <div class="theme-swatch-grid" id="cfgStoreThemeGrid">
-<button type="button" class="theme-swatch-card" data-stheme-pick="ROYAL_GOLD" onclick="selectStoreThemeOpt('ROYAL_GOLD')"><span class="sw-dots"><i style="background:#0f172a"></i><i style="background:#4338ca"></i><i style="background:#fbbf24"></i></span><b>Royal Indigo &amp; Gold</b><small>Classic Luxury</small></button>
-<button type="button" class="theme-swatch-card" data-stheme-pick="EMERALD_LUXE" onclick="selectStoreThemeOpt('EMERALD_LUXE')"><span class="sw-dots"><i style="background:#022c22"></i><i style="background:#059669"></i><i style="background:#fde047"></i></span><b>Emerald Jade &amp; Gold</b><small>Organic &amp; Supermart</small></button>
-<button type="button" class="theme-swatch-card" data-stheme-pick="ROSE_VELVET" onclick="selectStoreThemeOpt('ROSE_VELVET')"><span class="sw-dots"><i style="background:#2a0815"></i><i style="background:#be123c"></i><i style="background:#fdba74"></i></span><b>Velvet Ruby &amp; Rose</b><small>Fashion &amp; Festive</small></button>
-<button type="button" class="theme-swatch-card" data-stheme-pick="OCEAN_SLATE" onclick="selectStoreThemeOpt('OCEAN_SLATE')"><span class="sw-dots"><i style="background:#082f49"></i><i style="background:#0284c7"></i><i style="background:#5eead4"></i></span><b>Sapphire Ocean &amp; Teal</b><small>Tech &amp; Wholesale</small></button>
+<button type="button" class="theme-swatch-card" data-stheme-pick="ROYAL_GOLD" onclick="selectStoreThemeOpt('ROYAL_GOLD')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#4f46e5"></i><i style="background:#10b981"></i></span><b>Royal Indigo</b><small>#4F46E5 + Emerald</small></button>
+<button type="button" class="theme-swatch-card" data-stheme-pick="OCEAN_SLATE" onclick="selectStoreThemeOpt('OCEAN_SLATE')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#2563eb"></i><i style="background:#10b981"></i></span><b>Trust Blue</b><small>#2563EB + Emerald</small></button>
+<button type="button" class="theme-swatch-card" data-stheme-pick="EMERALD_LUXE" onclick="selectStoreThemeOpt('EMERALD_LUXE')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#0d9488"></i><i style="background:#10b981"></i></span><b>Executive Teal</b><small>#0D9488 + Emerald</small></button>
+<button type="button" class="theme-swatch-card" data-stheme-pick="ROSE_VELVET" onclick="selectStoreThemeOpt('ROSE_VELVET')"><span class="sw-dots"><i style="background:#ffffff"></i><i style="background:#0f172a"></i><i style="background:#1e293b"></i><i style="background:#10b981"></i></span><b>Slate Charcoal</b><small>#1E293B + Emerald</small></button>
 </div>
 <input type="hidden" id="cfgStoreTheme" value="ROYAL_GOLD">
 </div>
@@ -2103,6 +2144,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=32" defer></script>
+<script src="/assets/app.min.js?v=34" defer></script>
 </body>
 </html>
