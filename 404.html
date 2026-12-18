@@ -21,7 +21,7 @@
 <link id="dynamicFavicon" rel="icon" href="">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <meta name="description" content="KING OF SIVAKASI ERP — Universal Retail, Wholesale & GST Billing, Online Storefront, Live Stock & Cloud Sync POS Software for All Shops.">
-<link rel="stylesheet" href="/assets/app.min.css?v=38">
+<link rel="stylesheet" href="/assets/app.min.css?v=40">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -682,7 +682,8 @@
 <h2 id="billCompName" style="font-size:18px;font-weight:900;color:#dc2626;line-height:1.2;">YOUR SHOP NAME</h2>
 <p id="billCompAddress" style="font-size:11px;color:#475569;margin-top:2px;">Sivakasi, Tamil Nadu</p>
 <p id="billCompPhone" style="font-size:11px;font-weight:800;color:#1e293b;margin-top:2px;">Ph: -</p>
-<p id="billCompGst" style="font-size:11px;font-weight:800;color:#0f172a;">GSTIN: 33XXXXX0000X1Z5 | State: 33-Tamil Nadu</p>
+<p id="billCompGst" style="font-size:11px;font-weight:800;color:#0f172a;margin-top:2px;">GSTIN: 33XXXXX0000X1Z5</p>
+<p id="billCompState" style="font-size:10.5px;font-weight:700;color:#334155;">State: 33-Tamil Nadu</p>
 </div>
 </div>
 <div style="text-align:right;">
@@ -1137,90 +1138,18 @@
 </div>
 </section>
 <section id="sec-chit" class="hidden">
-<div class="kpi-grid">
-<div class="kpi-card">
-<div class="kpi-label">Active Chit Members</div>
-<div class="kpi-value" style="color:#4f46e5;" id="chitKpiMembers">0</div>
-<div class="kpi-sub">Total Monthly Saving Schemes</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label">Selected Month Collected</div>
-<div class="kpi-value" style="color:#059669;" id="chitKpiCollected">₹0.00</div>
-<div class="kpi-sub"><span id="chitKpiPaidCnt">0</span> Members Paid</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label">Selected Month Pending</div>
-<div class="kpi-value" style="color:#dc2626;" id="chitKpiPending">₹0.00</div>
-<div class="kpi-sub"><span id="chitKpiUnpaidCnt">0</span> Members Unpaid</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label">Total Fund Accumulated</div>
-<div class="kpi-value" style="color:#0f172a;" id="chitKpiTotalFund">₹0.00</div>
-<div class="kpi-sub"><span id="chitKpiVerifyCnt" style="color:#d97706;font-weight:800;">0</span> Pending Approvals</div>
-</div>
-</div>
-<div id="chitVerifyBanner" class="card hidden" style="border-color:#f59e0b;background:#fffbeb;">
-<div class="card-header" style="border-bottom-color:#fde68a;margin-bottom:12px;">
+<div class="erp-chit-bar">
 <div>
-<div class="card-title" style="color:#92400e;">Pending Customer UPI Approvals (Verify &amp; Approve)</div>
-<div class="card-subtitle" style="color:#b45309;">வாடிக்கையாளர்கள் அனுப்பிய Payment விவரங்களை உங்கள் Merchant UPI App-ல் சரிபார்த்து Approve செய்யவும்</div>
+<div style="font-size:14.5px;font-weight:900;color:#fde68a;">Monthly Chit &amp; Saving Fund Suite (ERP Edition)</div>
+<div style="font-size:11.5px;color:#cbd5e1;font-weight:600;">Monthly Chit (10+1 / Diwali Schemes, 1-Page Charts, Auto Reminders) &amp; Flexible Saving Fund Passbook + Direct POS Bill Redeem</div>
+</div>
+<div style="display:flex;gap:7px;flex-wrap:wrap;">
+<button type="button" onclick="reloadErpChitSuite()" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">Refresh</button>
+<a id="erpChitExternalLink" href="https://chit.kingofsivakasi.com/" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm" style="color:#0f172a;text-decoration:none;font-weight:900;">Open Full-Screen &nearr;</a>
 </div>
 </div>
-<div id="chitVerifyList" style="display:flex;flex-direction:column;gap:8px;"></div>
-</div>
-<div class="card">
-<div class="card-header">
-<div>
-<div class="card-title">Monthly Chit / Diwali Saving Fund Monitor</div>
-<div class="card-subtitle">மாதாந்திர சீட்டு / சேமிப்பு வசூல் — ஒவ்வொரு மாதமும் எந்த வாடிக்கையாளரிடம் எவ்வளவு வந்தது என்பதை உடனே பார்க்கலாம்</div>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-<input type="month" id="chitMonthPicker" onchange="chitPage=1; renderChitView()" class="field-input" style="width:165px;padding:7px 10px;font-weight:800;">
-<select id="chitStatusFilter" onchange="chitPage=1; renderChitView()" class="field-select" style="width:150px;padding:7px 10px;font-weight:700;">
-<option value="ALL">All Members</option>
-<option value="PAID">Paid This Month</option>
-<option value="UNPAID">Unpaid This Month</option>
-<option value="PENDING">Pending Verify</option>
-</select>
-<input type="text" id="chitSearchInput" oninput="chitPage=1; renderChitView()" placeholder="Search Name, Phone, Scheme..." class="field-input" style="width:190px;padding:7px 10px;">
-<button type="button" onclick="syncCloudStateOnce(true)" class="btn btn-indigo btn-sm">Refresh Payments</button>
-<button type="button" onclick="exportChitExcel()" class="btn btn-emerald btn-sm">Export Excel</button>
-</div>
-</div>
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:16px;">
-<div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:8px;">+ Add New Monthly Chit / Saving Member</div>
-<div class="form-grid-4" style="align-items:end;gap:10px;">
-<div class="field-group"><label>Member Name *</label><input type="text" id="chitNewName" placeholder="வாடிக்கையாளர் பெயர்" class="field-input"></div>
-<div class="field-group"><label>WhatsApp Mobile *</label><input type="tel" id="chitNewPhone" placeholder="10 Digit Mobile" class="field-input"></div>
-<div class="field-group"><label>Scheme Name</label><input type="text" id="chitNewScheme" value="Monthly Fund 2026" class="field-input"></div>
-<div class="field-group"><label>Monthly Amount (₹) *</label><input type="number" id="chitNewAmt" placeholder="1000" class="field-input" style="font-weight:800;"></div>
-<div class="field-group"><label>Target Months</label><input type="number" id="chitNewMonths" value="10" min="1" max="60" class="field-input text-center" style="font-weight:800;"></div>
-<div class="field-group"><label>Bonus Months (0/1/2)</label><input type="number" id="chitNewBonus" value="1" min="0" max="6" class="field-input text-center" style="font-weight:800;"></div>
-<div class="field-group"><label>Note / Address</label><input type="text" id="chitNewNote" placeholder="Area / Group No" class="field-input"></div>
-<div class="field-group"><button type="button" onclick="addChitMember()" class="btn btn-dark" style="width:100%;height:42px;">+ Add Member</button></div>
-</div>
-</div>
-<div class="table-wrap m-card-tbl">
-<table class="erp-table">
-<thead>
-<tr>
-<th>Member &amp; Phone</th>
-<th>Scheme &amp; Monthly</th>
-<th class="text-center">Progress</th>
-<th class="text-center" id="chitMonthColHdr">This Month Status</th>
-<th class="text-center">Actions</th>
-</tr>
-</thead>
-<tbody id="chitTableBody"></tbody>
-</table>
-<div class="pager-bar">
-<span id="chitPageInfo">Showing 0 of 0</span>
-<div style="display:flex;gap:8px;">
-<button type="button" onclick="changeChitPage(-1)" class="btn btn-outline btn-sm">Prev</button>
-<button type="button" onclick="changeChitPage(1)" class="btn btn-outline btn-sm">Next</button>
-</div>
-</div>
-</div>
+<div class="erp-chit-frame-wrap">
+<iframe id="erpChitSuiteFrame" class="erp-chit-frame" title="Smart Chit &amp; Saving Fund Suite" loading="lazy"></iframe>
 </div>
 </section>
 <section id="sec-accounts" class="hidden">
@@ -2233,6 +2162,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=38" defer></script>
+<script src="/assets/app.min.js?v=40" defer></script>
 </body>
 </html>

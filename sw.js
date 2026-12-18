@@ -1,10 +1,10 @@
 /* Kingofsivakasi Smart Business ERP Service Worker | Pavithiran T */
-const CACHE_NAME = "kos-erp-shell-v38";
+const CACHE_NAME = "kos-erp-shell-v40";
 const SHELL_URLS = [
   "/",
   "/manifest.webmanifest",
-  "/assets/app.min.css?v=38",
-  "/assets/app.min.js?v=38"
+  "/assets/app.min.css?v=40",
+  "/assets/app.min.js?v=40"
 ];
 
 self.addEventListener("install", (ev) => {

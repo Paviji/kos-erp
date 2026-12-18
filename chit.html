@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f172a">
+<meta name="author" content="Pavithiran T — King of Sivakasi">
+<meta name="creator" content="Pavithiran T, Sivakasi, Tamil Nadu">
+<meta name="publisher" content="King of Sivakasi">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://kingofsivakasi.com" crossorigin>
+<link rel="canonical" href="https://chit.kingofsivakasi.com/">
+<link rel="author" href="https://kingofsivakasi.com/">
+<title>KING OF SIVAKASI ERP — Monthly Chit &amp; Saving Fund Suite</title>
+<meta name="description" content="Complete Monthly Chit Fund, Yelachittu Auction Slab Chart, Gold Weight Saving (Auto Daily 22K Rate), Digital Passbook with Owner Signature & Direct UPI Collection App. Built in Sivakasi by Pavithiran T.">
+<meta name="keywords" content="Chit Fund Software Tamil Nadu, Monthly Chit App India, Yelachittu Auction Chit Software, Gold Weight Saving Scheme App, Digital Chit Passbook UPI, Diwali Fund Collection App, Sivakasi Chit Software, சீட்டு மேலாண்மை சாப்ட்வேர், ஏலச்சீட்டு ஆப், நகை சேமிப்பு திட்டம் ஆப்">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KING OF SIVAKASI CHIT">
+<meta property="og:title" content="KING OF SIVAKASI — Smart Chit Fund, Auction Chart & Gold Saving App">
+<meta property="og:description" content="Run Monthly Chit, Auction Slab Charts, Gold Saving Schemes with Auto Daily 22K Price, Digital Passbooks with Owner Signature & 0% Fee UPI Collection.">
+<meta property="og:url" content="https://chit.kingofsivakasi.com/">
+<meta property="og:image" content="https://kingofsivakasi.com/logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KING OF SIVAKASI — Smart Chit Fund & Gold Saving Manager">
+<meta name="twitter:description" content="1-Page Printable Chit Charts, Digital Passbook with Owner Signature, Auto Daily Gold Rate & UPI Collection.">
+<link id="dynFav" rel="icon" href="https://kingofsivakasi.com/logo.webp">
+<link id="dynApple" rel="apple-touch-icon" href="https://kingofsivakasi.com/logo.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "KING OF SIVAKASI Smart Chit & Saving Fund Manager",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web, Android, iOS, Windows",
+  "url": "https://chit.kingofsivakasi.com/",
+  "image": "https://kingofsivakasi.com/logo.webp",
+  "description": "Cloud & offline-ready Chit Fund, Yelachittu Auction Slab Chart, Gold Weight Saving with Auto Daily 22K Gold Price, Digital Passbook with Owner Signature, and 0% Fee UPI Collection Software.",
+  "author": {
+    "@type": "Person",
+    "name": "Pavithiran T",
+    "address": { "@type": "PostalAddress", "addressLocality": "Sivakasi", "addressRegion": "Tamil Nadu", "addressCountry": "IN" }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "KING OF SIVAKASI",
+    "url": "https://kingofsivakasi.com/",
+    "logo": "https://kingofsivakasi.com/logo.webp",
+    "telephone": "+919790071662"
+  },
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "INR",
+    "lowPrice": "99",
+    "highPrice": "1999"
+  }
+}
+</script>
+<link rel="stylesheet" href="/assets/chit.min.css?v=40">
+</head>
+<body>
+<div id="printStage"></div>
+
+<div id="portalGate" class="gate-overlay hidden no-print">
+  <div class="gate-card">
+    <img src="https://kingofsivakasi.com/logo.webp" alt="King of Sivakasi" class="gate-logo">
+    <h2 style="font-size:20px;font-weight:900;color:#0f172a;">KING OF SIVAKASI</h2>
+    <p style="font-size:11.5px;color:#64748b;font-weight:800;margin:2px 0 16px;">SMART CHIT &amp; SAVING FUND PORTAL</p>
+    <div style="text-align:left;margin-bottom:12px;">
+      <label style="display:block;font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:6px;">Enter Your Shop / Group ID</label>
+      <input type="text" id="portalShopInp" placeholder="e.g. sri_murugan_chit" class="inp text-center" style="font-weight:900;font-size:15px;" onkeydown="if(event.key==='Enter')openPortalShop()">
+    </div>
+    <div id="portalErr" class="hidden" style="margin-bottom:10px;font-size:12px;font-weight:800;color:#dc2626;background:#fee2e2;padding:7px 10px;border-radius:8px;"></div>
+    <button type="button" onclick="openPortalShop()" class="btn btn-accent btn-lg" style="width:100%;">Continue to Login &rarr;</button>
+    <p style="margin-top:14px;font-size:11.5px;color:#64748b;">New Shop? <a href="https://kingofsivakasi.com/?product=chit#pricing" style="color:#4f46e5;font-weight:900;">Activate Chit App at kingofsivakasi.com</a></p>
+  </div>
+  <p style="margin-top:16px;font-size:12px;color:#cbd5e1;font-weight:800;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
+</div>
+
+<div id="authGate" class="gate-overlay no-print">
+  <div class="gate-card">
+    <img id="authLogo" src="https://kingofsivakasi.com/logo.webp" alt="Logo" class="gate-logo">
+    <h2 id="authCompName" style="font-size:19px;font-weight:900;color:#0f172a;">CHIT &amp; SAVING FUND</h2>
+    <p style="font-size:11px;color:#64748b;font-weight:800;margin-top:2px;">KING OF SIVAKASI — CHIT MANAGER</p>
+    <div id="authLicLine" style="margin:10px 0 14px;font-size:11px;font-weight:800;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:5px 10px;border-radius:8px;">Checking Subscription...</div>
+    <div style="display:flex;gap:6px;margin-bottom:12px;">
+      <button type="button" id="roleOwnerBtn" onclick="setLoginRole('OWNER')" class="btn btn-accent btn-sm" style="flex:1;">Owner Login</button>
+      <button type="button" id="roleAgentBtn" onclick="setLoginRole('AGENT')" class="btn btn-out btn-sm" style="flex:1;">Collection Agent</button>
+    </div>
+    <div id="ownerPinWrap">
+      <label style="display:block;font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:7px;">Enter Owner PIN</label>
+      <input type="password" id="loginPinInp" inputmode="numeric" maxlength="6" placeholder="••••" class="pin-inp" onkeydown="if(event.key==='Enter')doAppLogin()">
+    </div>
+    <div id="agentLoginWrap" class="hidden" style="text-align:left;display:flex;flex-direction:column;gap:10px;">
+      <div class="fg"><label>Agent ID</label><input type="text" id="agentIdInp" class="inp" placeholder="e.g. agent1" style="font-weight:800;"></div>
+      <div class="fg"><label>Agent Password</label><input type="password" id="agentPassInp" class="inp" placeholder="Password" onkeydown="if(event.key==='Enter')doAppLogin()"></div>
+    </div>
+    <label style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;font-size:12px;font-weight:700;color:#475569;cursor:pointer;">
+      <input type="checkbox" id="remLoginChk" checked style="width:15px;height:15px;"> Keep me logged in
+    </label>
+    <div id="authErr" class="hidden" style="margin-top:10px;font-size:12px;font-weight:800;color:#dc2626;background:#fee2e2;padding:7px 10px;border-radius:8px;"></div>
+    <button type="button" onclick="doAppLogin()" class="btn btn-accent btn-lg" style="width:100%;margin-top:14px;">Unlock &amp; Open</button>
+    <button type="button" onclick="switchPortalShop()" style="margin-top:10px;background:none;border:none;color:#64748b;font-size:11.5px;font-weight:800;text-decoration:underline;cursor:pointer;">Switch Shop ID</button>
+  </div>
+  <p style="margin-top:16px;font-size:12px;color:#cbd5e1;font-weight:800;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
+</div>
+
+<div id="lockGate" class="gate-overlay hidden no-print">
+  <div class="gate-card" style="background:#0f172a;color:#f8fafc;border-color:rgba(251,191,36,0.45);max-width:430px;">
+    <img src="https://kingofsivakasi.com/logo.webp" alt="Logo" class="gate-logo">
+    <span id="lkBadge" class="badge b-red" style="padding:4px 12px;">SUBSCRIPTION EXPIRED</span>
+    <h2 id="lkTitle" style="font-size:20px;font-weight:900;color:#fbbf24;margin-top:8px;">Activation / Renewal Required</h2>
+    <p id="lkMsg" style="font-size:13px;color:#cbd5e1;margin-top:6px;">உங்கள் Chit App சந்தா முடிந்துவிட்டது. உங்கள் அனைத்து உறுப்பினர் &amp; பாஸ்புக் விவரங்களும் 100% பாதுகாப்பாக உள்ளன.</p>
+    <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.3);border-radius:12px;padding:12px;margin:14px 0;font-size:12px;text-align:left;line-height:1.8;">
+      <div>Shop: <b id="lkShop" style="color:#fbbf24;">-</b></div>
+      <div>Shop ID: <b id="lkTid" style="color:#93c5fd;">-</b></div>
+      <div>Plan: <b id="lkPlan">-</b> | Valid Till: <b id="lkExp">-</b></div>
+    </div>
+    <a id="lkRenewUrl" href="https://kingofsivakasi.com/?product=chit#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="width:100%;margin-bottom:8px;">Renew Online Instantly (UPI / Card) &rarr;</a>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <a href="tel:9790071662" class="btn btn-amber">Call 9790071662</a>
+      <a id="lkWaUrl" href="https://wa.me/919790071662" target="_blank" rel="noopener noreferrer" class="btn btn-out">WhatsApp</a>
+    </div>
+    <button type="button" id="lkCheckBtn" onclick="recheckLicenseNow()" class="btn btn-accent" style="width:100%;">Already Renewed? Check &amp; Unlock</button>
+  </div>
+</div>
+
+<div id="memberSelfView" class="pub-shell hidden">
+  <div class="pub-card" style="max-width:560px;">
+    <div style="text-align:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px;">
+      <img id="pubLogo" src="https://kingofsivakasi.com/logo.webp" width="58" height="58" style="width:58px;height:58px;border-radius:50%;object-fit:contain;border:2px solid #fbbf24;background:#fff;padding:2px;" alt="Logo">
+      <h1 id="pubCompName" style="font-size:19px;font-weight:900;color:#0f172a;margin-top:6px;">SMART SAVING FUND</h1>
+      <span class="badge b-indigo" style="margin-top:4px;">DIGITAL MEMBER PASSBOOK &amp; CHIT CHART</span>
+    </div>
+    <div id="pubPinGate" class="hidden" style="text-align:center;padding:12px 0;">
+      <p style="font-size:12.5px;font-weight:800;color:#475569;margin-bottom:8px;">Enter Your 4-Digit Member Passbook PIN</p>
+      <input type="password" id="pubPinInp" inputmode="numeric" maxlength="6" class="pin-inp" placeholder="••••" onkeydown="if(event.key==='Enter')unlockMemberPassbook()">
+      <div id="pubPinErr" class="hidden" style="color:#dc2626;font-size:12px;font-weight:800;margin-top:8px;"></div>
+      <button type="button" onclick="unlockMemberPassbook()" class="btn btn-accent" style="width:100%;margin-top:12px;">Open My Passbook</button>
+    </div>
+    <div id="pubLoading" style="text-align:center;padding:26px;color:#64748b;font-weight:800;">Loading your passbook...</div>
+    <div id="pubContent" class="hidden">
+      <div class="pb-hdr-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <div style="font-size:10.5px;color:#fde68a;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">Party Name</div>
+            <div id="pubCustName" style="font-size:17px;font-weight:900;color:#fff;">-</div>
+          </div>
+          <span id="pubStatusBadge" class="badge b-green">ACTIVE</span>
+        </div>
+        <div class="pb-hdr-grid">
+          <div><div style="font-size:10px;color:#94a3b8;font-weight:800;">SCHEME</div><b id="pubScheme" style="color:#fde68a;">-</b></div>
+          <div><div style="font-size:10px;color:#94a3b8;font-weight:800;">JOINED</div><b id="pubJoined">-</b></div>
+          <div><div style="font-size:10px;color:#94a3b8;font-weight:800;">PROGRESS</div><b id="pubProgress" style="color:#6ee7b7;">-</b></div>
+        </div>
+        <div id="pubGoldRow" class="hidden" style="display:flex;justify-content:space-between;margin-top:8px;padding-top:6px;border-top:1px dashed rgba(255,255,255,0.18);font-size:12px;color:#fde68a;">
+          <span>Gold Weight Saved:</span><b id="pubGoldGrams">0.000 g</b>
+        </div>
+        <div id="pubPrizeRow" class="pb-prize-strip hidden">
+          <span id="pubPrizeText">&#127942; Lucky Draw Prize Less: -&#8377;0</span>
+          <span id="pubNetBalText" style="color:#6ee7b7;">Net Bal: &#8377;0</span>
+        </div>
+        <div class="prog-bar" style="margin-top:8px;background:rgba(255,255,255,0.16);"><div id="pubProgFill" class="prog-fill" style="width:0%;"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12.5px;font-weight:800;">
+          <span>Total Paid / Value: <b id="pubPaidTotal" style="color:#34d399;">&#8377;0</b></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" id="pubAlertBtn" onclick="toggleCustomerDueAlerts()" class="pub-alert-btn">&#128276; Due Alerts</button>
+            <button type="button" onclick="openPublicChart()" class="btn btn-amber btn-sm">Chit Chart</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pubPaySection" style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+        <div style="font-size:11.5px;font-weight:900;color:#92400e;">PAY INSTALLMENT FOR <span id="pubDuePeriod">-</span></div>
+        <div id="pubDueAmt" style="font-size:28px;font-weight:900;color:#dc2626;margin:4px 0;">&#8377;0.00</div>
+        <div style="font-size:11.5px;color:#475569;margin-bottom:4px;">UPI ID: <b id="pubUpiId">-</b></div>
+        <div style="font-size:11px;color:#3730a3;font-weight:800;background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:5px 8px;margin-bottom:10px;">Payment Remark: <span id="pubAutoRemark">-</span></div>
+        <a id="pubUpiMainBtn" href="#" onclick="pubMarkUpiStarted()" class="btn btn-green btn-lg" style="width:100%;">Pay Now via UPI App (0% Fee)</a>
+        <div id="pubUpiAppsRow" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;">
+          <a id="pubGpay" href="#" onclick="pubMarkUpiStarted()" class="btn btn-out btn-sm">GPay</a>
+          <a id="pubPhonepe" href="#" onclick="pubMarkUpiStarted()" class="btn btn-out btn-sm">PhonePe</a>
+          <a id="pubPaytm" href="#" onclick="pubMarkUpiStarted()" class="btn btn-out btn-sm">Paytm</a>
+        </div>
+        <div id="pubAmtHint" style="font-size:11px;font-weight:800;color:#92400e;margin:8px 0;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;">
+          <button type="button" onclick="pubCopyUpi()" class="btn btn-out btn-sm">Copy UPI ID</button>
+          <button type="button" onclick="pubCopyAmt()" class="btn btn-out btn-sm">Copy Amount</button>
+          <button type="button" onclick="pubDownloadQr()" class="btn btn-out btn-sm">Save QR</button>
+        </div>
+        <a id="pubGwBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm hidden" style="width:100%;margin-top:8px;">Card / NetBanking Gateway</a>
+        <div id="pubQrBox" style="display:inline-block;padding:6px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;margin-top:10px;"></div>
+
+        <div style="margin-top:12px;padding-top:12px;border-top:1px dashed #f59e0b;text-align:left;">
+          <div style="font-size:11.5px;font-weight:900;color:#92400e;margin-bottom:6px;">Payment முடிந்ததும் Auto-UTR / 1-Tap Notify:</div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <input type="text" id="pubUtrInp" class="inp" placeholder="12-Digit UTR (auto or paste)" oninput="autoCleanUtr(this)" style="flex:1;font-weight:800;">
+            <button type="button" onclick="pubPasteUtr()" class="btn btn-out btn-sm">Paste</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button type="button" id="pubScanBtn" onclick="document.getElementById('pubSsFile').click()" class="btn btn-amber btn-sm">Scan Screenshot</button>
+            <button type="button" id="pubNotifyBtn" onclick="pubSubmitPayment()" class="btn btn-dark btn-sm">I Paid — Notify Shop</button>
+          </div>
+          <input type="file" id="pubSsFile" accept="image/*" class="hidden" onchange="pubScanScreenshot(event)">
+          <div id="pubNotifyMsg" class="hidden" style="margin-top:8px;font-size:12px;font-weight:800;text-align:center;"></div>
+          <a id="pubWaShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm hidden" style="width:100%;margin-top:8px;">Send Alert on Shop WhatsApp</a>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <b style="font-size:13px;">Passbook Ledger (Month-Wise)</b>
+        <div style="display:flex;gap:6px;">
+          <button type="button" onclick="openPublicChart()" class="btn btn-accent btn-sm">Chit Chart</button>
+          <button type="button" onclick="printPublicPassbook()" class="btn btn-out btn-sm">Print / PDF</button>
+        </div>
+      </div>
+      <div class="tbl-wrap pb-tbl-mob" style="max-height:380px;overflow-y:auto;">
+        <table class="tbl">
+          <thead><tr><th>Month</th><th class="text-right">Amount</th><th class="text-center">Status</th><th class="text-center">Owner Sign</th></tr></thead>
+          <tbody id="pubHistBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:16px;font-size:11.5px;color:#64748b;font-weight:700;text-align:center;">Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662</p>
+</div>
+
+<div id="appShell" class="shell hidden">
+  <div id="drawerBackdrop" class="drawer-backdrop no-print" onclick="toggleDrawer(false)"></div>
+  <aside id="sideNav" class="sidebar no-print">
+    <div>
+      <div class="sb-brand">
+        <img id="sbLogo" src="https://kingofsivakasi.com/logo.webp" alt="Logo">
+        <div style="min-width:0;flex:1;">
+          <h2 id="sbShopName">SMART CHIT FUND</h2>
+          <span>CHIT &amp; SAVING MANAGER</span>
+        </div>
+        <button type="button" class="sb-close-mob" aria-label="Close Menu" onclick="toggleDrawer(false)">&times;</button>
+      </div>
+      <div class="nav-lbl">Operations</div>
+      <button type="button" class="nav-btn active" id="nav-dash" onclick="goSec('dash')"><span>Dashboard &amp; Dues</span><span class="nav-badge red hidden" id="nbPending">0</span></button>
+      <button type="button" class="nav-btn" id="nav-members" onclick="goSec('members')"><span>Monthly Chit Members</span><span class="nav-badge green" id="nbMembers">0</span></button>
+      <button type="button" class="nav-btn" id="nav-saving" onclick="goSec('saving')"><span>Saving Fund (Flexible)</span><span class="nav-badge green" id="nbSaving">0</span></button>
+      <button type="button" class="nav-btn" id="nav-schemes" onclick="goSec('schemes')"><span id="navSchemesLbl">Chit Schemes &amp; Charts</span><span class="nav-badge" id="nbSchemes">0</span></button>
+      <button type="button" class="nav-btn" id="nav-reminders" onclick="goSec('reminders')"><span>Due Alerts &amp; Reminders</span><span class="nav-badge amber" id="nbDue">0</span></button>
+      <div class="nav-lbl">Management</div>
+      <button type="button" class="nav-btn" id="nav-agents" onclick="goSec('agents')"><span>Agents &amp; Handover</span><span class="nav-badge" id="nbAgents">0</span></button>
+      <button type="button" class="nav-btn" id="nav-draw" onclick="goSec('draw')"><span id="navDrawLbl">Maturity &amp; Payouts</span></button>
+      <button type="button" class="nav-btn" id="nav-settings" onclick="goSec('settings')"><span>Chit Setup &amp; Sign</span></button>
+    </div>
+    <div style="padding:14px 16px;border-top:1px solid rgba(255,255,255,0.1);font-size:11px;color:#94a3b8;">
+      <div style="font-weight:900;color:#fbbf24;">KING OF SIVAKASI CHIT PRO</div>
+      <div id="sbSyncInfo">Compact Cloud Sync Ready</div>
+      <div id="sbLicPill" class="lic-pill">Checking Plan...</div>
+      <button type="button" id="sbInstallBtn" onclick="triggerPwaInstall()" class="btn btn-amber btn-sm hidden" style="width:100%;margin-top:8px;">Install Android App &#128242;</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar no-print">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+        <button type="button" class="mob-menu" onclick="toggleDrawer()">Menu</button>
+        <img id="topLogo" src="https://kingofsivakasi.com/logo.webp" alt="Logo" class="top-logo-mob" onclick="toggleDrawer()">
+        <div style="min-width:0;">
+          <h1 id="topTitle" style="font-size:17px;font-weight:900;">Chit &amp; Saving Fund Dashboard</h1>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+            <span id="syncPill" onclick="syncCloud(true)" style="cursor:pointer;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">Connecting...</span>
+            <span id="queuePill" class="hidden" onclick="flushQueue()" style="cursor:pointer;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;">0 Pending</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-desk-acts" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" onclick="openQuickAddMember()" class="btn btn-accent btn-sm">+ Add Member</button>
+        <button type="button" onclick="syncCloud(true)" class="btn btn-out btn-sm">Refresh</button>
+        <button type="button" onclick="doLogout()" class="btn btn-out btn-sm" style="color:#dc2626;border-color:#fca5a5;">Lock</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;">
+        <button type="button" class="top-icon-btn" aria-label="Sync Cloud" onclick="syncCloud(true)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button type="button" class="top-icon-btn danger" aria-label="Lock App" onclick="doLogout()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="pad">
+      <div id="embedTabsBar" class="embed-tabs no-print">
+        <button type="button" class="emb-tab active" data-esec="dash" onclick="goSec('dash')">Dashboard</button>
+        <button type="button" class="emb-tab" data-esec="members" onclick="goSec('members')">Monthly Chit</button>
+        <button type="button" class="emb-tab" data-esec="saving" onclick="goSec('saving')">Saving Fund</button>
+        <button type="button" class="emb-tab" data-esec="schemes" onclick="goSec('schemes')">Chit Schemes</button>
+        <button type="button" class="emb-tab" data-esec="reminders" onclick="goSec('reminders')">Due Reminders</button>
+        <button type="button" class="emb-tab" data-esec="agents" onclick="goSec('agents')">Agents</button>
+        <button type="button" class="emb-tab" data-esec="draw" onclick="goSec('draw')">Maturity &amp; Payouts</button>
+        <button type="button" class="emb-tab" data-esec="settings" onclick="goSec('settings')">Chit Setup</button>
+      </div>
+      <div id="planAlertStrip" class="alert-strip hidden no-print">
+        <span id="planAlertText">-</span>
+        <a id="planAlertBtn" href="https://kingofsivakasi.com/?product=chit#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">Upgrade</a>
+      </div>
+      <div id="installBanner" class="install-strip hidden no-print">
+        <span>&#128242; Install Chit App on your Home Screen (Full-Screen Android View)</span>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button type="button" onclick="triggerPwaInstall()" class="btn btn-amber btn-sm">Install</button>
+          <button type="button" onclick="dismissInstallBanner()" class="btn btn-out btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);">&times;</button>
+        </div>
+      </div>
+
+      <section id="sec-dash">
+        <div class="kpi-grid">
+          <div class="kpi"><small>Monthly Chit Members</small><b id="kMembers" style="color:var(--accent);">0</b><div class="sub" id="kMembersSub">0 Schemes Active</div></div>
+          <div class="kpi"><small>Saving Fund Balance</small><b id="kSavingBal" style="color:#0f766e;">&#8377;0</b><div class="sub" id="kSavingSub">0 Active Accounts</div></div>
+          <div class="kpi"><small>This Month Collected</small><b id="kMonthCol" style="color:#059669;">&#8377;0</b><div class="sub" id="kMonthSplit">Cash: &#8377;0 | UPI/Bank: &#8377;0</div></div>
+          <div class="kpi"><small>This Month Pending</small><b id="kMonthPend" style="color:#dc2626;">&#8377;0</b><div class="sub" id="kMonthPendSub">0 Unpaid Members</div></div>
+          <div class="kpi"><small>Total Liability (Chit+SF)</small><b id="kLiability" style="color:#0f172a;">&#8377;0</b><div class="sub" id="kLiabSub">Payable to Customers</div></div>
+          <div class="kpi"><small>Pending UTR Verify</small><b id="kVerify" style="color:#d97706;">0</b><div class="sub" id="kGoldSub">0% Fee Direct UPI</div></div>
+        </div>
+
+        <div id="dashVerifyCard" class="card hidden" style="border-color:#f59e0b;background:#fffbeb;">
+          <div class="card-hdr" style="border-bottom-color:#fde68a;">
+            <div>
+              <div class="card-title" style="color:#92400e;">Pending Customer UPI Approvals (Verify &amp; Approve)</div>
+              <div class="card-sub" style="color:#b45309;">Customer அனுப்பிய UTR &amp; Payment Remark சரிபார்த்து Approve செய்யவும் (Owner Signature Auto-Stamp)</div>
+            </div>
+          </div>
+          <div id="dashVerifyList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Today's Action Alerts — Due Soon, Overdue &amp; Maturing</div>
+              <div class="card-sub">உடனே Follow-up செய்ய வேண்டிய உறுப்பினர்கள்</div>
+            </div>
+            <button type="button" onclick="goSec('reminders')" class="btn btn-amber btn-sm">Open Batch Reminders &rarr;</button>
+          </div>
+          <div class="tbl-wrap m-card-tbl">
+            <table class="tbl">
+              <thead><tr><th>Member</th><th>Scheme &amp; Area</th><th>Alert</th><th class="text-right">Due / Maturity</th><th class="text-center">Quick Action</th></tr></thead>
+              <tbody id="dashAlertBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-members" class="hidden">
+        <div class="card mob-collapsed" id="addMemberCard">
+          <div class="card-hdr" style="cursor:pointer;" onclick="if(event.target.tagName!=='BUTTON'&&event.target.tagName!=='INPUT')toggleAddMemberCard()">
+            <div>
+              <div class="card-title" id="mFormTitle">+ Add New Chit / Saving Member</div>
+              <div class="card-sub" id="mQuotaSub">Compact storage: ~125 bytes per member</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button type="button" id="mFormToggleBtn" onclick="toggleAddMemberCard()" class="btn btn-accent btn-sm mob-form-toggle">+ Add Party</button>
+              <button type="button" onclick="downloadMemberCsvSample()" class="btn btn-out btn-sm">Sample</button>
+              <button type="button" onclick="document.getElementById('bulkMemFile').click()" class="btn btn-green btn-sm">Import</button>
+              <input type="file" id="bulkMemFile" accept=".csv,.xlsx,.xls" class="hidden" onchange="importMembersFile(event)">
+              <button type="button" onclick="exportMembersExcel()" class="btn btn-dark btn-sm">Excel</button>
+            </div>
+          </div>
+          <div id="addMemberBody" class="fg-grid">
+            <div class="fg span-2"><label>Pick Existing ERP Customer (Optional)</label><select id="mPickErpCust" class="sel" onchange="fillFromErpCust('m')" style="font-weight:700;"><option value="">-- New Member (Type Below) --</option></select></div>
+            <div class="fg"><label>Party / Member Name *</label><input type="text" id="mNewName" class="inp" placeholder="உறுப்பினர் பெயர்"></div>
+            <div class="fg"><label>WhatsApp Mobile *</label><input type="tel" id="mNewPhone" class="inp" placeholder="10 Digit Mobile" maxlength="12"></div>
+            <div class="fg"><label>Select Scheme *</label><select id="mNewScheme" class="sel" onchange="syncSchemeDefaultsToForm()" style="font-weight:800;"></select></div>
+            <div class="fg"><label>Installment (&#8377;) *</label><input type="number" id="mNewAmt" class="inp" placeholder="5000" style="font-weight:900;"></div>
+            <div class="fg"><label>Target Months / Count</label><input type="number" id="mNewTarget" class="inp text-center" value="20" min="1" max="365"></div>
+            <div class="fg"><label>Bonus Count</label><input type="number" id="mNewBonus" class="inp text-center" value="0" min="0" max="12"></div>
+            <div class="fg"><label>Joined Date *</label><input type="date" id="mNewJoin" class="inp" style="font-weight:700;"></div>
+            <div class="fg"><label>Due Day (1-28)</label><input type="number" id="mNewDueDay" class="inp text-center" value="5" min="1" max="28"></div>
+            <div class="fg"><label>Area / Ward</label><input type="text" id="mNewArea" class="inp" placeholder="e.g. Ward 1 / Sivakasi"></div>
+            <div class="fg"><label>Assigned Agent</label><select id="mNewAgent" class="sel"></select></div>
+            <div class="fg"><label>Passbook PIN (Optional)</label><input type="text" id="mNewPin" class="inp" placeholder="4-Digit PIN" maxlength="6" inputmode="numeric"></div>
+            <div class="fg"><label>Chart Note / Ref</label><input type="text" id="mNewNote" class="inp" placeholder="Custom note for this party"></div>
+            <div class="fg span-4">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="mSaveBtn" onclick="saveMemberForm()" class="btn btn-accent" style="min-width:190px;height:40px;">+ Save Member</button>
+                <button type="button" id="mCancelBtn" onclick="resetMemberForm()" class="btn btn-out hidden" style="height:40px;">Cancel Edit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Members &amp; Period-Wise Collection Register</div>
+              <div class="card-sub">1-Page Chit Chart, Passbook with Owner Signature, Mandatory Remark &amp; UPI Link</div>
+            </div>
+            <div class="filter-grid">
+              <input type="text" id="fSearch" oninput="memPage=1;renderMembers()" class="inp f-search" placeholder="Search Name, Phone, Area..." style="padding:6px 10px;">
+              <input type="month" id="fMonth" onchange="memPage=1;renderMembers()" class="inp f-item" style="padding:6px 9px;font-weight:800;">
+              <select id="fScheme" onchange="memPage=1;renderMembers()" class="sel f-item" style="padding:6px 9px;font-weight:700;"><option value="ALL">All Schemes</option></select>
+              <select id="fStatus" onchange="memPage=1;renderMembers()" class="sel f-item" style="padding:6px 9px;font-weight:700;">
+                <option value="ALL">All Status</option>
+                <option value="PAID">Paid</option>
+                <option value="LATE">Late Payment</option>
+                <option value="PARTIAL">Partial Paid</option>
+                <option value="UNPAID">Unpaid / Due</option>
+                <option value="PENDING">Pending Verify</option>
+                <option value="MATURED">Matured / Closed</option>
+              </select>
+            </div>
+          </div>
+          <div id="mobMemList" class="mob-mem-list"></div>
+          <div class="tbl-wrap desk-mem-tbl">
+            <table class="tbl">
+              <thead><tr><th>Party &amp; Joined</th><th>Scheme &amp; Rate</th><th class="text-center">Progress</th><th class="text-center" id="colPeriodHdr">This Month</th><th class="text-center">Actions</th></tr></thead>
+              <tbody id="memTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pager" style="border:1px solid var(--border);border-radius:12px;margin-top:10px;">
+              <span id="memPageInfo">Showing 0 of 0</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" onclick="stepMemPage(-1)" class="btn btn-out btn-sm">Prev</button>
+                <button type="button" onclick="stepMemPage(1)" class="btn btn-out btn-sm">Next</button>
+              </div>
+            </div>
+        </div>
+      </section>
+
+            <section id="sec-saving" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi" style="border-top-color:#0f766e;"><small>Active Saving Accounts</small><b id="sfKpiAccs" style="color:#0f766e;">0</b><div class="sub" id="sfKpiClosed">0 Closed Accounts</div></div>
+          <div class="kpi" style="border-top-color:#059669;"><small>Total Deposited</small><b id="sfKpiDep" style="color:#059669;">&#8377;0</b><div class="sub">Flexible Daily / Weekly / Any Time</div></div>
+          <div class="kpi" style="border-top-color:#d97706;"><small>Withdrawn / POS Redeemed</small><b id="sfKpiOut" style="color:#d97706;">&#8377;0</b><div class="sub" id="sfKpiPosSub">POS Redeemed: &#8377;0</div></div>
+          <div class="kpi" style="border-top-color:#4f46e5;"><small>Available Saving Liability</small><b id="sfKpiBal" style="color:#4f46e5;">&#8377;0</b><div class="sub">Direct POS Bill Adjustable</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">+ Open Saving Fund Account (Flexible Deposit — No Fixed Due)</div>
+              <div class="card-sub">Customer eppo venalum evlo amount venalum deposit panni passbook-la save pannikalam</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" onclick="exportSavingExcel()" class="btn btn-dark btn-sm">Export Excel</button>
+            </div>
+          </div>
+          <div class="fg-grid">
+            <div class="fg span-2"><label>Existing ERP Customer (Optional)</label><select id="sfPickErpCust" class="sel" onchange="fillFromErpCust('sf')" style="font-weight:700;"><option value="">-- New Customer --</option></select></div>
+            <div class="fg"><label>Account No *</label><input type="text" id="sfAccNo" class="inp" style="font-weight:900;color:#0f766e;"></div>
+            <div class="fg"><label>Opening Date *</label><input type="date" id="sfOpenDate" class="inp" style="font-weight:700;"></div>
+            <div class="fg"><label>Customer Name *</label><input type="text" id="sfName" class="inp" placeholder="வாடிக்கையாளர் பெயர்"></div>
+            <div class="fg"><label>WhatsApp Mobile *</label><input type="tel" id="sfPhone" class="inp" placeholder="10 Digit Mobile" maxlength="12"></div>
+            <div class="fg"><label>Opening Deposit (&#8377;)</label><input type="number" id="sfOpenDep" class="inp" value="0" min="0" style="font-weight:900;color:#059669;"></div>
+            <div class="fg"><label>Opening Mode</label><select id="sfOpenMode" class="sel" style="font-weight:800;"><option value="C">Cash</option><option value="U">UPI</option><option value="B">Bank</option></select></div>
+            <div class="fg span-2"><label>Area / Address</label><input type="text" id="sfArea" class="inp" placeholder="Street / Town"></div>
+            <div class="fg span-2"><label>Saving Goal / Note</label><input type="text" id="sfGoal" class="inp" placeholder="e.g. Diwali Shopping / Regular Saving Fund"></div>
+            <div class="fg span-4"><button type="button" onclick="createSavingAccount()" class="btn btn-green" style="min-width:220px;height:40px;">+ Open Saving Fund Account</button></div>
+          </div>
+        </div>
+
+        <div class="fg-grid-2" style="align-items:start;margin-bottom:18px;">
+          <div class="card" style="margin-bottom:0;border-top:3.5px solid #059669;">
+            <div class="card-hdr">
+              <div>
+                <div class="card-title" style="color:#065f46;">+ Flexible Deposit (Daily / Weekly / Anytime)</div>
+                <div class="card-sub">Auto-updates Passbook &amp; ERP Cashbook</div>
+              </div>
+            </div>
+            <div class="fg-grid-2">
+              <div class="fg span-2"><label>Select Saving Account *</label><select id="sdAccSel" class="sel" onchange="syncSfDepHint()" style="font-weight:800;"></select><div id="sdBalHint" style="font-size:11.5px;font-weight:800;color:#0f766e;margin-top:4px;">Balance: &#8377;0</div></div>
+              <div class="fg"><label>Deposit Date *</label><input type="date" id="sdDate" class="inp"></div>
+              <div class="fg"><label>Amount (&#8377;) *</label><input type="number" id="sdAmt" class="inp" min="1" placeholder="500" style="font-weight:900;color:#059669;"></div>
+              <div class="fg"><label>Mode *</label><select id="sdMode" class="sel" style="font-weight:800;"><option value="C">Cash</option><option value="U">UPI</option><option value="B">Bank</option></select></div>
+              <div class="fg"><label>UTR / Ref (Optional)</label><input type="text" id="sdRef" class="inp" placeholder="Ref No"></div>
+              <div class="fg span-2"><label>Remarks</label><input type="text" id="sdNote" class="inp" placeholder="e.g. Weekly deposit"></div>
+              <div class="fg span-2" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button type="button" onclick="saveSavingDeposit()" class="btn btn-green" style="flex:1;">Save Deposit &amp; Print</button>
+                <button type="button" onclick="document.getElementById('sdAmt').value=200" class="btn btn-out btn-sm">+200</button>
+                <button type="button" onclick="document.getElementById('sdAmt').value=500" class="btn btn-out btn-sm">+500</button>
+                <button type="button" onclick="document.getElementById('sdAmt').value=1000" class="btn btn-out btn-sm">+1000</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;border-top:3.5px solid #d97706;">
+            <div class="card-hdr">
+              <div>
+                <div class="card-title" style="color:#92400e;">Withdraw / POS Bill Redeem / Close Account</div>
+                <div class="card-sub">Partial withdrawal, POS Bill adjustment, or Close with Shop Bonus</div>
+              </div>
+            </div>
+            <div class="fg-grid-2">
+              <div class="fg span-2"><label>Select Saving Account *</label><select id="swAccSel" class="sel" onchange="syncSfOutHint()" style="font-weight:800;"></select><div id="swBalHint" style="font-size:11.5px;font-weight:800;color:#b45309;margin-top:4px;">Available Balance: &#8377;0</div></div>
+              <div class="fg"><label>Action Type *</label><select id="swType" class="sel" onchange="onSfOutTypeChange()" style="font-weight:800;"><option value="W">Partial Withdrawal</option><option value="P">POS Bill Redemption</option><option value="C">Full Account Closing (+ Bonus)</option></select></div>
+              <div class="fg"><label>Date *</label><input type="date" id="swDate" class="inp"></div>
+              <div class="fg"><label>Amount from Balance (&#8377;) *</label><input type="number" id="swAmt" class="inp" min="1" style="font-weight:900;color:#dc2626;"></div>
+              <div class="fg" id="swModeWrap"><label>Settlement Mode *</label><select id="swMode" class="sel" style="font-weight:800;"><option value="C">Cash</option><option value="U">UPI</option><option value="B">Bank</option><option value="P">POS Bill Adjust</option></select></div>
+              <div class="fg hidden" id="swBonusWrap"><label>Shop Bonus / Incentive (&#8377;)</label><input type="number" id="swBonus" class="inp" value="0" min="0" style="font-weight:800;color:#059669;"></div>
+              <div class="fg hidden" id="swBillWrap"><label>POS Bill / Invoice No</label><input type="text" id="swBillNo" class="inp" placeholder="e.g. BILL-1025" style="font-weight:800;"></div>
+              <div class="fg span-2"><label>Notes / Reason</label><input type="text" id="swNote" class="inp" placeholder="Details"></div>
+              <div class="fg span-2"><button type="button" onclick="saveSavingOutflow()" class="btn btn-amber" style="width:100%;">Process Withdrawal / Settlement</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">All Saving Fund Accounts &amp; Running Balances</div>
+              <div class="card-sub">Tap Passbook to view full deposit/withdrawal ledger, print PDF, or share on WhatsApp</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="sfSearch" oninput="renderSavingFund()" class="inp" placeholder="Search Account, Name, Phone..." style="width:200px;padding:6px 10px;">
+              <select id="sfFilterSt" onchange="renderSavingFund()" class="sel" style="width:130px;padding:6px 9px;font-weight:700;"><option value="ALL">All Status</option><option value="ACTIVE">Active</option><option value="CLOSED">Closed</option></select>
+            </div>
+          </div>
+          <div class="tbl-wrap m-card-tbl">
+            <table class="tbl">
+              <thead><tr><th>Account &amp; Customer</th><th>Goal / Opened</th><th class="text-right">Deposited</th><th class="text-right">Withdrawn / POS</th><th class="text-right">Available Bal</th><th class="text-center">Status</th><th class="text-center">Actions</th></tr></thead>
+              <tbody id="sfAccountsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-schemes" class="hidden">
+        <div class="card" id="schemeFormCard">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title" id="scFormTitle">+ Create / Edit Chit &amp; Saving Scheme</div>
+              <div class="card-sub">Create Fixed Monthly Chit (10+1 / Diwali Bonus / Custom Months) &amp; 1-Page Printable Charts</div>
+            </div>
+            <button type="button" id="scCancelBtn" onclick="resetSchemeForm()" class="btn btn-out btn-sm hidden">Cancel Edit</button>
+          </div>
+          <div class="fg-grid">
+            <div class="fg span-2"><label>Scheme Name *</label><input type="text" id="scName" class="inp" placeholder="e.g. 1 Lakh Chit (20M) / Diwali 10+1 / Gold 11M"></div>
+            <div class="fg"><label>Scheme Type *</label>
+              <select id="scType" class="sel" onchange="toggleSchemeFields()" style="font-weight:800;">
+                <option value="FIXED">Fixed Monthly Chit / Bonus (10+1 / Diwali)</option>
+                <option value="CHIT">Fixed Monthly Chit (Custom Chart Table)</option>
+              </select>
+            </div>
+            <div class="fg"><label>Frequency *</label>
+              <select id="scFreq" class="sel" style="font-weight:800;">
+                <option value="M">Monthly</option>
+                <option value="W">Weekly</option>
+                <option value="D">Daily</option>
+              </select>
+            </div>
+            <div class="fg" id="scChitValWrap"><label>Chit Value (&#8377;)</label><input type="number" id="scChitVal" class="inp" value="100000" placeholder="100000" style="font-weight:900;color:#b91c1c;"></div>
+            <div class="fg"><label>Default Installment (&#8377;) *</label><input type="number" id="scAmt" class="inp" value="5000" style="font-weight:900;"></div>
+            <div class="fg"><label>Total Months / Terms</label><input type="number" id="scTarget" class="inp text-center" value="20" min="1" max="365"></div>
+            <div class="fg" id="scBonusWrap"><label>Bonus Months</label><input type="number" id="scBonus" class="inp text-center" value="0" min="0" max="12"></div>
+            <div class="fg" id="scPostExtraWrap"><label>After-Prize Extra / Month (&#8377;)</label><input type="number" id="scPostExtra" class="inp text-center" value="500" min="0" placeholder="500"></div>
+            <div class="fg"><label>Chart Print Style</label>
+              <select id="scChartStyle" class="sel" style="font-weight:800;">
+                <option value="CLASSIC">Classic Color Chart (Yellow Payout)</option>
+                <option value="WATERMARK">Official Watermark Logo Chart</option>
+              </select>
+            </div>
+            <div class="fg"><label>Due Day / Late Fee (&#8377;)</label>
+              <div style="display:flex;gap:6px;">
+                <input type="number" id="scDueDay" class="inp text-center" value="5" min="1" max="28" title="Due Day">
+                <input type="number" id="scLateFee" class="inp text-center" value="0" min="0" title="Late Fee ₹" placeholder="Fee">
+              </div>
+            </div>
+            <div class="fg"><label>Early-Exit Deduction (%)</label><input type="number" id="scExitPct" class="inp text-center" value="5" min="0" max="50"></div>
+            <div class="fg span-4"><label>Chart Bottom Note (Printed Below Every Party Chart)</label>
+              <input type="text" id="scNote" class="inp" placeholder="e.g. NOTE - 500/- TO BE PAID EVERY MONTH AFTER RECEIVING CHIT AMOUNT">
+            </div>
+          </div>
+
+          <div id="scSchedBox" class="sched-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div>
+                <b style="font-size:13px;color:#0f172a;">Month-Wise Amount Table (Add / Modify Every Month Payable &amp; Receivable)</b>
+                <div style="font-size:11.5px;color:#64748b;font-weight:600;">ஒவ்வொரு மாதத் தவணைத் தொகை &amp; Maturity Chart-ஐ இங்கே மாற்றலாம்</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" onclick="applyChitPreset('FIXED1L')" class="btn btn-amber btn-sm">Preset: ₹1L Fixed (5k &rarr; 95k/1.1L)</button>
+                <button type="button" onclick="autoBuildSchedRows()" class="btn btn-out btn-sm">Auto-Fill Rows</button>
+                <button type="button" onclick="addSchedRow()" class="btn btn-green btn-sm">+ Add Month</button>
+              </div>
+            </div>
+            <div style="max-height:260px;overflow-y:auto;border-radius:8px;">
+              <table class="sched-tbl">
+                <thead><tr><th style="width:76px;">Month</th><th>Amount to be Paid (&#8377;)</th><th>Amount to be Received (&#8377;)</th><th style="width:48px;">Del</th></tr></thead>
+                <tbody id="scSchedBody"></tbody>
+              </table>
+            </div>
+            <div id="scSchedTotals" style="margin-top:8px;font-size:12px;font-weight:800;color:#334155;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <button type="button" id="scSaveBtn" onclick="saveSchemeForm()" class="btn btn-accent btn-lg" style="width:100%;">+ Save Scheme &amp; Sync</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Active Schemes (View Chart / Edit Anytime)</div></div>
+          <div class="tbl-wrap m-card-tbl">
+            <table class="tbl">
+              <thead><tr><th>Scheme Name</th><th>Type &amp; Freq</th><th class="text-right">Installment / Value</th><th class="text-center">Term</th><th class="text-center">Due / Fee</th><th class="text-center">Members</th><th class="text-center">Actions</th></tr></thead>
+              <tbody id="schemesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-reminders" class="hidden">
+        <div id="remQueueBox" class="rem-queue-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <span class="badge b-gold" style="font-size:10px;">ZERO-COST 1-TAP AUTO QUEUE</span>
+              <div style="font-size:15px;font-weight:900;margin-top:4px;" id="remQueueTitle">0 Pending Parties in Queue</div>
+              <div style="font-size:11.5px;color:#cbd5e1;" id="remQueueSub">Tap "Send &amp; Next" to message every due party smoothly — remembers today's sent list (0 bytes DB)</div>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" id="remQueueStartBtn" onclick="startRemQueue()" class="btn btn-amber btn-sm">Start 1-Tap Queue &rarr;</button>
+              <button type="button" onclick="resetSentTodayLog()" class="btn btn-out btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">Reset Today</button>
+            </div>
+          </div>
+          <div id="remQueueActiveCard" class="rem-q-card hidden">
+            <div>
+              <div style="font-size:11px;color:#fde68a;font-weight:800;" id="rqProgress">1 of 1</div>
+              <div style="font-size:16px;font-weight:900;color:#fff;" id="rqName">-</div>
+              <div style="font-size:12px;color:#cbd5e1;" id="rqMeta">-</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" onclick="sendRemQueueCurrent()" class="btn btn-green">Send WhatsApp &amp; Next &rarr;</button>
+              <button type="button" onclick="skipRemQueueCurrent()" class="btn btn-out btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);">Skip</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Due-Date Alerts &amp; 1-Tap WhatsApp Batch Reminders</div>
+              <div class="card-sub">Tamil &amp; English templates with Direct Member Passbook, Chit Chart &amp; UPI Pay Link</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="remLang" onchange="renderReminders()" class="sel" style="width:130px;padding:6px 9px;font-weight:800;">
+                <option value="ta">தமிழ் Message</option>
+                <option value="en">English Message</option>
+              </select>
+              <select id="remFilter" onchange="renderReminders()" class="sel" style="width:170px;padding:6px 9px;font-weight:800;">
+                <option value="UNPAID">All Unpaid This Month</option>
+                <option value="OVERDUE">Overdue (Past Due Day)</option>
+                <option value="PARTIAL">Partial Balance Pending</option>
+                <option value="MATURING">Maturing Soon (&le;1 left)</option>
+              </select>
+              <button type="button" onclick="exportRemindersCsv()" class="btn btn-green btn-sm">Export Due List (CSV)</button>
+            </div>
+          </div>
+          <div class="tbl-wrap m-card-tbl">
+            <table class="tbl">
+              <thead><tr><th>Member &amp; Mobile</th><th>Scheme &amp; Area</th><th class="text-center">Due Day</th><th class="text-right">Pending Amt</th><th class="text-center">1-Tap Send</th></tr></thead>
+              <tbody id="remTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-agents" class="hidden">
+        <div class="card" id="agentFormCard">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">+ Add Collection Agent / Field Staff</div>
+              <div class="card-sub" id="agentQuotaSub">Area-wise field collection with Daily Cash Handover tally</div>
+            </div>
+          </div>
+          <div class="fg-grid">
+            <div class="fg"><label>Agent Login ID *</label><input type="text" id="agId" class="inp" placeholder="e.g. agent1" style="font-weight:800;"></div>
+            <div class="fg"><label>Password *</label><input type="text" id="agPass" class="inp" placeholder="e.g. 1234" style="font-weight:800;"></div>
+            <div class="fg"><label>Agent Name</label><input type="text" id="agName" class="inp" placeholder="Suresh Kumar"></div>
+            <div class="fg"><label>Assigned Area (Optional)</label><input type="text" id="agArea" class="inp" placeholder="Ward 1 (blank = All)"></div>
+            <div class="fg span-2" style="display:flex;gap:14px;align-items:center;padding-top:6px;font-size:12.5px;font-weight:700;">
+              <label style="display:flex;align-items:center;gap:6px;text-transform:none;margin:0;cursor:pointer;"><input type="checkbox" id="agPermAdd" checked> Can Add Members</label>
+              <label style="display:flex;align-items:center;gap:6px;text-transform:none;margin:0;cursor:pointer;"><input type="checkbox" id="agPermAll"> View All Areas</label>
+            </div>
+            <div class="fg span-2"><button type="button" onclick="saveAgentForm()" class="btn btn-accent" style="width:100%;height:40px;">+ Save Collection Agent</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Agent Daily Collection &amp; Handover Tally</div>
+              <div class="card-sub">ஒவ்வொரு Agent வசூலித்த Cash &amp; UPI-ஐ சரிபார்த்து "Mark Handed Over" அழுத்தவும்</div>
+            </div>
+          </div>
+          <div class="tbl-wrap m-card-tbl">
+            <table class="tbl">
+              <thead><tr><th>Agent &amp; Area</th><th>Login</th><th class="text-right">Un-Handed Cash</th><th class="text-right">Un-Handed UPI</th><th class="text-right">Total Collected</th><th class="text-center">Actions</th></tr></thead>
+              <tbody id="agentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Recent Handover Log (Last 30 Entries)</div></div>
+          <div class="tbl-wrap m-card-tbl">
+            <table class="tbl">
+              <thead><tr><th>Date</th><th>Agent</th><th class="text-right">Cash Received</th><th class="text-right">UPI Verified</th><th class="text-right">Total</th></tr></thead>
+              <tbody id="handoverLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-draw" class="hidden">
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Maturity Payouts &amp; Early-Exit Refunds Register</div>
+              <div class="card-sub">முடிவடைந்த அல்லது முன்கூட்டியே விலகிய உறுப்பினர்களின் Settlement வரலாறு</div>
+            </div>
+          </div>
+          <div class="tbl-wrap m-card-tbl">
+            <table class="tbl">
+              <thead><tr><th>Member</th><th>Scheme</th><th>Status</th><th class="text-right">Total Paid</th><th class="text-right">Settled / Paid Out</th><th>Ref / Mode</th></tr></thead>
+              <tbody id="payoutsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-settings" class="hidden">
+        <div class="card" style="max-width:820px;">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Shop Profile, Active Modules, Owner Signature &amp; UPI Setup</div>
+              <div class="card-sub">Settings Password கொண்டு பாதுகாப்பாக மாற்றலாம்</div>
+            </div>
+          </div>
+          <div id="setGate" style="text-align:center;padding:22px;">
+            <p style="font-size:13px;font-weight:700;color:#475569;margin-bottom:10px;">Enter Admin / Setup Password</p>
+            <input type="password" id="setPassCheck" class="inp text-center" style="max-width:250px;margin:0 auto 12px;display:block;font-weight:800;" onkeydown="if(event.key==='Enter')unlockSettings()">
+            <button type="button" onclick="unlockSettings()" class="btn btn-accent">Verify &amp; Open</button>
+          </div>
+          <div id="setForm" class="hidden">
+            <div class="fg-grid-2">
+              <div class="fg span-2"><label>Shop / Chit Fund Name</label><input type="text" id="cfgName" class="inp"></div>
+              <div class="fg"><label>Shop Phone / WhatsApp</label><input type="text" id="cfgPhone" class="inp"></div>
+              <div class="fg"><label>Receipt Prefix (e.g. CH-)</label><input type="text" id="cfgRecPrefix" class="inp" value="CH-" style="font-weight:800;"></div>
+              <div class="fg span-2"><label>Shop Address</label><input type="text" id="cfgAddr" class="inp"></div>
+
+              <div class="fg span-2" style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;">
+                <label style="color:#0f172a;margin-bottom:4px;">Active ERP Modules (Monthly Chit &amp; Saving Fund)</label>
+                <div style="font-size:11.5px;color:#64748b;margin-bottom:8px;font-weight:600;">ERP-ல் Monthly Chit &amp; Flexible Saving Fund வசதிகள் அனைத்தும் தயாராக உள்ளன</div>
+                <div class="mod-grid">
+                  <label class="mod-chk"><input type="checkbox" id="modFixed" checked> Monthly Chit (10+1 / Diwali / Bonus)</label>
+                  <label class="mod-chk"><input type="checkbox" id="modChit" checked> Printable 1-Page Chit Charts</label>
+                  <label class="mod-chk"><input type="checkbox" id="modMicro" checked> Weekly / Daily Collection Frequency</label>
+                </div>
+              </div>
+
+              <div class="fg"><label>Shop Logo (Auto &lt;8KB WebP)</label><input type="file" id="cfgLogoFile" accept="image/*" class="inp"></div>
+              <div class="fg"><label>Shop Owner Signature (Auto-Stamps on Paid Passbook)</label>
+                <input type="file" id="cfgSigFile" accept="image/*" class="inp">
+                <div class="sig-preview-box">
+                  <div id="cfgSigPreview" style="font-size:11.5px;color:#64748b;font-weight:700;">No signature uploaded yet</div>
+                  <button type="button" id="cfgSigClearBtn" onclick="clearOwnerSignature()" class="btn btn-soft-red btn-sm hidden">Remove</button>
+                </div>
+              </div>
+
+              <div class="fg"><label>UPI ID (For Direct Collection)</label><input type="text" id="cfgUpi" class="inp" placeholder="shop@okaxis"></div>
+              <div class="fg"><label>UPI Type (Amount Auto-Fill)</label>
+                <select id="cfgUpiType" class="sel" style="font-weight:800;">
+                  <option value="MERCHANT">Merchant UPI (Amount Locked &amp; Direct Pay)</option>
+                  <option value="PERSONAL_AM">Personal UPI + Include Amount (May be ignored/capped)</option>
+                  <option value="PERSONAL">Personal UPI (Copy + Open-Amount QR)</option>
+                </select>
+                <small style="display:block;font-size:10.5px;color:#64748b;margin-top:4px;line-height:1.3;">Amount தானாக வர GPay/PhonePe/Paytm <b>Business Merchant UPI ID</b> பயன்படுத்தவும்.</small>
+              </div>
+              <div class="fg span-2"><label>Payment Gateway Link (Optional Razorpay/Cashfree)</label><input type="url" id="cfgGw" class="inp" placeholder="https://rzp.io/l/yourshop"></div>
+              <div class="fg"><label>App Accent Theme</label>
+                <select id="cfgTheme" class="sel" style="font-weight:800;" onchange="applyTheme(this.value)">
+                  <option value="INDIGO">Royal Indigo</option>
+                  <option value="EMERALD">Emerald Green</option>
+                  <option value="GOLD">Jewellery Gold</option>
+                  <option value="BLUE">Trust Blue</option>
+                </select>
+              </div>
+              <div class="fg"><label>Owner Login PIN (4-6 Digits)</label><input type="password" id="cfgPin" class="inp" inputmode="numeric" maxlength="6"></div>
+              <div class="fg"><label>Change Setup Password</label><input type="password" id="cfgNewPass" class="inp" placeholder="Leave blank to keep"></div>
+              <div class="fg span-2" style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <div>
+                    <label style="color:#065f46;margin:0;">Automatic Daily Due Reminders (9:00 AM IST • Zero Extra DB Storage)</label>
+                    <div style="font-size:11px;color:#047857;font-weight:600;">Sends 2 days before due, on Due Day, and 3 days overdue automatically via Meta WhatsApp API, Webhook, or Morning Email</div>
+                  </div>
+                  <button type="button" id="runAutoRemBtn" onclick="triggerAutoRemindersNow()" class="btn btn-green btn-sm">Run Auto-Remind Now</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:12px;font-weight:800;color:#0f172a;">
+                  <label style="display:flex;align-items:center;gap:6px;cursor:pointer;text-transform:none;margin:0;"><input type="checkbox" id="cfgAutoRem" style="width:15px;height:15px;"> Enable Daily Auto Reminders (9 AM IST)</label>
+                  <label style="display:flex;align-items:center;gap:6px;cursor:pointer;text-transform:none;margin:0;"><input type="checkbox" id="cfgRemOwnerMail" style="width:15px;height:15px;"> Email Me Morning Due Summary (Free)</label>
+                </div>
+                <div class="fg-grid-2" style="gap:8px;">
+                  <div class="fg"><label>Owner Summary Email (Optional)</label><input type="email" id="cfgRemEmail" class="inp" placeholder="owner@gmail.com"></div>
+                  <div class="fg"><label>Auto Webhook URL (AiSensy / Wati / Make / Pabbly)</label><input type="url" id="cfgWaHook" class="inp" placeholder="https://hook.make.com/..."></div>
+                  <div class="fg"><label>Meta WhatsApp Phone ID (Official API)</label><input type="text" id="cfgWaPhoneId" class="inp" placeholder="Optional Meta Phone Number ID"></div>
+                  <div class="fg"><label>Meta WhatsApp Access Token</label><input type="password" id="cfgWaToken" class="inp" placeholder="Optional Permanent Token"></div>
+                  <div class="fg span-2"><label>Meta Approved Utility Template Name</label><input type="text" id="cfgWaTpl" class="inp" placeholder="chit_due_reminder"></div>
+                </div>
+                <div id="autoRemStatusMsg" class="hidden" style="margin-top:8px;font-size:12px;font-weight:800;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #a7f3d0;color:#047857;"></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+              <button type="button" onclick="saveShopSettings()" class="btn btn-accent btn-lg" style="flex:1;">Save All Settings</button>
+              <button type="button" onclick="downloadCompactBackup()" class="btn btn-dark">Download Backup (.json)</button>
+            </div>
+            <div id="storageStatsBox" style="margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;color:#475569;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="no-print" style="background:#fff;border-top:1px solid #e2e8f0;padding:14px 20px;text-align:center;font-size:12px;color:#475569;">
+      <button type="button" onclick="openDevModal()" style="background:none;border:none;color:#0f172a;font-weight:800;text-decoration:underline;cursor:pointer;">
+        Kingofsivakasi Create and Founder By PAVITHIRAN T | Contact: 9790071662
+      </button>
+    </footer>
+  </div>
+
+  <button type="button" id="mobFab" class="mob-fab no-print" aria-label="Add Member" onclick="openQuickAddMember()">+</button>
+
+  <nav id="mobBottomNav" class="mob-bnav no-print" aria-label="Mobile Navigation">
+    <button type="button" class="bn-item active" id="bn-dash" onclick="goSec('dash')">
+      <span class="bn-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span class="bn-dot hidden" id="mbPending">0</span>
+      </span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="bn-item" id="bn-members" onclick="goSec('members')">
+      <span class="bn-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="bn-dot green hidden" id="mbMembers">0</span>
+      </span>
+      <span>Members</span>
+    </button>
+    <button type="button" class="bn-item" id="bn-saving" onclick="goSec('saving')">
+      <span class="bn-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </span>
+      <span>Saving</span>
+    </button>
+    <button type="button" class="bn-item" id="bn-reminders" onclick="goSec('reminders')">
+      <span class="bn-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="bn-dot amber hidden" id="mbDue">0</span>
+      </span>
+      <span>Dues</span>
+    </button>
+    <button type="button" class="bn-item" id="bn-more" onclick="toggleDrawer()">
+      <span class="bn-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </span>
+      <span>Menu</span>
+    </button>
+  </nav>
+</div>
+
+<div id="payModal" class="modal-bg hidden no-print" onclick="if(event.target===this)closeModal('payModal')">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="sheet-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+      <div><h3 id="pmTitle" style="font-size:16px;font-weight:900;">Record Payment</h3><div id="pmSub" style="font-size:11.5px;color:#64748b;font-weight:700;"></div></div>
+      <button type="button" onclick="closeModal('payModal')" class="btn btn-out btn-sm">Close</button>
+    </div>
+    <div class="fg-grid-2">
+      <div class="fg"><label>Period Key</label><input type="text" id="pmPeriod" class="inp" style="font-weight:800;" oninput="refreshPayRemark()"></div>
+      <div class="fg"><label>Advance Periods (1-6)</label><input type="number" id="pmAdvCount" class="inp text-center" value="1" min="1" max="12" style="font-weight:800;"></div>
+      <div class="fg"><label>Amount Received (&#8377;) *</label><input type="number" id="pmAmt" class="inp" style="font-weight:900;color:#059669;"></div>
+      <div class="fg"><label>Payment Status *</label>
+        <select id="pmPayStat" class="sel" style="font-weight:800;">
+          <option value="PAID">PAID (On Time)</option>
+          <option value="LATE">LATE PAYMENT</option>
+        </select>
+      </div>
+      <div class="fg"><label>Late Fee (&#8377;)</label><input type="number" id="pmFee" class="inp" value="0" min="0"></div>
+      <div class="fg"><label>Payment Mode</label>
+        <select id="pmMode" class="sel" style="font-weight:800;">
+          <option value="U">UPI / GPay / PhonePe</option>
+          <option value="C">Cash</option>
+          <option value="B">Bank / NEFT</option>
+          <option value="G">Payment Gateway</option>
+        </select>
+      </div>
+      <div class="fg span-2"><label>Payment Remark (Scheme | Party | Month) *</label><input type="text" id="pmRemark" class="inp" style="font-weight:800;color:#3730a3;" placeholder="Scheme Name | Party Name | Month"></div>
+      <div class="fg span-2"><label>12-Digit UTR / Ref (Dup-Checked)</label><input type="text" id="pmUtr" class="inp" placeholder="Optional UTR"></div>
+      <div class="fg span-2 hidden" id="pmPrizeWrap">
+        <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;cursor:pointer;">
+          <input type="checkbox" id="pmMarkPrize" style="width:16px;height:16px;"> Party Received Chit Amount This Month (Auto-add Post-Prize Extra for future months)
+        </label>
+      </div>
+    </div>
+    <div id="pmGoldHint" class="hidden" style="margin-top:10px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:800;color:#92400e;"></div>
+    <div id="pmErr" class="hidden" style="margin-top:10px;background:#fee2e2;color:#b91c1c;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:800;"></div>
+    <button type="button" onclick="submitManualPayment()" class="btn btn-green btn-lg" style="width:100%;margin-top:14px;">Save Payment &amp; Stamp Signature</button>
+  </div>
+</div>
+
+<div id="passbookModal" class="modal-bg hidden no-print" onclick="if(event.target===this)closeModal('passbookModal')">
+  <div class="modal-box" style="max-width:780px;">
+    <div class="sheet-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+      <div><h3 id="pbTitle" style="font-size:17px;font-weight:900;">Member Passbook</h3><div id="pbSub" style="font-size:11.5px;color:#64748b;font-weight:700;"></div></div>
+      <button type="button" onclick="closeModal('passbookModal')" class="btn btn-out btn-sm">Close</button>
+    </div>
+    <div id="pbHeaderCard" class="pb-hdr-card"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+      <button type="button" id="pbChartBtn" class="btn btn-amber btn-sm">View / Send Chit Chart</button>
+      <button type="button" id="pbPrintBtn" class="btn btn-dark btn-sm">Print Passbook (PDF)</button>
+      <button type="button" id="pbQrCardBtn" class="btn btn-accent btn-sm">QR Join Card</button>
+      <button type="button" id="pbCopySelfBtn" class="btn btn-out btn-sm">Copy Member Link</button>
+      <button type="button" id="pbWaBtn" class="btn btn-green btn-sm">Share Passbook (WA)</button>
+      <button type="button" id="pbSettleBtn" class="btn btn-out btn-sm">Settle / Payout</button>
+    </div>
+    <div class="tbl-wrap pb-tbl-mob" style="max-height:420px;overflow-y:auto;">
+      <table class="tbl">
+        <thead><tr><th style="width:32px;">#</th><th>Month</th><th class="text-right">Amount</th><th class="text-center">Status &amp; Remark</th><th class="text-center">Owner Signature</th><th class="text-center">Action</th></tr></thead>
+        <tbody id="pbTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="chartModal" class="modal-bg hidden no-print" onclick="if(event.target===this)closeModal('chartModal')">
+  <div class="modal-box" style="max-width:740px;">
+    <div class="sheet-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+      <div>
+        <h3 id="chModalTitle" style="font-size:16.5px;font-weight:900;">Chit Chart Sheet (1-Page View)</h3>
+        <div id="chModalSub" style="font-size:11.5px;color:#64748b;font-weight:700;">Download as PNG Image or Print PDF to send directly to customer</div>
+      </div>
+      <button type="button" onclick="closeModal('chartModal')" class="btn btn-out btn-sm">Close</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" id="chStyleClassicBtn" onclick="setChartStyle('CLASSIC')" class="btn btn-amber btn-sm">Classic Color Style</button>
+        <button type="button" id="chStyleWmBtn" onclick="setChartStyle('WATERMARK')" class="btn btn-out btn-sm">Watermark Logo Style</button>
+        <button type="button" id="chEditToggleBtn" onclick="togglePartyChartEditor()" class="btn btn-accent btn-sm hidden">Edit Party Amounts / Note</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" onclick="downloadChartPng()" class="btn btn-green btn-sm">Download PNG</button>
+        <button type="button" onclick="printCurrentChart()" class="btn btn-dark btn-sm">Print / PDF</button>
+        <button type="button" id="chWaBtn" onclick="shareChartWhatsapp()" class="btn btn-out btn-sm">WhatsApp</button>
+      </div>
+    </div>
+
+    <div id="chPartyEditBox" class="sched-box hidden" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <b style="font-size:12.5px;">Customize This Party's Chit Chart Amounts &amp; Note</b>
+        <div style="display:flex;gap:6px;">
+          <button type="button" onclick="addPartyChartRow()" class="btn btn-out btn-sm">+ Add Month</button>
+          <button type="button" onclick="savePartyChartEdits()" class="btn btn-green btn-sm">Save Party Chart</button>
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:8px;">
+        <label>Bottom Note (For This Party)</label>
+        <input type="text" id="chPartyNoteInp" class="inp" placeholder="NOTE - 500/- TO BE PAID EVERY MONTH AFTER RECEIVING CHIT AMOUNT">
+      </div>
+      <div style="max-height:220px;overflow-y:auto;">
+        <table class="sched-tbl">
+          <thead><tr><th style="width:70px;">Month</th><th>Amount to be Paid (&#8377;)</th><th>Amount to be Received (&#8377;)</th><th style="width:42px;">Del</th></tr></thead>
+          <tbody id="chPartyEditBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="chRenderStage"></div>
+  </div>
+</div>
+
+<div id="settleModal" class="modal-bg hidden no-print" onclick="if(event.target===this)closeModal('settleModal')">
+  <div class="modal-box" style="max-width:470px;">
+    <div class="sheet-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+      <h3 id="stTitle" style="font-size:16px;font-weight:900;">Maturity Payout / Early-Exit Refund</h3>
+      <button type="button" onclick="closeModal('settleModal')" class="btn btn-out btn-sm">Close</button>
+    </div>
+    <div id="stCalcBox" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:13px;margin-bottom:12px;line-height:1.7;"></div>
+    <div class="fg-grid-2">
+      <div class="fg"><label>Settlement Type</label>
+        <select id="stTypeSel" class="sel" onchange="recalcSettlementBox()" style="font-weight:800;">
+          <option value="M">Maturity Payout (Full + Bonus)</option>
+          <option value="R">Early-Exit Refund (After Deduction)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Final Payout Amount (&#8377;)</label><input type="number" id="stAmtInp" class="inp" style="font-weight:900;color:#059669;"></div>
+      <div class="fg span-2"><label>Payout Mode / ERP Bill No / Ref</label><input type="text" id="stRefInp" class="inp" placeholder="e.g. Cash / Bank UTR / Goods / Bill #TAX-1042"></div>
+    </div>
+    <button type="button" onclick="confirmSettlement()" class="btn btn-green btn-lg" style="width:100%;margin-top:14px;">Confirm Settlement &amp; Close Member</button>
+  </div>
+</div>
+
+<div id="sfPassbookModal" class="modal-bg hidden no-print" onclick="if(event.target===this)closeModal('sfPassbookModal')">
+  <div class="modal-box" style="max-width:780px;">
+    <div class="sheet-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+      <div><h3 id="sfPbTitle" style="font-size:17px;font-weight:900;">Saving Fund Passbook</h3><div id="sfPbSub" style="font-size:11.5px;color:#64748b;font-weight:700;"></div></div>
+      <button type="button" onclick="closeModal('sfPassbookModal')" class="btn btn-out btn-sm">Close</button>
+    </div>
+    <div id="sfPbHeader" class="pb-hdr-card"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+      <button type="button" id="sfPbDepBtn" class="btn btn-green btn-sm">+ New Deposit</button>
+      <button type="button" id="sfPbPrintBtn" class="btn btn-dark btn-sm">Print Passbook (PDF)</button>
+      <button type="button" id="sfPbWaBtn" class="btn btn-amber btn-sm">Share Passbook (WA)</button>
+    </div>
+    <div class="tbl-wrap pb-tbl-mob" style="max-height:400px;overflow-y:auto;">
+      <table class="tbl">
+        <thead><tr><th>Date &amp; Ref</th><th>Particulars</th><th>Mode</th><th class="text-right">Credit (+)</th><th class="text-right">Debit (-)</th><th class="text-right">Balance</th><th class="text-center">Act</th></tr></thead>
+        <tbody id="sfPbBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="devModal" class="modal-bg hidden no-print" onclick="if(event.target===this)closeModal('devModal')">
+  <div class="dev-card">
+    <button type="button" onclick="closeModal('devModal')" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">&times;</button>
+    <div class="dev-ring"><img src="https://kingofsivakasi.com/logo.webp" alt="King of Sivakasi"></div>
+    <div style="font-size:22px;font-weight:900;color:#fbbf24;letter-spacing:1.8px;">KINGOFSIVAKASI</div>
+    <p style="font-size:13px;color:#e2e8f0;font-weight:700;margin-top:4px;">Create and Founder By <b style="color:#fbbf24;">PAVITHIRAN T</b></p>
+    <div style="margin:14px 0;padding:12px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);border-radius:12px;">
+      <a href="tel:9790071662" style="font-size:22px;font-weight:900;color:#fbbf24;text-decoration:none;">+91 97900 71662</a>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:8px;">
+        <a href="tel:9790071662" class="btn btn-amber btn-sm">Call Now</a>
+        <a href="https://wa.me/919790071662" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">WhatsApp</a>
+      </div>
+    </div>
+    <p style="font-size:11px;color:#94a3b8;">Smart Business ERP, GST Billing &amp; Chit Fund Cloud Software • Sivakasi, TN</p>
+  </div>
+</div>
+
+<script src="/assets/chit.min.js?v=40" defer></script>
+</body>
+</html>
