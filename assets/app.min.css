@@ -180,3 +180,163 @@ body { background:#f8fafc; color:#0f172a; }
 #customerStoreView[data-store-style="MARKET"] .store-price-val { font-size:16px !important; }
 #customerStoreView[data-store-style="MARKET"] .store-add-btn { padding:6px 11px; font-size:11.5px; }
 .prod-upload-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.prod-thumb-mini{width:40px;height:40px;object-fit:contain;border-radius:8px;border:1.5px solid #cbd5e1;background:#fff;flex-shrink:0}
+/* v38 Android Native-Style Mobile App UI (Material 3 + Bottom Nav + Bottom Sheets + Card Tables) */
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.erp-drawer-bd{position:fixed;inset:0;background:rgba(2,6,23,0.62);backdrop-filter:blur(2px);z-index:49;opacity:0;pointer-events:none;transition:opacity 0.22s ease}
+.erp-drawer-bd.open{opacity:1;pointer-events:auto}
+.sb-close-mob{display:none;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;width:32px;height:32px;border-radius:10px;font-size:18px;font-weight:900;cursor:pointer;margin-left:auto;flex-shrink:0;align-items:center;justify-content:center}
+.top-logo-mob{display:none;width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;border:1.5px solid #fbbf24;flex-shrink:0;cursor:pointer}
+.top-mob-acts{display:none;align-items:center;gap:6px;flex-shrink:0}
+.top-ico-btn{position:relative;display:inline-flex;width:36px;height:36px;border-radius:11px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#f8fafc;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0}
+.top-ico-btn:active{transform:scale(0.92);background:rgba(255,255,255,0.22)}
+.top-ico-btn.danger{color:#fca5a5;border-color:rgba(248,113,113,0.38);background:rgba(220,38,38,0.18)}
+.top-ico-dot{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:9.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #0f172a}
+
+.erp-mob-bnav{display:none}
+.mob-bill-tabs{display:none}
+.mob-inv-toggle{display:none}
+.sheet-handle{display:none}
+.erp-install-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:14px;box-shadow:0 6px 16px rgba(5,150,105,0.22);font-size:12.5px;font-weight:800}
+
+@media (max-width:860px){
+  body{background:#f1f5f9;font-size:13.5px}
+  .erp-sidebar{width:280px;max-width:84vw;box-shadow:6px 0 32px rgba(2,6,23,0.45);z-index:60;padding-bottom:env(safe-area-inset-bottom)}
+  .sb-close-mob{display:inline-flex}
+  .mobile-menu-btn{display:none!important}
+  .top-logo-mob{display:block}
+  .top-desk-acts{display:none!important}
+  .top-mob-acts{display:flex}
+  .top-brand-sub-desk{display:none!important}
+
+  /* Native Android Top App Bar */
+  .topbar{
+    background:linear-gradient(135deg,var(--t-sb,#0f172a),#1e1b4b)!important;
+    color:#fff!important;border-bottom:1.5px solid rgba(251,191,36,0.34)!important;
+    padding:9px 12px!important;padding-top:calc(9px + env(safe-area-inset-top))!important;
+    gap:8px!important;flex-wrap:nowrap!important;box-shadow:0 4px 14px rgba(15,23,42,0.2)
+  }
+  .topbar-left{min-width:0;flex:1;gap:9px!important}
+  .topbar-left>div{min-width:0}
+  #pageHeaderTitle{font-size:14.5px!important;color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50vw;line-height:1.2}
+  #cloudSyncBadge,#offlineQueueBadge{font-size:10px!important;padding:1.5px 7px!important}
+
+  /* Workspace padding for fixed Android Bottom Nav */
+  .workspace-pad{padding:12px 11px calc(92px + env(safe-area-inset-bottom))!important}
+  footer.no-print{margin-bottom:calc(64px + env(safe-area-inset-bottom));font-size:11px!important;padding:12px 14px!important}
+
+  /* Compact 2-Column Android KPI Grid */
+  .kpi-grid{grid-template-columns:repeat(2,1fr)!important;gap:9px!important;margin-bottom:14px!important}
+  .kpi-card{padding:12px 12px!important;border-radius:14px!important}
+  .kpi-card:first-child{grid-column:span 2;background:linear-gradient(135deg,var(--t-sb,#0f172a),#1e1b4b)!important;color:#fff!important;border-color:rgba(251,191,36,0.42)!important}
+  .kpi-card:first-child .kpi-label{color:#fde68a!important}
+  .kpi-card:first-child .kpi-value,.kpi-card:first-child b{color:#fff!important}
+  .kpi-card:first-child .kpi-sub{color:#cbd5e1!important}
+  .kpi-label{font-size:9.5px!important}
+  .kpi-value{font-size:20px!important}
+
+  /* Cards, Forms & 16px Inputs (prevents iOS/Android auto-zoom) */
+  .card{border-radius:16px!important;padding:14px 12px!important;margin-bottom:12px!important}
+  .card-header{padding-bottom:10px!important;margin-bottom:12px!important;gap:8px!important}
+  .card-title{font-size:14.5px!important}
+  .card-subtitle{font-size:11.5px!important}
+  .field-input,.field-select,.field-textarea{font-size:16px!important;padding:9px 10px!important;min-height:42px;border-radius:10px!important}
+  .btn{min-height:38px}
+  .btn-sm{min-height:34px}
+  .form-grid-4{grid-template-columns:repeat(2,1fr)!important;gap:9px!important}
+  .form-grid-3,.form-grid-2{grid-template-columns:1fr!important;gap:9px!important}
+  .span-2,.span-3,.span-4{grid-column:1 / -1!important}
+  .ai-strip{padding:12px 13px!important;border-radius:14px!important;margin-bottom:12px!important;gap:10px!important}
+  .ai-strip h3{font-size:13.5px!important}
+  .ai-strip p{font-size:11px!important}
+  .ai-strip>div:last-child{width:100%;display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px!important}
+  .ai-strip>div:last-child .btn{width:100%;padding:6px 4px!important;font-size:11px!important}
+
+  /* POS Billing Mobile View Switcher (Create Bill | Live Preview & Print) */
+  .mob-bill-tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:#e2e8f0;padding:4px;border-radius:13px;margin-bottom:12px;
+    position:sticky;top:60px;z-index:25;box-shadow:0 4px 12px rgba(15,23,42,0.08)
+  }
+  .mob-bill-tab{
+    border:none;background:transparent;color:#334155;font-weight:800;font-size:12.5px;
+    padding:9px 8px;border-radius:10px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px
+  }
+  .mob-bill-tab.active{background:#0f172a;color:#fbbf24;box-shadow:0 3px 10px rgba(15,23,42,0.18)}
+  .billing-workspace-grid.mob-mode-form .preview-container{display:none!important}
+  .billing-workspace-grid.mob-mode-preview #billFormCol{display:none!important}
+  .preview-toolbar{padding:10px 11px!important;gap:6px!important}
+  .invoice-sheet{padding:12px 10px!important;overflow-x:auto}
+  .mode-switcher-grid{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+  .mode-switcher-grid button{padding:9px 5px!important;font-size:11px!important}
+
+  /* Collapsible Add Product Box on Mobile */
+  .mob-inv-toggle{display:inline-flex}
+  #invAddBox.mob-collapsed #invAddFormBody{display:none!important}
+  #invAddBox.mob-collapsed{padding:11px 13px!important;margin-bottom:12px!important}
+
+  /* Zero Sideways Scroll: Auto Card-View Tables for all ERP Registers */
+  .m-card-tbl{border:none!important;background:transparent!important;overflow:visible!important;max-height:none!important}
+  .m-card-tbl table,.m-card-tbl tbody,.m-card-tbl tr,.m-card-tbl td{display:block;width:100%}
+  .m-card-tbl thead{display:none}
+  .m-card-tbl tr{background:#fff;border:1px solid #e2e8f0;border-left:4px solid var(--t-accent,#4f46e5);border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 2px 7px rgba(15,23,42,0.04)}
+  .m-card-tbl tr:hover td{background:transparent!important}
+  .m-card-tbl td{padding:4.5px 0!important;border:none!important;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right!important;font-size:12.5px!important}
+  .m-card-tbl td::before{content:attr(data-lbl);font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;text-align:left;flex-shrink:0;max-width:44%}
+  .m-card-tbl td:first-child{font-size:14px!important;padding-bottom:7px!important;margin-bottom:4px;border-bottom:1px dashed #e2e8f0!important;text-align:left!important;display:block}
+  .m-card-tbl td:first-child::before{display:none}
+  .m-card-tbl td.m-actions-cell{display:flex!important;justify-content:flex-end;flex-wrap:wrap;gap:6px;padding-top:8px!important;margin-top:4px;border-top:1px dashed #e2e8f0!important}
+  .m-card-tbl td.m-actions-cell::before{display:none}
+  .m-card-tbl td[colspan]{display:block!important;text-align:center!important;padding:18px 8px!important}
+  .m-card-tbl td[colspan]::before{display:none}
+  .m-card-tbl td input.field-input{min-height:34px!important;padding:4px 8px!important;font-size:14px!important}
+
+  /* Compact POS Cart Items Table on Mobile */
+  .pos-items-tbl td,.pos-items-tbl th{padding:7px 5px!important;font-size:11.5px!important}
+  .pos-items-tbl input.field-input{min-height:32px!important;padding:3px 5px!important;font-size:13px!important}
+
+  /* Android Bottom Sheet Modals (keep photo zoom modal centered) */
+  .modal-backdrop:not(#stImgZoomModal){align-items:flex-end!important;padding:0!important;background:rgba(2,6,23,0.68)!important}
+  .modal-backdrop:not(#stImgZoomModal) .modal-box{
+    border-radius:22px 22px 0 0!important;max-height:92dvh!important;max-width:100%!important;
+    padding:10px 15px calc(18px + env(safe-area-inset-bottom))!important;
+    animation:erpSheetUp 0.22s cubic-bezier(.22,1,.36,1)
+  }
+  .modal-backdrop:not(#stImgZoomModal) .premium-dev-card{
+    border-radius:22px 22px 0 0!important;max-width:100%!important;
+    padding:22px 18px calc(24px + env(safe-area-inset-bottom))!important
+  }
+  .sheet-handle{display:block;width:42px;height:4.5px;border-radius:999px;background:#cbd5e1;margin:0 auto 10px}
+  @keyframes erpSheetUp{from{transform:translateY(38px);opacity:0.65}to{transform:translateY(0);opacity:1}}
+
+  /* Fixed Android Bottom Navigation Bar (Material 3) */
+  .erp-mob-bnav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;
+    background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid #e2e8f0;box-shadow:0 -4px 20px rgba(15,23,42,0.09);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    justify-content:space-around;align-items:center
+  }
+  .ebn-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:none;border:none;color:#64748b;font-family:inherit;font-size:10.5px;font-weight:800;
+    padding:3px 2px;cursor:pointer;position:relative;transition:color 0.15s ease
+  }
+  .ebn-pill{
+    width:46px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+    transition:background 0.18s ease,transform 0.15s ease;position:relative
+  }
+  .ebn-item.active{color:var(--t-accent,#4f46e5);font-weight:900}
+  .ebn-item.active .ebn-pill{background:var(--t-soft,#eef2ff);color:var(--t-accent,#4f46e5)}
+  .ebn-item:active .ebn-pill{transform:scale(0.9)}
+  .ebn-dot{
+    position:absolute;top:-2px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+    font-size:9.5px;font-weight:900;color:#fff;background:#dc2626;display:inline-flex;align-items:center;justify-content:center;
+    border:1.5px solid #fff
+  }
+  .ebn-dot.blue{background:#2563eb}
+
+  /* Login & Portal Gates clean fit */
+  .gate-overlay{padding:14px!important}
+  .gate-card{padding:22px 18px!important;border-radius:20px!important}
+}
