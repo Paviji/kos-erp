@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://kingofsivakasi.com" crossorigin>
 <link rel="canonical" href="https://chit.kingofsivakasi.com/">
 <link rel="author" href="https://kingofsivakasi.com/">
-<title>KING OF SIVAKASI ERP — Monthly Chit &amp; Saving Fund Suite</title>
+<title>KING OF SIVAKASI — Smart Chit Fund, Yelachittu &amp; Gold Saving Manager</title>
 <meta name="description" content="Complete Monthly Chit Fund, Yelachittu Auction Slab Chart, Gold Weight Saving (Auto Daily 22K Rate), Digital Passbook with Owner Signature & Direct UPI Collection App. Built in Sivakasi by Pavithiran T.">
 <meta name="keywords" content="Chit Fund Software Tamil Nadu, Monthly Chit App India, Yelachittu Auction Chit Software, Gold Weight Saving Scheme App, Digital Chit Passbook UPI, Diwali Fund Collection App, Sivakasi Chit Software, சீட்டு மேலாண்மை சாப்ட்வேர், ஏலச்சீட்டு ஆப், நகை சேமிப்பு திட்டம் ஆப்">
 <meta property="og:type" content="website">
@@ -59,7 +59,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/chit.min.css?v=40">
+<link rel="stylesheet" href="/assets/chit.min.css?v=6">
 </head>
 <body>
 <div id="printStage"></div>
@@ -241,14 +241,13 @@
       </div>
       <div class="nav-lbl">Operations</div>
       <button type="button" class="nav-btn active" id="nav-dash" onclick="goSec('dash')"><span>Dashboard &amp; Dues</span><span class="nav-badge red hidden" id="nbPending">0</span></button>
-      <button type="button" class="nav-btn" id="nav-members" onclick="goSec('members')"><span>Monthly Chit Members</span><span class="nav-badge green" id="nbMembers">0</span></button>
-      <button type="button" class="nav-btn" id="nav-saving" onclick="goSec('saving')"><span>Saving Fund (Flexible)</span><span class="nav-badge green" id="nbSaving">0</span></button>
-      <button type="button" class="nav-btn" id="nav-schemes" onclick="goSec('schemes')"><span id="navSchemesLbl">Chit Schemes &amp; Charts</span><span class="nav-badge" id="nbSchemes">0</span></button>
+      <button type="button" class="nav-btn" id="nav-members" onclick="goSec('members')"><span>Members &amp; Collection</span><span class="nav-badge green" id="nbMembers">0</span></button>
+      <button type="button" class="nav-btn" id="nav-schemes" onclick="goSec('schemes')"><span id="navSchemesLbl">Schemes &amp; Charts</span><span class="nav-badge" id="nbSchemes">0</span></button>
       <button type="button" class="nav-btn" id="nav-reminders" onclick="goSec('reminders')"><span>Due Alerts &amp; Reminders</span><span class="nav-badge amber" id="nbDue">0</span></button>
       <div class="nav-lbl">Management</div>
       <button type="button" class="nav-btn" id="nav-agents" onclick="goSec('agents')"><span>Agents &amp; Handover</span><span class="nav-badge" id="nbAgents">0</span></button>
-      <button type="button" class="nav-btn" id="nav-draw" onclick="goSec('draw')"><span id="navDrawLbl">Maturity &amp; Payouts</span></button>
-      <button type="button" class="nav-btn" id="nav-settings" onclick="goSec('settings')"><span>Chit Setup &amp; Sign</span></button>
+      <button type="button" class="nav-btn" id="nav-draw" onclick="goSec('draw')"><span id="navDrawLbl">Lucky Draw &amp; Payouts</span></button>
+      <button type="button" class="nav-btn" id="nav-settings" onclick="goSec('settings')"><span>Shop, Modules &amp; Sign</span></button>
     </div>
     <div style="padding:14px 16px;border-top:1px solid rgba(255,255,255,0.1);font-size:11px;color:#94a3b8;">
       <div style="font-weight:900;color:#fbbf24;">KING OF SIVAKASI CHIT PRO</div>
@@ -268,6 +267,7 @@
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
             <span id="syncPill" onclick="syncCloud(true)" style="cursor:pointer;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">Connecting...</span>
             <span id="queuePill" class="hidden" onclick="flushQueue()" style="cursor:pointer;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;">0 Pending</span>
+            <span id="goldRateTop" onclick="goSec('schemes')" style="cursor:pointer;" class="badge b-gold hidden">22K Gold: &#8377;0/g</span>
           </div>
         </div>
       </div>
@@ -289,12 +289,11 @@
     <div class="pad">
       <div id="embedTabsBar" class="embed-tabs no-print">
         <button type="button" class="emb-tab active" data-esec="dash" onclick="goSec('dash')">Dashboard</button>
-        <button type="button" class="emb-tab" data-esec="members" onclick="goSec('members')">Monthly Chit</button>
-        <button type="button" class="emb-tab" data-esec="saving" onclick="goSec('saving')">Saving Fund</button>
-        <button type="button" class="emb-tab" data-esec="schemes" onclick="goSec('schemes')">Chit Schemes</button>
-        <button type="button" class="emb-tab" data-esec="reminders" onclick="goSec('reminders')">Due Reminders</button>
+        <button type="button" class="emb-tab" data-esec="members" onclick="goSec('members')">Members</button>
+        <button type="button" class="emb-tab" data-esec="schemes" onclick="goSec('schemes')">Schemes &amp; Charts</button>
+        <button type="button" class="emb-tab" data-esec="reminders" onclick="goSec('reminders')">Auto Reminders</button>
         <button type="button" class="emb-tab" data-esec="agents" onclick="goSec('agents')">Agents</button>
-        <button type="button" class="emb-tab" data-esec="draw" onclick="goSec('draw')">Maturity &amp; Payouts</button>
+        <button type="button" class="emb-tab" data-esec="draw" onclick="goSec('draw')">Lucky Draw &amp; Payouts</button>
         <button type="button" class="emb-tab" data-esec="settings" onclick="goSec('settings')">Chit Setup</button>
       </div>
       <div id="planAlertStrip" class="alert-strip hidden no-print">
@@ -311,11 +310,10 @@
 
       <section id="sec-dash">
         <div class="kpi-grid">
-          <div class="kpi"><small>Monthly Chit Members</small><b id="kMembers" style="color:var(--accent);">0</b><div class="sub" id="kMembersSub">0 Schemes Active</div></div>
-          <div class="kpi"><small>Saving Fund Balance</small><b id="kSavingBal" style="color:#0f766e;">&#8377;0</b><div class="sub" id="kSavingSub">0 Active Accounts</div></div>
+          <div class="kpi"><small>Active Members</small><b id="kMembers" style="color:var(--accent);">0</b><div class="sub" id="kMembersSub">0 Schemes Active</div></div>
           <div class="kpi"><small>This Month Collected</small><b id="kMonthCol" style="color:#059669;">&#8377;0</b><div class="sub" id="kMonthSplit">Cash: &#8377;0 | UPI/Bank: &#8377;0</div></div>
           <div class="kpi"><small>This Month Pending</small><b id="kMonthPend" style="color:#dc2626;">&#8377;0</b><div class="sub" id="kMonthPendSub">0 Unpaid Members</div></div>
-          <div class="kpi"><small>Total Liability (Chit+SF)</small><b id="kLiability" style="color:#0f172a;">&#8377;0</b><div class="sub" id="kLiabSub">Payable to Customers</div></div>
+          <div class="kpi"><small>Net Maturity Liability</small><b id="kLiability" style="color:#0f172a;">&#8377;0</b><div class="sub" id="kLiabSub">Paid + Bonus &minus; Paid Out</div></div>
           <div class="kpi"><small>Pending UTR Verify</small><b id="kVerify" style="color:#d97706;">0</b><div class="sub" id="kGoldSub">0% Fee Direct UPI</div></div>
         </div>
 
@@ -362,7 +360,6 @@
             </div>
           </div>
           <div id="addMemberBody" class="fg-grid">
-            <div class="fg span-2"><label>Pick Existing ERP Customer (Optional)</label><select id="mPickErpCust" class="sel" onchange="fillFromErpCust('m')" style="font-weight:700;"><option value="">-- New Member (Type Below) --</option></select></div>
             <div class="fg"><label>Party / Member Name *</label><input type="text" id="mNewName" class="inp" placeholder="உறுப்பினர் பெயர்"></div>
             <div class="fg"><label>WhatsApp Mobile *</label><input type="tel" id="mNewPhone" class="inp" placeholder="10 Digit Mobile" maxlength="12"></div>
             <div class="fg"><label>Select Scheme *</label><select id="mNewScheme" class="sel" onchange="syncSchemeDefaultsToForm()" style="font-weight:800;"></select></div>
@@ -422,109 +419,29 @@
         </div>
       </section>
 
-            <section id="sec-saving" class="hidden">
-        <div class="kpi-grid">
-          <div class="kpi" style="border-top-color:#0f766e;"><small>Active Saving Accounts</small><b id="sfKpiAccs" style="color:#0f766e;">0</b><div class="sub" id="sfKpiClosed">0 Closed Accounts</div></div>
-          <div class="kpi" style="border-top-color:#059669;"><small>Total Deposited</small><b id="sfKpiDep" style="color:#059669;">&#8377;0</b><div class="sub">Flexible Daily / Weekly / Any Time</div></div>
-          <div class="kpi" style="border-top-color:#d97706;"><small>Withdrawn / POS Redeemed</small><b id="sfKpiOut" style="color:#d97706;">&#8377;0</b><div class="sub" id="sfKpiPosSub">POS Redeemed: &#8377;0</div></div>
-          <div class="kpi" style="border-top-color:#4f46e5;"><small>Available Saving Liability</small><b id="sfKpiBal" style="color:#4f46e5;">&#8377;0</b><div class="sub">Direct POS Bill Adjustable</div></div>
-        </div>
-
-        <div class="card">
-          <div class="card-hdr">
-            <div>
-              <div class="card-title">+ Open Saving Fund Account (Flexible Deposit — No Fixed Due)</div>
-              <div class="card-sub">Customer eppo venalum evlo amount venalum deposit panni passbook-la save pannikalam</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" onclick="exportSavingExcel()" class="btn btn-dark btn-sm">Export Excel</button>
-            </div>
-          </div>
-          <div class="fg-grid">
-            <div class="fg span-2"><label>Existing ERP Customer (Optional)</label><select id="sfPickErpCust" class="sel" onchange="fillFromErpCust('sf')" style="font-weight:700;"><option value="">-- New Customer --</option></select></div>
-            <div class="fg"><label>Account No *</label><input type="text" id="sfAccNo" class="inp" style="font-weight:900;color:#0f766e;"></div>
-            <div class="fg"><label>Opening Date *</label><input type="date" id="sfOpenDate" class="inp" style="font-weight:700;"></div>
-            <div class="fg"><label>Customer Name *</label><input type="text" id="sfName" class="inp" placeholder="வாடிக்கையாளர் பெயர்"></div>
-            <div class="fg"><label>WhatsApp Mobile *</label><input type="tel" id="sfPhone" class="inp" placeholder="10 Digit Mobile" maxlength="12"></div>
-            <div class="fg"><label>Opening Deposit (&#8377;)</label><input type="number" id="sfOpenDep" class="inp" value="0" min="0" style="font-weight:900;color:#059669;"></div>
-            <div class="fg"><label>Opening Mode</label><select id="sfOpenMode" class="sel" style="font-weight:800;"><option value="C">Cash</option><option value="U">UPI</option><option value="B">Bank</option></select></div>
-            <div class="fg span-2"><label>Area / Address</label><input type="text" id="sfArea" class="inp" placeholder="Street / Town"></div>
-            <div class="fg span-2"><label>Saving Goal / Note</label><input type="text" id="sfGoal" class="inp" placeholder="e.g. Diwali Shopping / Regular Saving Fund"></div>
-            <div class="fg span-4"><button type="button" onclick="createSavingAccount()" class="btn btn-green" style="min-width:220px;height:40px;">+ Open Saving Fund Account</button></div>
-          </div>
-        </div>
-
-        <div class="fg-grid-2" style="align-items:start;margin-bottom:18px;">
-          <div class="card" style="margin-bottom:0;border-top:3.5px solid #059669;">
-            <div class="card-hdr">
-              <div>
-                <div class="card-title" style="color:#065f46;">+ Flexible Deposit (Daily / Weekly / Anytime)</div>
-                <div class="card-sub">Auto-updates Passbook &amp; ERP Cashbook</div>
-              </div>
-            </div>
-            <div class="fg-grid-2">
-              <div class="fg span-2"><label>Select Saving Account *</label><select id="sdAccSel" class="sel" onchange="syncSfDepHint()" style="font-weight:800;"></select><div id="sdBalHint" style="font-size:11.5px;font-weight:800;color:#0f766e;margin-top:4px;">Balance: &#8377;0</div></div>
-              <div class="fg"><label>Deposit Date *</label><input type="date" id="sdDate" class="inp"></div>
-              <div class="fg"><label>Amount (&#8377;) *</label><input type="number" id="sdAmt" class="inp" min="1" placeholder="500" style="font-weight:900;color:#059669;"></div>
-              <div class="fg"><label>Mode *</label><select id="sdMode" class="sel" style="font-weight:800;"><option value="C">Cash</option><option value="U">UPI</option><option value="B">Bank</option></select></div>
-              <div class="fg"><label>UTR / Ref (Optional)</label><input type="text" id="sdRef" class="inp" placeholder="Ref No"></div>
-              <div class="fg span-2"><label>Remarks</label><input type="text" id="sdNote" class="inp" placeholder="e.g. Weekly deposit"></div>
-              <div class="fg span-2" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                <button type="button" onclick="saveSavingDeposit()" class="btn btn-green" style="flex:1;">Save Deposit &amp; Print</button>
-                <button type="button" onclick="document.getElementById('sdAmt').value=200" class="btn btn-out btn-sm">+200</button>
-                <button type="button" onclick="document.getElementById('sdAmt').value=500" class="btn btn-out btn-sm">+500</button>
-                <button type="button" onclick="document.getElementById('sdAmt').value=1000" class="btn btn-out btn-sm">+1000</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card" style="margin-bottom:0;border-top:3.5px solid #d97706;">
-            <div class="card-hdr">
-              <div>
-                <div class="card-title" style="color:#92400e;">Withdraw / POS Bill Redeem / Close Account</div>
-                <div class="card-sub">Partial withdrawal, POS Bill adjustment, or Close with Shop Bonus</div>
-              </div>
-            </div>
-            <div class="fg-grid-2">
-              <div class="fg span-2"><label>Select Saving Account *</label><select id="swAccSel" class="sel" onchange="syncSfOutHint()" style="font-weight:800;"></select><div id="swBalHint" style="font-size:11.5px;font-weight:800;color:#b45309;margin-top:4px;">Available Balance: &#8377;0</div></div>
-              <div class="fg"><label>Action Type *</label><select id="swType" class="sel" onchange="onSfOutTypeChange()" style="font-weight:800;"><option value="W">Partial Withdrawal</option><option value="P">POS Bill Redemption</option><option value="C">Full Account Closing (+ Bonus)</option></select></div>
-              <div class="fg"><label>Date *</label><input type="date" id="swDate" class="inp"></div>
-              <div class="fg"><label>Amount from Balance (&#8377;) *</label><input type="number" id="swAmt" class="inp" min="1" style="font-weight:900;color:#dc2626;"></div>
-              <div class="fg" id="swModeWrap"><label>Settlement Mode *</label><select id="swMode" class="sel" style="font-weight:800;"><option value="C">Cash</option><option value="U">UPI</option><option value="B">Bank</option><option value="P">POS Bill Adjust</option></select></div>
-              <div class="fg hidden" id="swBonusWrap"><label>Shop Bonus / Incentive (&#8377;)</label><input type="number" id="swBonus" class="inp" value="0" min="0" style="font-weight:800;color:#059669;"></div>
-              <div class="fg hidden" id="swBillWrap"><label>POS Bill / Invoice No</label><input type="text" id="swBillNo" class="inp" placeholder="e.g. BILL-1025" style="font-weight:800;"></div>
-              <div class="fg span-2"><label>Notes / Reason</label><input type="text" id="swNote" class="inp" placeholder="Details"></div>
-              <div class="fg span-2"><button type="button" onclick="saveSavingOutflow()" class="btn btn-amber" style="width:100%;">Process Withdrawal / Settlement</button></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-hdr">
-            <div>
-              <div class="card-title">All Saving Fund Accounts &amp; Running Balances</div>
-              <div class="card-sub">Tap Passbook to view full deposit/withdrawal ledger, print PDF, or share on WhatsApp</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input type="text" id="sfSearch" oninput="renderSavingFund()" class="inp" placeholder="Search Account, Name, Phone..." style="width:200px;padding:6px 10px;">
-              <select id="sfFilterSt" onchange="renderSavingFund()" class="sel" style="width:130px;padding:6px 9px;font-weight:700;"><option value="ALL">All Status</option><option value="ACTIVE">Active</option><option value="CLOSED">Closed</option></select>
-            </div>
-          </div>
-          <div class="tbl-wrap m-card-tbl">
-            <table class="tbl">
-              <thead><tr><th>Account &amp; Customer</th><th>Goal / Opened</th><th class="text-right">Deposited</th><th class="text-right">Withdrawn / POS</th><th class="text-right">Available Bal</th><th class="text-center">Status</th><th class="text-center">Actions</th></tr></thead>
-              <tbody id="sfAccountsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       <section id="sec-schemes" class="hidden">
+        <div id="goldRateCard" class="card" style="background:linear-gradient(135deg,#fffbeb,#ffffff);border-color:#fde68a;">
+          <div class="card-hdr" style="border-bottom-color:#fde68a;">
+            <div>
+              <div class="card-title" style="color:#92400e;">Today's 22K Gold Rate (Auto Daily Sync + Manual Edit)</div>
+              <div class="card-sub" id="goldRateMeta">தினசரி 22K தங்க விலை தானாக Sync ஆகும் — தேவைப்பட்டால் நீங்களே Edit செய்து Cloud Sync செய்யலாம்</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#92400e;cursor:pointer;">
+                <input type="checkbox" id="goldAutoChk" checked onchange="toggleGoldAutoSync(this.checked)"> Auto Daily Sync
+              </label>
+              <input type="number" id="goldRateInp" class="inp text-right" style="width:120px;font-weight:900;color:#b45309;" placeholder="7650">
+              <button type="button" id="goldLiveBtn" onclick="syncLiveGoldRate(true)" class="btn btn-out btn-sm">Sync Live</button>
+              <button type="button" onclick="saveGoldRate()" class="btn btn-amber btn-sm">Save Rate (&#8377;/g)</button>
+            </div>
+          </div>
+        </div>
+
         <div class="card" id="schemeFormCard">
           <div class="card-hdr">
             <div>
               <div class="card-title" id="scFormTitle">+ Create / Edit Chit &amp; Saving Scheme</div>
-              <div class="card-sub">Create Fixed Monthly Chit (10+1 / Diwali Bonus / Custom Months) &amp; 1-Page Printable Charts</div>
+              <div class="card-sub">Chit Fund / Auction Slab Chart (Editable Amounts &amp; Note), Fixed 10+1, Gold Weight &amp; Lucky Club</div>
             </div>
             <button type="button" id="scCancelBtn" onclick="resetSchemeForm()" class="btn btn-out btn-sm hidden">Cancel Edit</button>
           </div>
@@ -532,8 +449,10 @@
             <div class="fg span-2"><label>Scheme Name *</label><input type="text" id="scName" class="inp" placeholder="e.g. 1 Lakh Chit (20M) / Diwali 10+1 / Gold 11M"></div>
             <div class="fg"><label>Scheme Type *</label>
               <select id="scType" class="sel" onchange="toggleSchemeFields()" style="font-weight:800;">
-                <option value="FIXED">Fixed Monthly Chit / Bonus (10+1 / Diwali)</option>
-                <option value="CHIT">Fixed Monthly Chit (Custom Chart Table)</option>
+                <option value="CHIT">Chit Fund / Auction Slab (Chart)</option>
+                <option value="FIXED">Fixed Bonus Saving (10+1 / 11+1)</option>
+                <option value="GOLD">Gold Weight Saving (Grams)</option>
+                <option value="LUCKY">Festive Gift / Lucky Draw Club</option>
               </select>
             </div>
             <div class="fg"><label>Frequency *</label>
@@ -570,10 +489,11 @@
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               <div>
                 <b style="font-size:13px;color:#0f172a;">Month-Wise Amount Table (Add / Modify Every Month Payable &amp; Receivable)</b>
-                <div style="font-size:11.5px;color:#64748b;font-weight:600;">ஒவ்வொரு மாதத் தவணைத் தொகை &amp; Maturity Chart-ஐ இங்கே மாற்றலாம்</div>
+                <div style="font-size:11.5px;color:#64748b;font-weight:600;">Fixed Chit அல்லது ஏலச்சீட்டு (Auction) தொகைகளை இங்கே எளிதாக மாற்றலாம்</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
                 <button type="button" onclick="applyChitPreset('FIXED1L')" class="btn btn-amber btn-sm">Preset: ₹1L Fixed (5k &rarr; 95k/1.1L)</button>
+                <button type="button" onclick="applyChitPreset('AUCTION1L')" class="btn btn-accent btn-sm">Preset: ₹1L Auction (ஏலச்சீட்டு)</button>
                 <button type="button" onclick="autoBuildSchedRows()" class="btn btn-out btn-sm">Auto-Fill Rows</button>
                 <button type="button" onclick="addSchedRow()" class="btn btn-green btn-sm">+ Add Month</button>
               </div>
@@ -705,6 +625,47 @@
       </section>
 
       <section id="sec-draw" class="hidden">
+        <div id="luckyDrawStage" class="spin-stage">
+          <span class="badge b-gold" style="font-size:11px;padding:4px 12px;">LUCKY DRAW + AUTO PASSBOOK ENTRY</span>
+          <h2 style="font-size:21px;font-weight:900;margin-top:8px;">Monthly Gift / Prize Winner Selector</h2>
+          <p style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">Prize விழுந்ததும் அந்த Party Passbook-ல் தானாக Entry ஆகி Amount Less ஆகும்!</p>
+          <div class="draw-form-row">
+            <select id="drawSchemeSel" onchange="populateDrawManualMembers()" class="sel" style="width:195px;font-weight:800;"></select>
+            <input type="month" id="drawMonthInp" onchange="populateDrawManualMembers()" class="inp" style="width:150px;font-weight:800;">
+            <input type="text" id="drawPrizeInp" class="inp" style="width:190px;font-weight:700;" placeholder="Prize (e.g. Cash / 1g Gold / Mixer)">
+            <input type="number" id="drawAmtInp" class="inp" style="width:155px;font-weight:900;color:#b45309;" min="0" placeholder="Less Amount (₹)">
+            <select id="drawActionSel" class="sel draw-span-2" style="width:270px;font-weight:800;">
+              <option value="DEDUCT">Passbook Entry + Less Amount (Continue)</option>
+              <option value="CLOSE">Passbook Entry + Less &amp; Close (Stop Dues)</option>
+            </select>
+          </div>
+          <div id="spinDrum" class="spin-drum">Ready to Spin!</div>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="spinBtn" onclick="runLuckyDrawSpin()" class="btn btn-amber btn-lg">Spin Lucky Draw &#127881;</button>
+            <button type="button" id="saveWinnerBtn" onclick="confirmLuckyWinner()" class="btn btn-green btn-lg hidden">Confirm, Update Passbook &amp; Share WA</button>
+          </div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.2);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;">
+            <span style="font-size:11.5px;color:#fde68a;font-weight:800;">Physical Box Draw? Pick Party Manually:</span>
+            <select id="drawManualSel" class="sel" style="width:210px;padding:6px 9px;font-weight:800;font-size:12.5px;"><option value="">-- Select Eligible Party --</option></select>
+            <button type="button" onclick="pickManualDrawWinner()" class="btn btn-out btn-sm">Select Winner</button>
+          </div>
+        </div>
+
+        <div id="luckyWinnersCard" class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="card-title">Lucky Draw Winners &amp; Passbook Deduction Log</div>
+              <div class="card-sub">Confirm செய்தவுடன் Party Passbook-ல் Entry &amp; Amount Less தானாக Sync ஆகும்</div>
+            </div>
+          </div>
+          <div class="tbl-wrap m-card-tbl">
+            <table class="tbl">
+              <thead><tr><th>Month</th><th>Winner Name</th><th>Prize / Gift</th><th class="text-right">Less Amount</th><th>Date</th><th class="text-center">Action</th></tr></thead>
+              <tbody id="drawWinnersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-hdr">
             <div>
@@ -742,12 +703,14 @@
               <div class="fg span-2"><label>Shop Address</label><input type="text" id="cfgAddr" class="inp"></div>
 
               <div class="fg span-2" style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;">
-                <label style="color:#0f172a;margin-bottom:4px;">Active ERP Modules (Monthly Chit &amp; Saving Fund)</label>
-                <div style="font-size:11.5px;color:#64748b;margin-bottom:8px;font-weight:600;">ERP-ல் Monthly Chit &amp; Flexible Saving Fund வசதிகள் அனைத்தும் தயாராக உள்ளன</div>
+                <label style="color:#0f172a;margin-bottom:4px;">Active Business Modules (Select Only What Your Shop Needs)</label>
+                <div style="font-size:11.5px;color:#64748b;margin-bottom:8px;font-weight:600;">நீங்கள் தேர்வு செய்யும் Modules மட்டுமே App-ல் காட்டும் (எ.கா: Chit மட்டும் அல்லது Gold மட்டும்)</div>
                 <div class="mod-grid">
-                  <label class="mod-chk"><input type="checkbox" id="modFixed" checked> Monthly Chit (10+1 / Diwali / Bonus)</label>
-                  <label class="mod-chk"><input type="checkbox" id="modChit" checked> Printable 1-Page Chit Charts</label>
-                  <label class="mod-chk"><input type="checkbox" id="modMicro" checked> Weekly / Daily Collection Frequency</label>
+                  <label class="mod-chk"><input type="checkbox" id="modChit" checked> Chit Fund / Auction Charts</label>
+                  <label class="mod-chk"><input type="checkbox" id="modFixed" checked> Fixed Saving (10+1 / 11+1)</label>
+                  <label class="mod-chk"><input type="checkbox" id="modGold" checked> Gold Weight (Auto 22K Rate)</label>
+                  <label class="mod-chk"><input type="checkbox" id="modMicro" checked> Daily / Weekly Collection</label>
+                  <label class="mod-chk"><input type="checkbox" id="modLucky" checked> Lucky Draw / Gift Club</label>
                 </div>
               </div>
 
@@ -836,11 +799,11 @@
       </span>
       <span>Members</span>
     </button>
-    <button type="button" class="bn-item" id="bn-saving" onclick="goSec('saving')">
+    <button type="button" class="bn-item" id="bn-schemes" onclick="goSec('schemes')">
       <span class="bn-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
       </span>
-      <span>Saving</span>
+      <span>Schemes</span>
     </button>
     <button type="button" class="bn-item" id="bn-reminders" onclick="goSec('reminders')">
       <span class="bn-pill">
@@ -992,28 +955,6 @@
   </div>
 </div>
 
-<div id="sfPassbookModal" class="modal-bg hidden no-print" onclick="if(event.target===this)closeModal('sfPassbookModal')">
-  <div class="modal-box" style="max-width:780px;">
-    <div class="sheet-handle"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
-      <div><h3 id="sfPbTitle" style="font-size:17px;font-weight:900;">Saving Fund Passbook</h3><div id="sfPbSub" style="font-size:11.5px;color:#64748b;font-weight:700;"></div></div>
-      <button type="button" onclick="closeModal('sfPassbookModal')" class="btn btn-out btn-sm">Close</button>
-    </div>
-    <div id="sfPbHeader" class="pb-hdr-card"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
-      <button type="button" id="sfPbDepBtn" class="btn btn-green btn-sm">+ New Deposit</button>
-      <button type="button" id="sfPbPrintBtn" class="btn btn-dark btn-sm">Print Passbook (PDF)</button>
-      <button type="button" id="sfPbWaBtn" class="btn btn-amber btn-sm">Share Passbook (WA)</button>
-    </div>
-    <div class="tbl-wrap pb-tbl-mob" style="max-height:400px;overflow-y:auto;">
-      <table class="tbl">
-        <thead><tr><th>Date &amp; Ref</th><th>Particulars</th><th>Mode</th><th class="text-right">Credit (+)</th><th class="text-right">Debit (-)</th><th class="text-right">Balance</th><th class="text-center">Act</th></tr></thead>
-        <tbody id="sfPbBody"></tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
 <div id="devModal" class="modal-bg hidden no-print" onclick="if(event.target===this)closeModal('devModal')">
   <div class="dev-card">
     <button type="button" onclick="closeModal('devModal')" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;">&times;</button>
@@ -1031,6 +972,6 @@
   </div>
 </div>
 
-<script src="/assets/chit.min.js?v=40" defer></script>
+<script src="/assets/chit.min.js?v=6" defer></script>
 </body>
 </html>
