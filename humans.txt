@@ -1,0 +1,11 @@
+/* TEAM */
+Founder & Lead Developer: Pavithiran T
+Brand: King of Sivakasi
+Site: https://kingofsivakasi.com
+ERP Portal: https://erp.kingofsivakasi.com
+Contact: +91 97900 71662
+Location: Sivakasi, Tamil Nadu, India
+
+/* CRAFT */
+Standards: HTML5, CSS3, Vanilla JavaScript, Progressive Web Architecture
+Focus: Fast mobile-first POS billing, GST invoicing, 16-theme online storefront, offline cloud sync

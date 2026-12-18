@@ -1,0 +1,26 @@
+{
+  "name": "KING OF SIVAKASI — Smart Business ERP & Online Store",
+  "short_name": "KOS ERP",
+  "description": "All-in-One GST Billing ERP, 80mm Thermal & A4 Print, Live Stock, 16-Theme Online Storefront, Double-Entry Accounting & Monthly Chit Manager.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "https://kingofsivakasi.com/logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://kingofsivakasi.com/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
