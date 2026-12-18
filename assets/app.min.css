@@ -340,3 +340,12 @@ body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .gate-overlay{padding:14px!important}
   .gate-card{padding:22px 18px!important;border-radius:20px!important}
 }
+/* Embedded Full Smart Chit Suite inside ERP Pro (Zero-Lag Lazy Frame) */
+.erp-chit-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#fff;border:1.5px solid rgba(251,191,36,0.45);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.erp-chit-frame-wrap{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,0.06)}
+.erp-chit-frame{width:100%;height:calc(100vh - 170px);min-height:680px;border:none;display:block;background:#f8fafc}
+@media (max-width:860px){
+  .erp-chit-bar{padding:9px 11px;border-radius:13px;margin-bottom:8px}
+  .erp-chit-frame-wrap{border-radius:12px;border:none;box-shadow:none;margin:0 -4px}
+  .erp-chit-frame{height:calc(100dvh - 190px);min-height:540px}
+}
