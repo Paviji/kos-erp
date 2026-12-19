@@ -356,3 +356,22 @@ body.embed-mode .emb-tab{flex-shrink:0;white-space:nowrap;padding:7px 11px;font-
   body.embed-mode .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   body.embed-mode .btn{font-size:12px;padding:7px 10px}
 }
+
+/* v44 Strict Mobile Fit inside ERP Iframe (Zero Overflow/Clipping) */
+body.embed-mode, body.embed-mode .shell, body.embed-mode .main, body.embed-mode .pad {
+  width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; box-sizing: border-box !important;
+}
+body.embed-mode .card, body.embed-mode .kpi, body.embed-mode .fg, body.embed-mode .card-hdr > div {
+  min-width: 0 !important; max-width: 100% !important;
+}
+body.embed-mode .card-title, body.embed-mode .card-sub, body.embed-mode .kpi b, body.embed-mode .kpi small, body.embed-mode .kpi .sub {
+  overflow-wrap: anywhere !important; word-break: break-word !important; white-space: normal !important;
+}
+@media (max-width: 860px) {
+  body.embed-mode .pad { padding: 6px 6px 24px !important; }
+  body.embed-mode .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  body.embed-mode .kpi:first-child { grid-column: span 2 !important; }
+  body.embed-mode .fg-grid, body.embed-mode .fg-grid-2 { grid-template-columns: minmax(0, 1fr) !important; gap: 9px !important; }
+  body.embed-mode .span-2, body.embed-mode .span-4 { grid-column: span 1 !important; }
+  body.embed-mode .inp, body.embed-mode .sel { width: 100% !important; max-width: 100% !important; }
+}
