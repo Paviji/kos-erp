@@ -8,7 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/manifest.webmanifest">
+<link id="dynManifest" rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous">
+<script>(function(){try{var p=new URLSearchParams(location.search),s=(location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0]||"").toLowerCase(),bad={"":1,"index.html":1,"404.html":1,"chit.html":1,"kos-erp":1,"portal_pending":1},t=(p.get("shop")||p.get("tenant")||p.get("id")||(bad[s]?"":s)||"").toLowerCase().replace(/[^a-z0-9_]/g,"_");if(!t||t==="portal_pending"){var sv=(localStorage.getItem("kos_last_portal_shop_id")||"").toLowerCase().replace(/[^a-z0-9_]/g,"_");if(sv&&sv!=="portal_pending")t=sv;}if(t&&t!=="portal_pending"){var q="/api/manifest?app=erp&tenantId="+encodeURIComponent(t)+(p.get("store")==="1"?"&store=1":"");var l=document.getElementById("dynManifest");if(l)l.href=q;}}catch(e){}})();</script>
 <meta name="author" content="Pavithiran T — King of Sivakasi">
 <link rel="author" href="https://kingofsivakasi.com/">
 <meta name="theme-color" content="#0f172a">
@@ -19,9 +20,9 @@
 <link rel="dns-prefetch" href="https://res.cloudinary.com">
 <title>KING OF SIVAKASI — Smart Business ERP, Online Store &amp; GST Billing Suite</title>
 <link id="dynamicFavicon" rel="icon" href="">
-<link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
+<link id="dynamicAppleIcon" rel="apple-touch-icon" href="/icon-192.png">
 <meta name="description" content="KING OF SIVAKASI ERP — Universal Retail, Wholesale & GST Billing, Online Storefront, Live Stock & Cloud Sync POS Software for All Shops.">
-<link rel="stylesheet" href="/assets/app.min.css?v=44">
+<link rel="stylesheet" href="/assets/app.min.css?v=45">
 </head>
 <body>
 <div id="printBatchContainer"></div>
@@ -2161,6 +2162,6 @@ WooCommerce &rarr; Settings &rarr; Advanced &rarr; <b>Webhooks</b> &rarr; Add We
 <div id="notifListBody" style="max-height:62vh;overflow-y:auto;"></div>
 </div>
 </div>
-<script src="/assets/app.min.js?v=44" defer></script>
+<script src="/assets/app.min.js?v=45" defer></script>
 </body>
 </html>
